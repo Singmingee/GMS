@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "GMS GLOBAL",
-    "subtitle": "VIRTUAL SHOWROOM · 19 CARS",
+    "subtitle": "PHOTOREAL CONCEPT GALLERY · 19 CARS",
     "slogan": "GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.",
     "footerQuote": "GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다."
   },
@@ -36,7 +36,14 @@
       "description": "GMS의 첫 번째 이름, 각진 컴팩트 SUV. 매트 다크 그레이 바디와 픽셀 LED 헤드램프, 깊은 블랙 휠이 단단한 인상을 만듭니다. 넓은 실내와 안정적인 주행 감각까지, 도시와 주말을 모두 아우르는 라인업의 기준점입니다.",
       "quote": "GMS의 각을 처음 그린 SUV.",
       "modelPath": "models/base/hyundai_ioniq_9.glb",
-      "thumbPath": "thumbs/safte.jpg"
+      "thumbPath": "thumbs/safte.jpg",
+      "photoFront": "photos/safte_front.webp",
+      "photoRear": "photos/safte_rear.webp",
+      "photoFrontJpg": "photos/safte_front.jpg",
+      "photoRearJpg": "photos/safte_rear.jpg",
+      "sketch": "sketches/safte.jpg",
+      "sketchFront": "sketches/safte_front.jpg",
+      "sketchRear": "sketches/safte_rear.jpg"
     },
     {
       "slug": "compote",
@@ -60,7 +67,14 @@
       "description": "메탈릭 실버 바디가 깔끔하게 빛나는 페이스리프트 세단. 군더더기 없는 실루엣과 부드러운 승차감으로 매일 타도 편안한 데일리 세단을 완성했습니다.",
       "quote": "조용히, 그러나 또렷하게. 도심을 위한 실버 세단.",
       "modelPath": "models/base/toyota_corolla_2020.glb",
-      "thumbPath": "thumbs/compote.jpg"
+      "thumbPath": "thumbs/compote.jpg",
+      "photoFront": "photos/compote_front.webp",
+      "photoRear": "photos/compote_rear.webp",
+      "photoFrontJpg": "photos/compote_front.jpg",
+      "photoRearJpg": "photos/compote_rear.jpg",
+      "sketch": "sketches/compote.jpg",
+      "sketchFront": "sketches/compote_front.jpg",
+      "sketchRear": "sketches/compote_rear.jpg"
     },
     {
       "slug": "elactro5",
@@ -84,7 +98,14 @@
       "description": "새틴 딥 네이비 블루가 깊게 번지는 중형 전동 SUV. 낮고 넓은 자세와 날렵한 휠 아치, 선명한 레드 포인트가 전동 라인업 ELACTRO의 존재감을 보여줍니다.",
       "quote": "네이비 블루 위에 전동의 존재감을 새기다.",
       "modelPath": "models/base/hyundai_ioniq_5_n.glb",
-      "thumbPath": "thumbs/elactro5.jpg"
+      "thumbPath": "thumbs/elactro5.jpg",
+      "photoFront": "photos/elactro5_front.webp",
+      "photoRear": "photos/elactro5_rear.webp",
+      "photoFrontJpg": "photos/elactro5_front.jpg",
+      "photoRearJpg": "photos/elactro5_rear.jpg",
+      "sketch": "sketches/elactro5.jpg",
+      "sketchFront": "sketches/elactro5_front.jpg",
+      "sketchRear": "sketches/elactro5_rear.jpg"
     },
     {
       "slug": "evc",
@@ -108,7 +129,14 @@
       "description": "세이지 민트 매트 화이트가 산뜻한 컴팩트 전동 SUV. 매끈한 전기차 실루엣과 크로스오버 비율이 도심 어디에나 자연스럽게 어울립니다.",
       "quote": "작고 산뜻한 전동 컴팩트의 정석.",
       "modelPath": "models/base/kia_ev6_gt_line.glb",
-      "thumbPath": "thumbs/evc.jpg"
+      "thumbPath": "thumbs/evc.jpg",
+      "photoFront": "photos/evc_front.webp",
+      "photoRear": "photos/evc_rear.webp",
+      "photoFrontJpg": "photos/evc_front.jpg",
+      "photoRearJpg": "photos/evc_rear.jpg",
+      "sketch": "sketches/evc.jpg",
+      "sketchFront": "sketches/evc_front.jpg",
+      "sketchRear": "sketches/evc_rear.jpg"
     },
     {
       "slug": "gx",
@@ -132,7 +160,14 @@
       "description": "옵시디언 글로스 블랙 바디에 크롬 디테일을 얹은 플래그십 SUV. 커다란 정면 그릴과 당당한 차체, 넉넉한 3열 실내가 GX만의 품격을 완성합니다.",
       "quote": "가장 큰 몸집, 가장 단단한 인상.",
       "modelPath": "models/base/cadillac_escalade.glb",
-      "thumbPath": "thumbs/gx.jpg"
+      "thumbPath": "thumbs/gx.jpg",
+      "photoFront": "photos/gx_front.webp",
+      "photoRear": "photos/gx_rear.webp",
+      "photoFrontJpg": "photos/gx_front.jpg",
+      "photoRearJpg": "photos/gx_rear.jpg",
+      "sketch": "sketches/gx.jpg",
+      "sketchFront": "sketches/gx_front.jpg",
+      "sketchRear": "sketches/gx_rear.jpg"
     },
     {
       "slug": "tarak",
@@ -156,7 +191,14 @@
       "description": "올리브 드랩 컬러와 매트 블랙 휠로 야성을 입은 정통 박스형 오프로더. 둥근 헤드램프와 수직 그릴, 스페어 타이어 커버까지 그대로 담아 길이 끝나는 곳에서도 자신감을 잃지 않게 합니다.",
       "quote": "길이 끝나는 곳에서 TARAK이 시작된다.",
       "modelPath": "models/base/mercedes_g63_amg.glb",
-      "thumbPath": "thumbs/tarak.jpg"
+      "thumbPath": "thumbs/tarak.jpg",
+      "photoFront": "photos/tarak_front.webp",
+      "photoRear": "photos/tarak_rear.webp",
+      "photoFrontJpg": "photos/tarak_front.jpg",
+      "photoRearJpg": "photos/tarak_rear.jpg",
+      "sketch": "sketches/tarak.jpg",
+      "sketchFront": "sketches/tarak_front.jpg",
+      "sketchRear": "sketches/tarak_rear.jpg"
     },
     {
       "slug": "speaka",
@@ -180,7 +222,14 @@
       "description": "새틴 실버 버건디와 다크 티타늄이 은은하게 섞인 플래그십 세단. 우아하게 흐르는 루프라인과 커다란 그릴이 정제된 위엄을 보여줍니다.",
       "quote": "조용한 플래그십, 길 위의 품격.",
       "modelPath": "models/base/dg_gt43.glb",
-      "thumbPath": "thumbs/speaka.jpg"
+      "thumbPath": "thumbs/speaka.jpg",
+      "photoFront": "photos/speaka_front.webp",
+      "photoRear": "photos/speaka_rear.webp",
+      "photoFrontJpg": "photos/speaka_front.jpg",
+      "photoRearJpg": "photos/speaka_rear.jpg",
+      "sketch": "sketches/speaka.jpg",
+      "sketchFront": "sketches/speaka_front.jpg",
+      "sketchRear": "sketches/speaka_rear.jpg"
     },
     {
       "slug": "sta",
@@ -204,7 +253,14 @@
       "description": "새틴 다크 슬레이트 실버가 차분하게 빛나는 대형 SUV. 온 가족이 편안하게 탈 수 있는 넓은 3열 공간과 압도적인 차체 크기가 특징입니다.",
       "quote": "온 가족이 모두 편안한 가장 넓은 SUV.",
       "modelPath": "models/base/cadillac_escalade.glb",
-      "thumbPath": "thumbs/sta.jpg"
+      "thumbPath": "thumbs/sta.jpg",
+      "photoFront": "photos/sta_front.webp",
+      "photoRear": "photos/sta_rear.webp",
+      "photoFrontJpg": "photos/sta_front.jpg",
+      "photoRearJpg": "photos/sta_rear.jpg",
+      "sketch": "sketches/sta.jpg",
+      "sketchFront": "sketches/sta_front.jpg",
+      "sketchRear": "sketches/sta_rear.jpg"
     },
     {
       "slug": "elactro7",
@@ -228,7 +284,14 @@
       "description": "새틴 딥 슬레이트 블루가 차분하게 가라앉은 대형 전동 SUV. 픽셀 LED 전면과 매끈한 박스 볼륨, 넉넉한 3열 실내가 균형 잡힌 실루엣을 만듭니다.",
       "quote": "2025 · VERSE 3의 마지막을 장식한 SUV.",
       "modelPath": "models/base/hyundai_ioniq_9.glb",
-      "thumbPath": "thumbs/elactro7.jpg"
+      "thumbPath": "thumbs/elactro7.jpg",
+      "photoFront": "photos/elactro7_front.webp",
+      "photoRear": "photos/elactro7_rear.webp",
+      "photoFrontJpg": "photos/elactro7_front.jpg",
+      "photoRearJpg": "photos/elactro7_rear.jpg",
+      "sketch": "sketches/elactro7.jpg",
+      "sketchFront": "sketches/elactro7_front.jpg",
+      "sketchRear": "sketches/elactro7_rear.jpg"
     },
     {
       "slug": "gms11",
@@ -252,7 +315,14 @@
       "description": "새틴 브론즈 그레이의 중형 SUV. 묵직한 바디에 단단한 휠 아치와 깔끔한 루프라인이 어우러져 어느 도로에서도 균형 잡힌 자세를 유지합니다.",
       "quote": "2026 V.1의 시작을 알린 미드사이즈 SUV.",
       "modelPath": "models/base/dg_macan.glb",
-      "thumbPath": "thumbs/gms11.jpg"
+      "thumbPath": "thumbs/gms11.jpg",
+      "photoFront": "photos/gms11_front.webp",
+      "photoRear": "photos/gms11_rear.webp",
+      "photoFrontJpg": "photos/gms11_front.jpg",
+      "photoRearJpg": "photos/gms11_rear.jpg",
+      "sketch": "sketches/gms11.jpg",
+      "sketchFront": "sketches/gms11_front.jpg",
+      "sketchRear": "sketches/gms11_rear.jpg"
     },
     {
       "slug": "smoote",
@@ -276,7 +346,14 @@
       "description": "메탈릭 티타늄 실버가 매끄럽게 흐르는 중형 SUV. 군더더기 없는 전동 크로스오버 실루엣과 부드러운 표면이 도시적인 세련미를 살립니다.",
       "quote": "매끄럽고 단정한 도시형 SUV.",
       "modelPath": "models/base/kia_ev6_gt_line.glb",
-      "thumbPath": "thumbs/smoote.jpg"
+      "thumbPath": "thumbs/smoote.jpg",
+      "photoFront": "photos/smoote_front.webp",
+      "photoRear": "photos/smoote_rear.webp",
+      "photoFrontJpg": "photos/smoote_front.jpg",
+      "photoRearJpg": "photos/smoote_rear.jpg",
+      "sketch": "sketches/smoote.jpg",
+      "sketchFront": "sketches/smoote_front.jpg",
+      "sketchRear": "sketches/smoote_rear.jpg"
     },
     {
       "slug": "elactro1",
@@ -300,7 +377,14 @@
       "description": "새틴 에메랄드 다크 틸 컬러의 준중형 전동 SUV. ELACTRO 패밀리의 날렵한 비율을 그대로 담아 작지만 고급스러운 인상을 줍니다.",
       "quote": "가장 작은 ELACTRO, 가장 짙은 에메랄드.",
       "modelPath": "models/base/hyundai_ioniq_5_n.glb",
-      "thumbPath": "thumbs/elactro1.jpg"
+      "thumbPath": "thumbs/elactro1.jpg",
+      "photoFront": "photos/elactro1_front.webp",
+      "photoRear": "photos/elactro1_rear.webp",
+      "photoFrontJpg": "photos/elactro1_front.jpg",
+      "photoRearJpg": "photos/elactro1_rear.jpg",
+      "sketch": "sketches/elactro1.jpg",
+      "sketchFront": "sketches/elactro1_front.jpg",
+      "sketchRear": "sketches/elactro1_rear.jpg"
     },
     {
       "slug": "g6",
@@ -324,7 +408,14 @@
       "description": "딥 미드나잇 블루 블랙이 밤처럼 짙게 빛나는 중대형 럭셔리 세단. 매끄럽게 떨어지는 스트림라인 루프와 긴 휠베이스가 우아한 자세를 만듭니다.",
       "quote": "밤처럼 짙고, 흐름처럼 매끄러운 세단.",
       "modelPath": "models/base/hyundai_ioniq_6.glb",
-      "thumbPath": "thumbs/g6.jpg"
+      "thumbPath": "thumbs/g6.jpg",
+      "photoFront": "photos/g6_front.webp",
+      "photoRear": "photos/g6_rear.webp",
+      "photoFrontJpg": "photos/g6_front.jpg",
+      "photoRearJpg": "photos/g6_rear.jpg",
+      "sketch": "sketches/g6.jpg",
+      "sketchFront": "sketches/g6_front.jpg",
+      "sketchRear": "sketches/g6_rear.jpg"
     },
     {
       "slug": "smalter",
@@ -348,7 +439,14 @@
       "description": "스틸 애쉬 블루가 날렵하게 빛나는 컴팩트 해치. 짧은 오버행과 탄탄한 차체, 스포티한 서스펜션이 도심 골목에서도 빠른 리듬을 만들어 줍니다.",
       "quote": "도심을 누비는 가장 날랜 컴팩트.",
       "modelPath": "models/base/toyota_gr_yaris_2021.glb",
-      "thumbPath": "thumbs/smalter.jpg"
+      "thumbPath": "thumbs/smalter.jpg",
+      "photoFront": "photos/smalter_front.webp",
+      "photoRear": "photos/smalter_rear.webp",
+      "photoFrontJpg": "photos/smalter_front.jpg",
+      "photoRearJpg": "photos/smalter_rear.jpg",
+      "sketch": "sketches/smalter.jpg",
+      "sketchFront": "sketches/smalter_front.jpg",
+      "sketchRear": "sketches/smalter_rear.jpg"
     },
     {
       "slug": "g5",
@@ -372,7 +470,14 @@
       "description": "새틴 차콜 그레이의 준대형 SUV. 묵직한 바디에 매끄러운 표면, 넉넉한 실내를 갖춰 차분하면서도 강한 존재감을 냅니다.",
       "quote": "차분한 차콜, 그러나 강한 존재감.",
       "modelPath": "models/base/dg_cx5.glb",
-      "thumbPath": "thumbs/g5.jpg"
+      "thumbPath": "thumbs/g5.jpg",
+      "photoFront": "photos/g5_front.webp",
+      "photoRear": "photos/g5_rear.webp",
+      "photoFrontJpg": "photos/g5_front.jpg",
+      "photoRearJpg": "photos/g5_rear.jpg",
+      "sketch": "sketches/g5.jpg",
+      "sketchFront": "sketches/g5_front.jpg",
+      "sketchRear": "sketches/g5_rear.jpg"
     },
     {
       "slug": "safteneo",
@@ -396,7 +501,14 @@
       "description": "SAFTE의 이름을 이어받은 스페셜 에디션 SUV. 매트 버건디 크림슨 바디에 샴페인 골드 포인트를 얹어 고급스러운 분위기를 완성했습니다.",
       "quote": "SAFTE가 2025년에 다시 돌아오다 · RETURN 2025.",
       "modelPath": "models/base/dg_macan.glb",
-      "thumbPath": "thumbs/safteneo.jpg"
+      "thumbPath": "thumbs/safteneo.jpg",
+      "photoFront": "photos/safteneo_front.webp",
+      "photoRear": "photos/safteneo_rear.webp",
+      "photoFrontJpg": "photos/safteneo_front.jpg",
+      "photoRearJpg": "photos/safteneo_rear.jpg",
+      "sketch": "sketches/safteneo.jpg",
+      "sketchFront": "sketches/safteneo_front.jpg",
+      "sketchRear": "sketches/safteneo_rear.jpg"
     },
     {
       "slug": "compotere",
@@ -420,7 +532,14 @@
       "description": "펄 샴페인 실버가 우아하게 빛나는 스페셜 세단. 매끄럽게 흐르는 패스트백 루프와 다크 크롬 디테일이 COMPOTE의 품격을 한 단계 끌어올립니다.",
       "quote": "COMPOTE의 우아함을 한 단계 올린 2025 스페셜.",
       "modelPath": "models/base/kia_stinger.glb",
-      "thumbPath": "thumbs/compotere.jpg"
+      "thumbPath": "thumbs/compotere.jpg",
+      "photoFront": "photos/compotere_front.webp",
+      "photoRear": "photos/compotere_rear.webp",
+      "photoFrontJpg": "photos/compotere_front.jpg",
+      "photoRearJpg": "photos/compotere_rear.jpg",
+      "sketch": "sketches/compotere.jpg",
+      "sketchFront": "sketches/compotere_front.jpg",
+      "sketchRear": "sketches/compotere_rear.jpg"
     },
     {
       "slug": "smalter88",
@@ -444,7 +563,14 @@
       "description": "다크 에메랄드 메탈릭이 깊게 빛나는 스페셜 컴팩트. 과감한 스포티 데칼과 샴페인 포인트가 작은 몸에 스페셜 감성을 가득 담았습니다.",
       "quote": "88 도-약 · 작은 몸에 담은 스페셜 감성.",
       "modelPath": "models/base/hyundai_veloster_n.glb",
-      "thumbPath": "thumbs/smalter88.jpg"
+      "thumbPath": "thumbs/smalter88.jpg",
+      "photoFront": "photos/smalter88_front.webp",
+      "photoRear": "photos/smalter88_rear.webp",
+      "photoFrontJpg": "photos/smalter88_front.jpg",
+      "photoRearJpg": "photos/smalter88_rear.jpg",
+      "sketch": "sketches/smalter88.jpg",
+      "sketchFront": "sketches/smalter88_front.jpg",
+      "sketchRear": "sketches/smalter88_rear.jpg"
     },
     {
       "slug": "no1",
@@ -468,7 +594,14 @@
       "description": "스케치에 적힌 '앞으로도 GMS와 함께 달려갑시다'라는 문장을 담은 스페셜 SUV. 펄 화이트 바디에 글로스 블랙 휠과 크롬 디테일이 또렷한 대비를 만듭니다.",
       "quote": "앞으로도 GMS와 함께 달려갑시다. — Rej 2025 end —",
       "modelPath": "models/base/cadillac_escalade.glb",
-      "thumbPath": "thumbs/no1.jpg"
+      "thumbPath": "thumbs/no1.jpg",
+      "photoFront": "photos/no1_front.webp",
+      "photoRear": "photos/no1_rear.webp",
+      "photoFrontJpg": "photos/no1_front.jpg",
+      "photoRearJpg": "photos/no1_rear.jpg",
+      "sketch": "sketches/no1.jpg",
+      "sketchFront": "sketches/no1_front.jpg",
+      "sketchRear": "sketches/no1_rear.jpg"
     }
   ]
 }
