@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="GMS GLOBAL 19대 버추얼 쇼룸 — 실제 PBR 3D 모델과 스튜디오 무대에서 360°로 둘러보는 GMS GLOBAL 라인업">
+<title>GMS GLOBAL · 19-Car Virtual Showroom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Crect width='100' height='116' rx='18' fill='%230b0d10'/%3E%3Cpath d='M12 10 L88 10 L88 27 L30 27 L30 50 L88 50 L88 89 L12 89 L12 106 L70 106 L70 76 L12 76 L12 27 Z' fill='%23eef2f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="GMS GLOBAL 홈">
+      <svg class="logo" viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>
+      <span class="brand-text">
+        <span class="eyebrow" data-ek="brand.subtitle">VIRTUAL SHOWROOM · 19 CARS</span>
+        <span class="brand-name" data-ek="brand.name">GMS GLOBAL</span>
+      </span>
+    </a>
+    <button id="btnEdit" class="pill edit-toggle" type="button" aria-pressed="false">✏️ 편집 모드</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">GMS GLOBAL · VIRTUAL SHOWROOM</p>
+      <h1 class="hero-slogan" data-ek="brand.slogan">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</h1>
+      <p class="hero-sub">실제 PBR 3D 모델과 실사 스튜디오 무대 위에서 19대의 GMS GLOBAL 라인업을 360°로 둘러보세요. 컬러를 바꾸고, 문구를 직접 고치고, .glb로 내려받을 수 있습니다.</p>
+      <div class="hero-stats" aria-hidden="true">
+        <span><b>19</b>MODELS</span>
+        <span><b>5</b>CATEGORIES</span>
+        <span><b>360°</b>3D STUDIO</span>
+        <span><b>0</b>EXTERNAL CDN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery container" aria-label="차량 갤러리">
+    <div class="filter-bar" id="filterBar">
+      <nav id="filters" class="filters" role="tablist" aria-label="카테고리 필터"></nav>
+      <div class="filter-count" id="filterCount">19대 표시 중</div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <svg class="logo footer-logo" viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>
+    <p class="footer-quote" data-ek="brand.footerQuote">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</p>
+    <p class="footer-note">본 쇼룸은 사용자 스케치를 바탕으로 제작한 팬 컨셉 스터디이며 제조사 공식 자료가 아닙니다. 실사 베이스 차량과 스테이지의 라이선스·크레딧은 <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>를 참고하세요.</p>
+    <p class="footer-copy">© GMS GLOBAL VIRTUAL SHOWROOM · Three.js r160 (local, zero CDN)</p>
+  </div>
+</footer>
+
+<!-- edit toolbar (floating, shown only in edit mode) -->
+<div id="editBar" class="edit-bar" role="toolbar" aria-label="편집 도구" hidden>
+  <span class="edit-hint">점선 항목을 클릭해 바로 수정 · 자동 저장</span>
+  <div class="edit-actions">
+    <button id="btnCopyJson" class="pill" type="button">JSON 복사</button>
+    <button id="btnDownloadJson" class="pill" type="button">cars.json 다운로드</button>
+    <button id="btnResetEdits" class="pill danger" type="button">초기화</button>
+  </div>
+</div>
+
+<!-- 3D studio viewer -->
+<section id="viewer" class="viewer" hidden aria-hidden="true" aria-label="360° 3D 스튜디오 뷰어">
+  <div class="stage" id="stage">
+    <img id="stagePoster" class="stage-poster" alt="" aria-hidden="true">
+    <canvas id="gl" tabindex="0" aria-label="차량 360° 3D 뷰어"></canvas>
+    <div class="vignette"></div>
+
+    <header class="v-top">
+      <button id="btnClose" class="icon-btn" type="button" aria-label="뷰어 닫기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="v-top-mid">
+        <span class="v-index" id="vIndex">01 / 19</span>
+        <span class="v-brand"><svg viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>GMS GLOBAL</span>
+      </div>
+      <div class="v-nav">
+        <button id="btnPrev" class="icon-btn" type="button" aria-label="이전 차량">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        </button>
+        <button id="btnNext" class="icon-btn" type="button" aria-label="다음 차량">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="vHint" class="v-hint">드래그로 회전 · 핀치/휠로 확대 · 두 번 탭하면 리셋</div>
+
+    <div id="vLoading" class="v-loading">
+      <svg class="logo" viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>
+      <div class="lt" id="vLoadingName">GMS · SAFTE</div>
+      <div class="bar"><i id="vLoadBar"></i></div>
+      <div class="msg" id="vLoadMsg">3D 모델 불러오는 중…</div>
+    </div>
+
+    <div id="vError" class="v-error" hidden>
+      <b>모델을 불러오지 못했어요</b>
+      <span id="vErrMsg"></span>
+      <button id="btnRetry" class="pill primary" type="button">다시 시도</button>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="vSidebar" aria-label="차량 정보 및 조작">
+    <div class="side-scroll">
+      <div class="side-head">
+        <div class="side-kicker">GMS GLOBAL · 3D STUDIO</div>
+        <h2 class="v-name" id="vName">SAFTE</h2>
+        <div class="side-tags">
+          <span class="tag accent" id="vBadge">Concept SUV</span>
+          <span class="tag" id="vCat">SUV</span>
+          <span class="tag" id="vYear">2026</span>
+        </div>
+        <div class="plate-chip" aria-label="번호판">
+          <svg viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>
+          <span id="vPlate">GMS · SAFTE</span>
+        </div>
+      </div>
+
+      <p class="v-desc" id="vDesc"></p>
+      <blockquote class="v-quote" id="vQuote"></blockquote>
+
+      <div>
+        <dl class="dims">
+          <div><dt>전장</dt><dd id="dL">4,700</dd></div>
+          <div><dt>전폭</dt><dd id="dW">2,120</dd></div>
+          <div><dt>전고</dt><dd id="dH">1,580</dd></div>
+          <div><dt>휠베이스</dt><dd id="dB">2,810</dd></div>
+        </dl>
+        <div class="dims-unit">단위 mm</div>
+      </div>
+
+      <section class="side-sec">
+        <h3>바디 컬러 <span class="swatch-name" id="swatchName">매트 다크 그레이 메탈릭</span></h3>
+        <div class="swatches" id="swatches" role="group" aria-label="컬러 스와치"></div>
+      </section>
+
+      <section class="side-sec">
+        <h3>카메라</h3>
+        <div class="presets" id="presets" role="group" aria-label="카메라 프리셋">
+          <button class="pill" type="button" data-view="q_front">3/4 앞</button>
+          <button class="pill" type="button" data-view="front">앞</button>
+          <button class="pill" type="button" data-view="rear">뒤</button>
+          <button class="pill" type="button" data-view="side">측면</button>
+          <button class="pill" type="button" data-view="q_rear">3/4 뒤</button>
+          <button class="pill" type="button" data-view="top">하이앵글</button>
+        </div>
+      </section>
+
+      <section class="side-sec">
+        <h3>디스플레이</h3>
+        <div class="toggles">
+          <button class="pill tog" id="btnSpin" type="button" aria-pressed="false"><span class="dot"></span>턴테이블</button>
+          <button class="pill tog" id="btnLight" type="button" aria-pressed="false"><span class="dot"></span><span id="btnLightLabel">조명 · 스튜디오</span></button>
+        </div>
+      </section>
+
+      <p class="credit-line" id="vCredit"></p>
+      <p class="credit-line" id="vStageCredit"></p>
+
+      <div class="side-actions">
+        <a id="btnDownload" class="pill primary" href="#" download>⬇ .glb 다운로드</a>
+        <button id="btnEditViewer" class="pill edit-toggle" type="button" aria-pressed="false">✏️ 편집 모드</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
