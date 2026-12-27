@@ -1,10 +1,10 @@
-# GMS GLOBAL — Photoreal Concept Gallery (19 Cars · 38 Renders · 19 Sketches)
+# GMS GLOBAL — Photoreal Concept Gallery (19 Cars · 38 Renders)
 
 **Live:** https://singmingee.github.io/GMS/
 
-공책에 직접 그린 **GMS GLOBAL 19대**의 스케치를 실사 스튜디오 화보 **38장(앞 3/4 · 뒤 3/4)**으로 옮긴 정적 웹 쇼룸입니다.
-실사 화보와 **원본 공책 스케치**를 슬라이더로 나란히 비교하고, 필요할 때만 **3D 베이스 뷰어**(Three.js r160)를 불러옵니다.
-외부 CDN 의존 0 — 모든 화보·썸네일·스케치·`.glb`·Three.js가 저장소 안에서 로컬로 로드됩니다.
+**GMS GLOBAL 19대**의 실사 스튜디오 화보 **38장(앞 3/4 · 뒤 3/4)**을 감상하는 정적 웹 쇼룸입니다.
+화보는 크게 보기·저장할 수 있고, 필요할 때만 **3D 베이스 뷰어**(Three.js r160)를 불러옵니다.
+외부 CDN 의존 0 — 모든 화보·썸네일·`.glb`·Three.js가 저장소 안에서 로컬로 로드됩니다.
 
 ---
 
@@ -12,12 +12,11 @@
 
 | 기능 | 설명 |
 | --- | --- |
-| **19대 실사 화보 갤러리** | 각 카드에 실제 GMS 컨셉의 앞 3/4 스튜디오 화보(640×360) · 배지 · 연식 · 이름 · 한마디 · 컬러 도트 · `실사 화보 · 스케치 비교` 태그 |
+| **19대 실사 화보 갤러리** | 각 카드에 실제 GMS 컨셉의 앞 3/4 스튜디오 화보(640×360) · 배지 · 연식 · 이름 · 한마디 · 컬러 도트 · `실사 화보 · 3D` 태그 |
 | **필터 탭** | `전체 (19)` / `SUV` / `세단` / `컴팩트` / `오프로더` / `스페셜` (실시간 카운트) |
 | **쇼케이스 모달 · 실사 화보 탭** | `앞 3/4 ↔ 뒤 3/4` 토글 · 좌우 스와이프 · 부드러운 크로스페이드 |
-| **원본 스케치 비교** | `✎ 원본 스케치 비교`를 켜고 슬라이더를 드래그하면 실사 화보 ↔ 공책 스케치(현재 뷰의 앞면/뒷면 그림)를 직접 대조 |
-| **크게 보기 (라이트박스)** | 화보 탭(Tap-to-zoom 2.1× 확대)과 공책 스케치 전체 페이지 확대 |
-| **화보 저장** | `앞 화보 저장` / `뒤 화보 저장` (1344×756 JPEG q92) · `원본 스케치 저장` — TRELLIS.2 등 3D 생성 도구에 바로 투입 |
+| **크게 보기 (라이트박스)** | 화보 탭(Tap-to-zoom 2.1× 확대) |
+| **화보 저장** | `앞 화보 저장` / `뒤 화보 저장` (1344×756 JPEG q92) — TRELLIS.2 등 3D 생성 도구에 바로 투입 |
 | **3D 베이스 뷰어 탭 (지연 로드)** | 탭을 처음 누를 때만 `viewer.js` + Three.js + `.glb`를 불러와 360° 회전 · 카메라 프리셋 · 컬러 스와치 · 턴테이블 · 조명 토글 · `.glb` 다운로드 제공 |
 | **`‹ / ›` 차량 전환** | 모달 안에서 19대 연속 탐색 (키보드 ←/→, Esc 닫기) |
 | **문구 직접 편집 모드** | 헤더/슬로건/푸터 문구와 차량별 이름·배지·카테고리·연식·설명·한마디를 화면에서 **클릭해 바로 수정** → `localStorage` 자동 저장(`저장됨` 토스트) → `JSON 복사` · `cars.json 다운로드` · `초기화` |
@@ -25,14 +24,12 @@
 
 ---
 
-## 🖼 화보 · 스케치 소스
+## 🖼 화보 소스
 
-- 38장의 실사 화보는 사용자가 직접 그린 스케치(`attachments/2026-12-27/IMG_8866~8885`)를 그대로 옮겨 제작한 스튜디오 렌더입니다.
+- 38장의 실사 화보는 GMS GLOBAL 19대를 스튜디오에서 새로 렌더한 화보입니다.
 - `photos/{slug}_front.webp` · `photos/{slug}_rear.webp` — 표시용 WebP (1344×756, 장당 ~100 KB)
 - `photos/{slug}_front.jpg` · `photos/{slug}_rear.jpg` — 저장용 JPEG q92 (1344×756)
 - `thumbs/{slug}.jpg` — 갤러리 썸네일 640×360 (앞 3/4 화보에서 추출)
-- `sketches/{slug}.jpg` — 공책 원본 전체(최대 960px, q82)
-- `sketches/{slug}_front.jpg` · `sketches/{slug}_rear.jpg` — 비교 슬라이더용 앞면(위)·뒷면(아래) 그림 컷
 
 ---
 
@@ -54,12 +51,11 @@
 gms-showroom/
 ├── index.html            쇼룸 페이지 (헤더 · 히어로 · 갤러리 · 쇼케이스 모달 · 라이트박스 · 편집 도구)
 ├── styles.css            다크 모터쇼 UI (반응형 · 비교 슬라이더 · 3D 스테이지)
-├── app.js                갤러리/필터/쇼케이스/스케치 비교/라이트박스 · 인라인 편집 · 3D 지연 로드
+├── app.js                갤러리/필터/쇼케이스/라이트박스 · 인라인 편집 · 3D 지연 로드
 ├── viewer.js             Three.js r160 엔진 (스테이지 · 차량 로더 · 도색 · 카메라) — 3D 탭에서만 import
-├── data/cars.json        차량 19대 + 브랜드 문구 + 화보·스케치 경로 단일 소스
+├── data/cars.json        차량 19대 + 브랜드 문구 + 화보 경로 단일 소스
 ├── photos/*.webp|*.jpg   실사 화보 38장 (앞/뒤 3/4, 1344×756)
 ├── thumbs/*.jpg          갤러리 썸네일 19장 (640×360, 실사 화보에서 추출)
-├── sketches/*.jpg        공책 원본 스케치 19장 + 앞/뒤 컷 38장
 ├── models/base/*.glb     실사 차량 베이스 13종 (Draco, 라이선스·크레딧은 CREDITS.md)
 ├── stages/*.glb          실사 쇼룸 스테이지 2종 (시네마틱 가라지 · 스튜디오 터널)
 ├── vendor/               three.js r160 + GLTFLoader + DRACOLoader + Draco 디코더 (MIT/Apache-2.0)
@@ -103,8 +99,8 @@ python3 -m http.server 8000
 
 ## 🧩 새 차량 추가하기
 
-1. 화보 2장을 `photos/{slug}_front.jpg|webp`, `photos/{slug}_rear.jpg|webp`로, 썸네일을 `thumbs/{slug}.jpg`(640×360), 스케치를 `sketches/{slug}.jpg`(및 `_front`/`_rear`)로 넣습니다.
-2. `data/cars.json`의 `cars` 배열에 항목 추가 (`slug`, `name`, `badge`, `category`, `year`, `defaultColorHex`, `paintFinish`, `baseModel`, `dims`, `description`, `quote`, `modelPath`, `thumbPath`, `photoFront`, `photoRear`, `photoFrontJpg`, `photoRearJpg`, `sketch`, `sketchFront`, `sketchRear`).
+1. 화보 2장을 `photos/{slug}_front.jpg|webp`, `photos/{slug}_rear.jpg|webp`로, 썸네일을 `thumbs/{slug}.jpg`(640×360)로 넣습니다.
+2. `data/cars.json`의 `cars` 배열에 항목 추가 (`slug`, `name`, `badge`, `category`, `year`, `defaultColorHex`, `paintFinish`, `baseModel`, `dims`, `description`, `quote`, `modelPath`, `thumbPath`, `photoFront`, `photoRear`, `photoFrontJpg`, `photoRearJpg`).
 3. 필요하면 `.glb`을 `models/base/`에 넣고 `viewer.js`의 `BASE_MODELS`에 파일명·yaw·길이·paint/accent 머티리얼명·크레딧 추가.
 4. `CREDITS.md`에 원본 모델의 라이선스·크레딧 기재.
 
@@ -112,7 +108,7 @@ python3 -m http.server 8000
 
 ## 📄 라이선스
 
-- **GMS GLOBAL** 로고·문구·스케치·화보·쇼룸 UI: © GMS GLOBAL (사용자 제작 팬 컨셉 스터디)
+- **GMS GLOBAL** 로고·문구·화보·쇼룸 UI: © GMS GLOBAL (사용자 제작 팬 컨셉 스터디)
 - **차량 `.glb` · 스테이지 `.glb`**: 각 원작자 라이선스 — 자세한 내용은 [CREDITS.md](./CREDITS.md) 참고 (Ioniq 9 · Escalade는 Sketchfab Standard, G63은 CC BY 4.0)
 - **three.js r160 / Draco**: MIT / Apache-2.0 (`vendor/`)
-- 본 쇼룸은 사용자 스케치를 바탕으로 한 팬 컨셉이며 제조사 공식 자료가 아닙니다.
+- 본 쇼룸은 팬 컨셉이며 제조사 공식 자료가 아닙니다.

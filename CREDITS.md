@@ -51,7 +51,7 @@ To keep GitHub Pages and iPhone/iPad Safari memory safe, the three uploads were 
 Both stages were taken from the SPRINT asset pack (`showroom_*.glb`); the demo car inside the garage was removed upstream. In the `무드` mode the tunnel is widened ×2.2 and its materials simplified for the dark studio look.
 
 ## Fonts & Branding
-- GMS GLOBAL zigzag **S** emblem and wordmark: original vector artwork by the GMS owner (sketch `IMG_8867`).
+- GMS GLOBAL zigzag **S** emblem and wordmark: original vector artwork by the GMS owner.
 - UI typography uses the visitor's system fonts (no web fonts loaded, zero external requests).
 - Floor decal ring (`GMS GLOBAL · VIRTUAL SHOWROOM · 19 MODELS`) is generated at runtime with Canvas 2D.
 

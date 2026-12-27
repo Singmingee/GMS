@@ -1,4 +1,4 @@
-// GMS GLOBAL Photoreal Concept Gallery — gallery, showcase modal (실사 화보 + 스케치 비교 + lazy 3D), inline edit mode
+// GMS GLOBAL Photoreal Concept Gallery — gallery, showcase modal (실사 화보 + lazy 3D), inline edit mode
 // The Three.js 3D engine (viewer.js) is imported on demand ONLY when the 3D 베이스 뷰어 tab is opened.
 
 const STORAGE_KEY = 'gms-showroom-edits-v1';
@@ -16,9 +16,7 @@ const state = {
   idx: -1,             // showcase current car index
   view: 'front',       // 'front' | 'rear' photo
   tab: 'photo',        // 'photo' | '3d'
-  compare: false,
-  split: 50,           // % width of the sketch pane in compare mode
-  lightbox: null,      // 'photo' | 'sketch' | null
+  lightbox: null,      // 'photo' | null
 };
 
 let viewer = null;       // 3D viewer instance (lazy)
@@ -165,9 +163,9 @@ function cardHTML(car) {
   const thumb = car.thumbPath || `thumbs/${car.slug}.jpg`;
   return `
   <article class="card" data-slug="${esc(car.slug)}">
-    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 실사 화보 · 스케치 비교 열기">
+    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 실사 화보 열기">
       <img src="${esc(thumb)}" alt="${esc(car.name)} 실사 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
-      <span class="chip-photo">실사 화보 · <b>스케치 비교</b></span>
+      <span class="chip-photo">실사 화보 · <b>3D</b></span>
     </button>
     <div class="card-body">
       <div class="card-top">
@@ -182,7 +180,7 @@ function cardHTML(car) {
         <span class="sep">·</span>
         <span class="cname">${esc(car.colorName)}</span>
       </div>
-      <button class="open-btn" type="button" data-open="${esc(car.slug)}">화보 · 스케치 보기 <span aria-hidden="true">→</span></button>
+      <button class="open-btn" type="button" data-open="${esc(car.slug)}">화보 보기 <span aria-hidden="true">→</span></button>
     </div>
   </article>`;
 }
@@ -204,10 +202,6 @@ function photoUrl(car, view) {
 function photoDownloadUrl(car, view) {
   return view === 'rear' ? (car.photoRearJpg || car.photoRear || car.thumbPath) : (car.photoFrontJpg || car.photoFront || car.thumbPath);
 }
-function sketchHalfUrl(car, view) {
-  return view === 'rear' ? (car.sketchRear || car.sketch) : (car.sketchFront || car.sketch);
-}
-
 let displayToken = 0;
 function showPhoto(url, alt) {
   const token = ++displayToken;
@@ -257,12 +251,6 @@ function updateInfoUI(car) {
   $('#scSaveFront').setAttribute('download', `GMS-${car.slug}_front.jpg`);
   $('#scSaveRear').href = car.photoRearJpg || car.photoRear || '#';
   $('#scSaveRear').setAttribute('download', `GMS-${car.slug}_rear.jpg`);
-  const sk = $('#sideSketchImg');
-  sk.src = car.sketch || car.sketchFront || '';
-  sk.alt = `${car.name} 원본 공책 스케치`;
-  const skDl = $('#scSaveSketch');
-  skDl.href = car.sketch || '#';
-  skDl.setAttribute('download', `GMS-${car.slug}_sketch.jpg`);
 
   // 3D tab bits that are safe without the module
   $('#stagePoster').src = car.photoFront || car.thumbPath || '';
@@ -295,8 +283,6 @@ function updateShowcaseUI(opts = {}) {
     b.setAttribute('aria-pressed', String(on));
   });
   if (!opts.keepPhoto) showPhoto(photoUrl(car, state.view), `${car.name} 실사 스튜디오 화보 · ${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'}`);
-  // compare overlay
-  if (state.compare) updateCompareSources(car);
   // 3D
   updateViewer3DUI(car);
   if (state.tab === '3d' && viewer) {
@@ -317,77 +303,7 @@ function setPhotoView(view) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  if (!state.compare) showPhoto(photoUrl(car, view), `${car.name} 실사 스튜디오 화보 · ${view === 'rear' ? '뒤 3/4' : '앞 3/4'}`);
-  else updateCompareSources(car);
-}
-
-/* ---------------- compare slider ---------------- */
-function updateCompareSources(car) {
-  const photo = photoUrl(car, state.view);
-  const sketch = sketchHalfUrl(car, state.view);
-  $('#cmpPhoto').src = photo;
-  $('#cmpBg').src = photo;
-  $('#cmpPhoto').alt = `${car.name} 실사 화보`;
-  $('#cmpSketch').src = sketch;
-  $('#cmpSketchBg').src = sketch;
-  $('#cmpSketch').alt = `${car.name} 원본 스케치`;
-  applySplit();
-}
-function applySplit() {
-  const cmp = $('#cmp');
-  if (!cmp) return;
-  cmp.style.setProperty('--split', state.split.toFixed(2) + '%');
-  const h = $('#cmpHandle');
-  if (h) h.setAttribute('aria-valuenow', String(Math.round(state.split)));
-}
-function setCompare(on) {
-  state.compare = !!on;
-  const cmp = $('#cmp');
-  const btn = $('#scCompareBtn');
-  document.body.classList.toggle('comparing', state.compare);
-  cmp.hidden = !state.compare;
-  if (btn) {
-    btn.classList.toggle('on', state.compare);
-    btn.setAttribute('aria-pressed', String(state.compare));
-    btn.textContent = state.compare ? '✕ 화보로 돌아가기' : '✎ 원본 스케치 비교';
-  }
-  if (state.compare) {
-    const car = currentCar();
-    if (car) updateCompareSources(car);
-    applySplit();
-    $('#scSwipeHint').classList.remove('show');
-  } else {
-    const car = currentCar();
-    if (car) showPhoto(photoUrl(car, state.view), `${car.name} 실사 스튜디오 화보`);
-  }
-}
-function attachCompareDrag() {
-  const cmp = $('#cmp');
-  let dragging = false;
-  const updateFromEvent = (e) => {
-    const r = cmp.getBoundingClientRect();
-    if (!r.width) return;
-    const f = (e.clientX - r.left) / r.width;       // 0..1 from left
-    state.split = clamp((1 - f) * 100, 8, 92);       // sketch pane is anchored right
-    applySplit();
-  };
-  cmp.addEventListener('pointerdown', (e) => {
-    if (!state.compare) return;
-    dragging = true;
-    try { cmp.setPointerCapture(e.pointerId); } catch (err) {}
-    updateFromEvent(e);
-    e.preventDefault();
-  });
-  cmp.addEventListener('pointermove', (e) => { if (dragging) updateFromEvent(e); });
-  const stop = (e) => { dragging = false; try { cmp.releasePointerCapture(e.pointerId); } catch (err) {} };
-  cmp.addEventListener('pointerup', stop);
-  cmp.addEventListener('pointercancel', stop);
-
-  const handle = $('#cmpHandle');
-  handle.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { state.split = clamp(state.split + 5, 8, 92); applySplit(); e.preventDefault(); e.stopPropagation(); }
-    else if (e.key === 'ArrowRight') { state.split = clamp(state.split - 5, 8, 92); applySplit(); e.preventDefault(); e.stopPropagation(); }
-  });
+  showPhoto(photoUrl(car, view), `${car.name} 실사 스튜디오 화보 · ${view === 'rear' ? '뒤 3/4' : '앞 3/4'}`);
 }
 
 /* ---------------- showcase open / close / navigate ---------------- */
@@ -396,17 +312,10 @@ function openShowcase(slug) {
   if (idx < 0) return;
   state.idx = idx;
   state.view = 'front';
-  state.compare = false;
-  state.split = 50;
   const sc = $('#showcase');
   sc.hidden = false;
   sc.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
-  document.body.classList.remove('comparing');
-  $('#cmp').hidden = true;
-  const btn = $('#scCompareBtn');
-  btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '✎ 원본 스케치 비교';
-  applySplit();
   updateShowcaseUI();
   if (state.tab === 'photo') applyTabUI();
   flashSwipeHint();
@@ -417,7 +326,7 @@ function closeShowcase() {
   const sc = $('#showcase');
   sc.hidden = true;
   sc.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('modal-open', 'comparing');
+  document.body.classList.remove('modal-open');
   if (viewer) { try { viewer.close(); } catch (e) {} }
   window.__VIEWER_READY__ = false;
   // reflect any edits made inside the showcase back into the gallery
@@ -433,7 +342,7 @@ function stepCar(delta) {
 }
 function flashSwipeHint() {
   const el = $('#scSwipeHint');
-  if (!el || state.compare || state.tab !== 'photo') return;
+  if (!el || state.tab !== 'photo') return;
   el.classList.add('show');
   clearTimeout(swipeHintTimer);
   swipeHintTimer = setTimeout(() => el.classList.remove('show'), 2800);
@@ -598,19 +507,11 @@ function openLightbox(kind) {
   $('#lbZoom').classList.remove('on');
   $('#lbZoom').setAttribute('aria-pressed', 'false');
   $('#lbZoom').textContent = '1× 확대';
-  if (kind === 'sketch') {
-    img.src = car.sketch || car.sketchFront || '';
-    img.alt = `${car.name} 원본 공책 스케치`;
-    $('#lbTitle').textContent = `GMS · ${car.name} — 원본 공책 스케치`;
-    $('#lbDownload').href = car.sketch || '#';
-    $('#lbDownload').setAttribute('download', `GMS-${car.slug}_sketch.jpg`);
-  } else {
-    img.src = photoUrl(car, state.view);
-    img.alt = `${car.name} 실사 화보`;
-    $('#lbTitle').textContent = `GMS · ${car.name} — 실사 화보 (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})`;
-    $('#lbDownload').href = photoDownloadUrl(car, state.view);
-    $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}.jpg`);
-  }
+  img.src = photoUrl(car, state.view);
+  img.alt = `${car.name} 실사 화보`;
+  $('#lbTitle').textContent = `GMS · ${car.name} — 실사 화보 (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})`;
+  $('#lbDownload').href = photoDownloadUrl(car, state.view);
+  $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}.jpg`);
   lb.hidden = false;
 }
 function closeLightbox() {
@@ -669,9 +570,6 @@ function exportData() {
       photoRear: c.photoRear,
       photoFrontJpg: c.photoFrontJpg,
       photoRearJpg: c.photoRearJpg,
-      sketch: c.sketch,
-      sketchFront: c.sketchFront,
-      sketchRear: c.sketchRear,
     })),
   };
 }
@@ -723,8 +621,8 @@ function attachPhotoGestures() {
   const wrap = $('#photoWrap');
   let sx = 0, sy = 0, moved = false, tracking = false;
   wrap.addEventListener('pointerdown', (e) => {
-    if (state.compare || state.tab !== 'photo') return;
-    if (e.target.closest('button, a, #cmp, .sc-bottom')) return;
+    if (state.tab !== 'photo') return;
+    if (e.target.closest('button, a, .sc-bottom')) return;
     tracking = true; moved = false; sx = e.clientX; sy = e.clientY;
   });
   wrap.addEventListener('pointermove', (e) => {
@@ -734,7 +632,7 @@ function attachPhotoGestures() {
   wrap.addEventListener('pointerup', (e) => {
     if (!tracking) return;
     tracking = false;
-    if (e.target.closest('button, a, #cmp, .sc-bottom')) return;
+    if (e.target.closest('button, a, .sc-bottom')) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       setPhotoView(dx < 0 ? 'rear' : 'front');
@@ -777,12 +675,8 @@ function bindEvents() {
     const b = e.target.closest('[data-photo-view]');
     if (b) setPhotoView(b.dataset.photoView);
   });
-  // compare toggle
-  $('#scCompareBtn').addEventListener('click', () => setCompare(!state.compare));
   // zoom button
   $('#scZoom').addEventListener('click', () => openLightbox('photo'));
-  // sketch card
-  $('#openSketchFull').addEventListener('click', () => openLightbox('sketch'));
 
   // tabs
   $$('.sc-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -915,7 +809,6 @@ function bindEvents() {
     if (viewer && state.tab === '3d') { try { viewer.resize(); } catch (e) {} }
   });
 
-  attachCompareDrag();
   attachPhotoGestures();
 }
 
@@ -963,14 +856,12 @@ window.__SHOWROOM__ = {
   viewer: () => viewer,
   setTab: (tab) => setTab(tab),
   setView: (v) => setPhotoView(v),
-  setCompare: (on) => setCompare(on),
-  setSplit: (v) => { state.split = clamp(Number(v) || 50, 8, 92); applySplit(); },
   openLightbox: (kind) => openLightbox(kind),
   closeLightbox: () => closeLightbox(),
   getState: () => ({
     loaded: state.loaded, filter: state.filter, editMode: state.editMode,
     showcaseOpen: !$('#showcase').hidden, slug: currentCar() ? currentCar().slug : null,
-    index: state.idx, tab: state.tab, view: state.view, compare: state.compare, split: state.split,
+    index: state.idx, tab: state.tab, view: state.view,
     lightbox: state.lightbox, toast: lastToast,
     viewer3d: viewer ? viewer.getState() : null,
   }),

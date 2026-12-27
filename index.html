@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="GMS GLOBAL 19대 실사 화보 쇼룸 — 직접 그린 GMS 스케치를 실사 스튜디오 화보 38장으로. 앞·뒤 3/4 화보와 공책 원본 스케치 비교, 3D 베이스 뷰어까지.">
+<meta name="description" content="GMS GLOBAL 19대 실사 화보 쇼룸 — 실사 스튜디오 화보 38장(앞·뒤 3/4)과 3D 베이스 뷰어.">
 <title>GMS GLOBAL · 19-Car Photoreal Concept Gallery</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Crect width='100' height='116' rx='18' fill='%230b0d10'/%3E%3Cpath d='M12 10 L88 10 L88 27 L30 27 L30 50 L88 50 L88 89 L12 89 L12 106 L70 106 L70 76 L12 76 L12 27 Z' fill='%23eef2f6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
@@ -32,18 +32,18 @@
       <div class="hero-copy">
         <p class="hero-eyebrow">GMS GLOBAL · PHOTOREAL CONCEPT GALLERY</p>
         <h1 class="hero-slogan" data-ek="brand.slogan">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</h1>
-        <p class="hero-sub">공책에 직접 그린 19대의 GMS 디자인을 실사 스튜디오 화보 38장으로 옮겼습니다. 카드를 누르면 앞·뒤 3/4 화보와 <b>원본 스케치</b>를 슬라이더로 나란히 비교하고, 필요할 때만 3D 베이스 뷰어를 불러옵니다.</p>
+        <p class="hero-sub">19대의 GMS 디자인을 실사 스튜디오 화보 38장으로 담았습니다. 카드를 누르면 앞·뒤 3/4 화보를 크게 감상하고, 필요할 때만 3D 베이스 뷰어를 불러옵니다.</p>
         <div class="hero-stats" aria-hidden="true">
           <span><b>19</b>CARS</span>
           <span><b>38</b>STUDIO RENDERS</span>
-          <span><b>19</b>ORIGINAL SKETCHES</span>
+          <span><b>5</b>CATEGORIES</span>
           <span><b>0</b>EXTERNAL CDN</span>
         </div>
       </div>
       <button class="hero-feature" type="button" data-open="safte" aria-label="GMS SAFTE 실사 화보 열기">
         <img src="photos/safte_front.webp" alt="GMS SAFTE 실사 스튜디오 화보" width="1344" height="756" fetchpriority="high" decoding="async">
         <span class="hero-feature-tag"><i>FEATURED</i> GMS SAFTE</span>
-        <span class="hero-feature-cta">화보 · 스케치 비교 <span aria-hidden="true">→</span></span>
+        <span class="hero-feature-cta">화보 보기 <span aria-hidden="true">→</span></span>
       </button>
     </div>
   </section>
@@ -61,7 +61,7 @@
   <div class="container footer-inner">
     <svg class="logo footer-logo" viewBox="0 0 100 116" aria-hidden="true"><path d="M0 0 L100 0 L100 19 L19 19 L19 48.5 L100 48.5 L100 97 L0 97 L0 116 L81 116 L81 67.5 L0 67.5 L0 19 Z"/></svg>
     <p class="footer-quote" data-ek="brand.footerQuote">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</p>
-    <p class="footer-note">본 쇼룸은 사용자 스케치를 바탕으로 제작한 팬 컨셉 스터디이며 제조사 공식 자료가 아닙니다. 3D 베이스 차량과 스테이지의 라이선스·크레딧은 <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>를 참고하세요.</p>
+    <p class="footer-note">본 쇼룸은 팬 컨셉 스터디이며 제조사 공식 자료가 아닙니다. 3D 베이스 차량과 스테이지의 라이선스·크레딧은 <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>를 참고하세요.</p>
     <p class="footer-copy">© GMS GLOBAL PHOTOREAL CONCEPT GALLERY · Three.js r160 (local, zero CDN)</p>
   </div>
 </footer>
@@ -102,23 +102,6 @@
       <img class="photo-bg" id="scPhotoBg" alt="" aria-hidden="true" draggable="false">
       <img class="photo-fg" id="scPhoto" alt="" draggable="false">
 
-      <!-- compare slider: real render ↔ notebook sketch -->
-      <div class="cmp" id="cmp" hidden>
-        <div class="cmp-render">
-          <img class="cmp-bg" id="cmpBg" alt="" aria-hidden="true" draggable="false">
-          <img class="cmp-fg" id="cmpPhoto" alt="" draggable="false">
-        </div>
-        <div class="cmp-sketch" id="cmpSketchPane">
-          <img class="cmp-bg" id="cmpSketchBg" alt="" aria-hidden="true" draggable="false">
-          <img class="cmp-fg" id="cmpSketch" alt="원본 공책 스케치" draggable="false">
-        </div>
-        <div class="cmp-divider" id="cmpDivider">
-          <span class="cmp-knob" id="cmpHandle" role="slider" tabindex="0" aria-label="실사 화보와 공책 스케치 비교 슬라이더" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">⇄</span>
-        </div>
-        <span class="cmp-tag left">실사 화보</span>
-        <span class="cmp-tag right">공책 스케치</span>
-      </div>
-
       <button class="zoom-btn" id="scZoom" type="button" aria-label="화보 크게 보기">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
         <span>크게 보기</span>
@@ -131,7 +114,6 @@
           <button class="seg-btn on" type="button" data-photo-view="front" aria-pressed="true">앞 3/4</button>
           <button class="seg-btn" type="button" data-photo-view="rear" aria-pressed="false">뒤 3/4</button>
         </div>
-        <button id="scCompareBtn" class="pill cmp-btn" type="button" aria-pressed="false">✎ 원본 스케치 비교</button>
         <div class="sc-save">
           <a id="scSaveFront" class="pill save-btn" href="#" download><span aria-hidden="true">⬇</span> 앞 화보 저장</a>
           <a id="scSaveRear" class="pill save-btn" href="#" download><span aria-hidden="true">⬇</span> 뒤 화보 저장</a>
@@ -199,15 +181,8 @@
 
       <!-- photo tab info -->
       <section class="side-sec" id="photoPanel">
-        <h3>원본 스케치</h3>
-        <div class="sketch-card">
-          <button class="sketch-open" id="openSketchFull" type="button" aria-label="공책 스케치 전체 크게 보기">
-            <img id="sideSketchImg" src="sketches/safte.jpg" alt="SAFTE 원본 공책 스케치" loading="lazy" decoding="async">
-            <span class="sketch-open-tag">공책 원본 전체 보기</span>
-          </button>
-          <p class="sketch-note">화보는 이 공책 스케치의 앞면(위)·뒷면(아래)을 그대로 입체로 옮긴 결과입니다. 무대의 <b>원본 스케치 비교</b>를 켜고 슬라이더를 밀어 직접 대조해 보세요.</p>
-          <a id="scSaveSketch" class="pill" href="#" download>⬇ 원본 스케치 저장</a>
-        </div>
+        <h3>실사 화보</h3>
+        <p class="base-note">스튜디오에서 렌더한 <b>앞 3/4 · 뒤 3/4</b> 화보입니다. 무대를 좌우로 밀거나 아래 버튼으로 방향을 바꾸고, 화보를 누르면 <b>크게 보기</b>로 열립니다.</p>
       </section>
 
       <!-- 3D base viewer controls (shown on 3D tab) -->
