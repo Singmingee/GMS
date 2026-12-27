@@ -46,7 +46,7 @@ gms-showroom/
 ├── app.js                갤러리/필터/뷰어 제어 · 인라인 편집(#43724) · localStorage
 ├── viewer.js             Three.js r160 엔진 (스테이지 · 차량 로더 · 도색 · 카메라)
 ├── data/cars.json        차량 19대 + 브랜드 문구 단일 소스
-├── models/base/*.glb     실사 차량 베이스 12종 (Draco, CC BY 크레딧은 CREDITS.md)
+├── models/base/*.glb     실사 차량 베이스 13종 (Draco, 라이선스·크레딧은 CREDITS.md)
 ├── stages/*.glb          실사 쇼룸 스테이지 2종 (시네마틱 가라지 · 스튜디오 터널)
 ├── thumbs/*.jpg          갤러리 썸네일 19장 (640×400, 실제 3D 씬에서 렌더)
 ├── vendor/               three.js r160 + GLTFLoader + DRACOLoader + Draco 디코더 (MIT/Apache-2.0)
@@ -57,13 +57,14 @@ gms-showroom/
 ### 같은 베이스로 만든 파생 모델
 | 베이스 | GMS 모델 |
 | --- | --- |
-| `dg_macan` | `safte` · `gms11` · `safteneo` |
-| `dg_x5` | `gx` · `sta` · `no1` |
+| `hyundai_ioniq_9` (2026, 박스형 전동 SUV) | `safte` · `elactro7` |
+| `mercedes_g63_amg` (박스형 오프로더) | `tarak` |
+| `cadillac_escalade` (플래그십 대형 SUV) | `gx` · `sta` · `no1` |
+| `dg_macan` | `gms11` · `safteneo` |
 | `hyundai_ioniq_5_n` | `elactro5` · `elactro1` |
 | `kia_ev6_gt_line` | `evc` · `smoote` |
-| `dg_cx5` | `elactro7` · `g5` |
+| `dg_cx5` | `g5` |
 | `toyota_corolla_2020` | `compote` |
-| `audi_sport_quattro` | `tarak` ※ 전용 박스형 오프로더 베이스 준비 전까지 베스트 매칭 베이스 사용 |
 | `dg_gt43` | `speaka` |
 | `hyundai_ioniq_6` | `g6` |
 | `toyota_gr_yaris_2021` | `smalter` |
@@ -71,6 +72,8 @@ gms-showroom/
 | `hyundai_veloster_n` | `smalter88` |
 
 각 GMS 모델은 `cars.json`의 `defaultColorHex` · `paintFinish`(gloss/metallic/pearl/satin/matte) · `accentHex` · `wheelAccentHex` · `plateText`로 구분됩니다.
+
+> **2026-12-28 업데이트**: 사용자가 직접 업로드한 실사 `.glb` 3종(G63 AMG → `tarak`, Cadillac Escalade → `gx`·`sta`·`no1`, Hyundai Ioniq 9 → `safte`·`elactro7`)을 Draco + 1024px 텍스처로 무손실 압축(메시 데시메이션 없음)해 적용했습니다. 원본 40.9 / 22.5 / 16.4 MB → **4.39 / 3.50 / 2.26 MB**. 기존 `dg_x5`·`audi_sport_quattro` 베이스는 퇴역했습니다.
 
 ---
 
@@ -98,6 +101,6 @@ python3 -m http.server 8000
 ## 📄 라이선스
 
 - **GMS GLOBAL** 로고·문구·쇼룸 UI: © GMS GLOBAL (사용자 제작 팬 컨셉 스터디)
-- **차량 `.glb` · 스테이지 `.glb`**: 각 원작자 라이선스 — 자세한 내용은 [CREDITS.md](./CREDITS.md) 참고
+- **차량 `.glb` · 스테이지 `.glb`**: 각 원작자 라이선스 — 자세한 내용은 [CREDITS.md](./CREDITS.md) 참고 (Ioniq 9 · Escalade는 Sketchfab Standard, G63은 CC BY 4.0)
 - **three.js r160 / Draco**: MIT / Apache-2.0 (`vendor/`)
 - 본 쇼룸은 사용자 스케치를 바탕으로 한 팬 컨셉이며 제조사 공식 자료가 아닙니다.

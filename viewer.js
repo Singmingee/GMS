@@ -28,16 +28,6 @@ export const BASE_MODELS = {
     paint: ['ev6_paint'], accent: ['ev6_trim'],
     credit: 'Base: Kia EV6 GT-Line — Nazh Design · CC BY 4.0',
   },
-  dg_x5: {
-    file: 'models/base/dg_x5.glb', yaw: 0, len: 4.88,
-    paint: ['carpaint'], accent: ['mirror_cap', 'door_handle', 'roof_paint', 'stripe_paint'],
-    credit: 'Base: BMW X5 (F15) — Ddiaz Design / dream-car-garage · CC BY-NC-SA 4.0',
-  },
-  audi_sport_quattro: {
-    file: 'models/base/audi_sport_quattro.glb', yaw: 0, len: 4.22,
-    paint: ['AudiMAT_Audi_S1_Red_Base1'], accent: ['AudiMAT_Details_EXT1'],
-    credit: 'Base: Audi Sport Quattro — 007 / tangwang920 · CC BY 4.0',
-  },
   dg_cx5: {
     file: 'models/base/dg_cx5.glb', yaw: 0, len: 4.55,
     paint: ['Paint_Color'], accent: ['mirror_cap', 'roof_paint', 'stripe_paint', 'stripe_roof'],
@@ -68,6 +58,21 @@ export const BASE_MODELS = {
     file: 'models/base/hyundai_veloster_n.glb', yaw: 0, len: 4.24,
     paint: ['paint'], accent: [],
     credit: 'Base: Hyundai Veloster N 2022 — Sketchfab CC BY 4.0 asset pack · CC BY 4.0',
+  },
+  hyundai_ioniq_9: {
+    file: 'models/base/hyundai_ioniq_9.glb', yaw: Math.PI / 2, len: 5.06,
+    paint: ['clearcoat_biophilic_blue_ioniq9'], accent: [],
+    credit: 'Base: Hyundai Ioniq 9 (2026) — geyges · Sketchfab Standard license (user-provided, 2026-12-28)',
+  },
+  mercedes_g63_amg: {
+    file: 'models/base/mercedes_g63_amg.glb', yaw: 0, len: 4.72,
+    paint: ['bodypaint'], accent: [],
+    credit: 'Base: Mercedes-Benz G63 AMG — Black Snow / BlackSnow02 · CC BY 4.0 (Draco-optimised)',
+  },
+  cadillac_escalade: {
+    file: 'models/base/cadillac_escalade.glb', yaw: 0, len: 5.38,
+    paint: ['EPaint_Body_swb1'], accent: [],
+    credit: 'Base: Cadillac Escalade Premium — RPMRender · Sketchfab Standard license (user-provided, 2026-12-28)',
   },
 };
 

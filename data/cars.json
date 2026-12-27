@@ -23,19 +23,19 @@
       "defaultColorHex": "#3a3f47",
       "colorName": "매트 다크 그레이 메탈릭",
       "paintFinish": "matte",
-      "accentHex": "#3a3f47",
+      "accentHex": "",
       "wheelAccentHex": "",
       "plateText": "GMS · SAFTE",
-      "baseModel": "dg_macan",
+      "baseModel": "hyundai_ioniq_9",
       "dims": {
-        "L": 4.7,
-        "W": 2.12,
-        "H": 1.58,
-        "wheelbase": 2.81
+        "L": 5.06,
+        "W": 2.26,
+        "H": 1.77,
+        "wheelbase": 3.13
       },
-      "description": "GMS의 첫 번째 이름, 각진 컴팩트 SUV. 매트 다크 그레이 바디와 깊은 블랙 휠이 단단한 인상을 만듭니다. 넓은 실내와 안정적인 주행 감각까지, 도시와 주말을 모두 아우르는 라인업의 기준점입니다.",
+      "description": "GMS의 첫 번째 이름, 각진 컴팩트 SUV. 매트 다크 그레이 바디와 픽셀 LED 헤드램프, 깊은 블랙 휠이 단단한 인상을 만듭니다. 넓은 실내와 안정적인 주행 감각까지, 도시와 주말을 모두 아우르는 라인업의 기준점입니다.",
       "quote": "GMS의 각을 처음 그린 SUV.",
-      "modelPath": "models/base/dg_macan.glb",
+      "modelPath": "models/base/hyundai_ioniq_9.glb",
       "thumbPath": "thumbs/safte.jpg"
     },
     {
@@ -119,19 +119,19 @@
       "defaultColorHex": "#1e2228",
       "colorName": "옵시디언 글로스 블랙/건메탈",
       "paintFinish": "gloss",
-      "accentHex": "#1e2228",
-      "wheelAccentHex": "#c8232c",
+      "accentHex": "",
+      "wheelAccentHex": "",
       "plateText": "GMS · GX",
-      "baseModel": "dg_x5",
+      "baseModel": "cadillac_escalade",
       "dims": {
-        "L": 4.88,
-        "W": 2.22,
-        "H": 1.74,
-        "wheelbase": 2.93
+        "L": 5.38,
+        "W": 2.38,
+        "H": 1.97,
+        "wheelbase": 3.07
       },
-      "description": "옵시디언 글로스 블랙 바디에 건메탈 디테일을 얹은 플래그십 SUV. 커다란 정면 그릴과 당당한 차체, 넉넉한 실내가 GX만의 품격을 완성합니다.",
+      "description": "옵시디언 글로스 블랙 바디에 크롬 디테일을 얹은 플래그십 SUV. 커다란 정면 그릴과 당당한 차체, 넉넉한 3열 실내가 GX만의 품격을 완성합니다.",
       "quote": "가장 큰 몸집, 가장 단단한 인상.",
-      "modelPath": "models/base/dg_x5.glb",
+      "modelPath": "models/base/cadillac_escalade.glb",
       "thumbPath": "thumbs/gx.jpg"
     },
     {
@@ -146,16 +146,16 @@
       "accentHex": "",
       "wheelAccentHex": "",
       "plateText": "GMS · TARAK",
-      "baseModel": "audi_sport_quattro",
+      "baseModel": "mercedes_g63_amg",
       "dims": {
-        "L": 4.22,
-        "W": 1.9,
-        "H": 1.38,
-        "wheelbase": 2.52
+        "L": 4.72,
+        "W": 2.16,
+        "H": 1.93,
+        "wheelbase": 2.89
       },
-      "description": "올리브 드랩 컬러와 매트 블랙 클래딩으로 야성을 입은 오프로더. 짧고 단단한 바디와 클래식한 박스 감성이 길이 끝나는 곳에서도 자신감을 잃지 않게 합니다.",
+      "description": "올리브 드랩 컬러와 매트 블랙 휠로 야성을 입은 정통 박스형 오프로더. 둥근 헤드램프와 수직 그릴, 스페어 타이어 커버까지 그대로 담아 길이 끝나는 곳에서도 자신감을 잃지 않게 합니다.",
       "quote": "길이 끝나는 곳에서 TARAK이 시작된다.",
-      "modelPath": "models/base/audi_sport_quattro.glb",
+      "modelPath": "models/base/mercedes_g63_amg.glb",
       "thumbPath": "thumbs/tarak.jpg"
     },
     {
@@ -188,22 +188,22 @@
       "badge": "Facelift · Huge SUV",
       "category": "SUV",
       "year": 2026,
-      "defaultColorHex": "#d4d9df",
-      "colorName": "펄 아이스 화이트",
-      "paintFinish": "pearl",
-      "accentHex": "#d4d9df",
+      "defaultColorHex": "#3d4854",
+      "colorName": "새틴 다크 슬레이트 실버",
+      "paintFinish": "satin",
+      "accentHex": "",
       "wheelAccentHex": "",
       "plateText": "GMS · STA",
-      "baseModel": "dg_x5",
+      "baseModel": "cadillac_escalade",
       "dims": {
-        "L": 4.88,
-        "W": 2.22,
-        "H": 1.74,
-        "wheelbase": 2.93
+        "L": 5.38,
+        "W": 2.38,
+        "H": 1.97,
+        "wheelbase": 3.07
       },
-      "description": "펄 아이스 화이트 바디에 블랙 포인트를 더한 대형 SUV. 온 가족이 편안하게 탈 수 있는 넓은 공간과 압도적인 차체 크기가 특징입니다.",
+      "description": "새틴 다크 슬레이트 실버가 차분하게 빛나는 대형 SUV. 온 가족이 편안하게 탈 수 있는 넓은 3열 공간과 압도적인 차체 크기가 특징입니다.",
       "quote": "온 가족이 모두 편안한 가장 넓은 SUV.",
-      "modelPath": "models/base/dg_x5.glb",
+      "modelPath": "models/base/cadillac_escalade.glb",
       "thumbPath": "thumbs/sta.jpg"
     },
     {
@@ -215,19 +215,19 @@
       "defaultColorHex": "#2c3b4c",
       "colorName": "새틴 딥 슬레이트 블루",
       "paintFinish": "satin",
-      "accentHex": "#2c3b4c",
+      "accentHex": "",
       "wheelAccentHex": "",
       "plateText": "GMS · ELACTRO 7",
-      "baseModel": "dg_cx5",
+      "baseModel": "hyundai_ioniq_9",
       "dims": {
-        "L": 4.55,
-        "W": 2.13,
-        "H": 1.7,
-        "wheelbase": 2.7
+        "L": 5.06,
+        "W": 2.26,
+        "H": 1.77,
+        "wheelbase": 3.13
       },
-      "description": "새틴 딥 슬레이트 블루가 차분하게 가라앉은 대형 전동 SUV. 매끈한 볼륨감과 넉넉한 지상고가 균형 잡힌 실루엣을 만듭니다.",
+      "description": "새틴 딥 슬레이트 블루가 차분하게 가라앉은 대형 전동 SUV. 픽셀 LED 전면과 매끈한 박스 볼륨, 넉넉한 3열 실내가 균형 잡힌 실루엣을 만듭니다.",
       "quote": "2025 · VERSE 3의 마지막을 장식한 SUV.",
-      "modelPath": "models/base/dg_cx5.glb",
+      "modelPath": "models/base/hyundai_ioniq_9.glb",
       "thumbPath": "thumbs/elactro7.jpg"
     },
     {
@@ -453,21 +453,21 @@
       "category": "스페셜",
       "year": 2026,
       "defaultColorHex": "#e4e7ec",
-      "colorName": "펄 화이트 + 글로스 블랙/레드",
+      "colorName": "펄 화이트 + 글로스 블랙",
       "paintFinish": "pearl",
-      "accentHex": "#14171c",
-      "wheelAccentHex": "#c8232c",
+      "accentHex": "",
+      "wheelAccentHex": "",
       "plateText": "GMS · #1",
-      "baseModel": "dg_x5",
+      "baseModel": "cadillac_escalade",
       "dims": {
-        "L": 4.88,
-        "W": 2.22,
-        "H": 1.74,
-        "wheelbase": 2.93
+        "L": 5.38,
+        "W": 2.38,
+        "H": 1.97,
+        "wheelbase": 3.07
       },
-      "description": "스케치에 적힌 '앞으로도 GMS와 함께 달려갑시다'라는 문장을 담은 스페셜 SUV. 펄 화이트 바디에 글로스 블랙 포인트와 레드 캘리퍼가 또렷한 대비를 만듭니다.",
+      "description": "스케치에 적힌 '앞으로도 GMS와 함께 달려갑시다'라는 문장을 담은 스페셜 SUV. 펄 화이트 바디에 글로스 블랙 휠과 크롬 디테일이 또렷한 대비를 만듭니다.",
       "quote": "앞으로도 GMS와 함께 달려갑시다. — Rej 2025 end —",
-      "modelPath": "models/base/dg_x5.glb",
+      "modelPath": "models/base/cadillac_escalade.glb",
       "thumbPath": "thumbs/no1.jpg"
     }
   ]
