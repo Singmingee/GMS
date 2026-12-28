@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="GMS GLOBAL 내 차 만들기 — 19대 실사 스튜디오 화보와 3D 베이스 뷰어로 트림·컬러·옵션을 고르고 실시간 견적까지 확인하는 컨피규레이터.">
+<meta name="description" content="GMS GLOBAL 내 차 만들기 — 19대 실사 스튜디오 화보와 컬러·휠·트림 실사 변형 화보, 3D 베이스 뷰어로 트림·컬러·옵션을 고르고 실시간 견적까지 확인하는 컨피규레이터.">
 <title>GMS GLOBAL · 내 차 만들기 — Build &amp; Price</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Crect width='100' height='116' rx='18' fill='%230b0d10'/%3E%3Cpath d='M12 10 L88 10 L88 27 L30 27 L30 50 L88 50 L88 89 L12 89 L12 106 L70 106 L70 76 L12 76 L12 27 Z' fill='%23eef2f6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
@@ -32,11 +32,11 @@
       <div class="hero-copy">
         <p class="hero-eyebrow">GMS GLOBAL · 내 차 만들기 · BUILD &amp; PRICE</p>
         <h1 class="hero-slogan" data-ek="brand.slogan">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</h1>
-        <p class="hero-sub">트림과 외장 컬러, 파워트레인, 옵션 패키지를 고르면 <b>실사 스튜디오 화보의 차체 색이 실시간으로 바뀌고</b> 견적이 바로 계산됩니다. 필요할 때만 3D 베이스 뷰어를 불러옵니다.</p>
+        <p class="hero-sub">트림과 외장 컬러, 파워트레인, 옵션 패키지를 고르면 <b>실사 스튜디오 화보가 바로 바뀌고</b> 견적이 바로 계산됩니다. 필요할 때만 3D 베이스 뷰어를 불러옵니다.</p>
         <div class="hero-stats" aria-hidden="true">
           <span><b>19</b>CARS</span>
           <span><b>4</b>TRIMS</span>
-          <span><b>38</b>STUDIO RENDERS</span>
+          <span><b>114</b>STUDIO RENDERS</span>
           <span><b>0</b>EXTERNAL CDN</span>
         </div>
         <div class="hero-cta">
@@ -101,12 +101,15 @@
       </div>
     </header>
 
-    <!-- photoreal stage (live paint canvas) -->
+    <!-- photoreal stage (genuine studio photos — paint / wheel / trim variants) -->
     <div class="photo-wrap" id="photoWrap">
       <img class="photo-bg" id="scPhotoBg" alt="" aria-hidden="true" draggable="false">
-      <div class="photo-fit">
-        <canvas class="photo-fg" id="scCanvas" width="1344" height="756" role="img" aria-label="차량 실사 스튜디오 화보"></canvas>
+      <div class="photo-fit" id="photoFit">
+        <img class="photo-fg" id="scPhoto" alt="차량 실사 스튜디오 화보" width="1344" height="756" draggable="false">
+        <img class="photo-fg photo-prev" id="scPhotoPrev" alt="" aria-hidden="true" draggable="false">
       </div>
+
+      <div class="photo-note" id="photoNote" role="status" aria-live="polite" hidden>대표 화보 · 3D 탭에서 실시간 도색 확인</div>
 
       <div class="stage-pill" id="stagePill" aria-live="polite">
         <span class="sp-trim" id="spTrim">STANDARD</span>
@@ -194,7 +197,7 @@
         </section>
 
         <section class="cfg-sec" id="secPaint">
-          <h3><span class="step-no">02</span> 외장 컬러 <small id="paintHint">차체 색이 실시간으로 바뀝니다</small></h3>
+          <h3><span class="step-no">02</span> 외장 컬러 <small id="paintHint">실사 컬러 화보로 바로 확인</small></h3>
           <div id="paintGrid" class="paint-grid" role="radiogroup" aria-label="외장 컬러 선택"></div>
           <div class="paint-current">
             <span class="dot" id="vColorDot"></span>

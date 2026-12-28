@@ -26,14 +26,6 @@
    "fuelType": "ELECTRIC",
    "fromPrice": 4190,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.198,
-    "rear": 0.183
-   },
-   "mask": {
-    "front": "photos/masks/safte_front.png",
-    "rear": "photos/masks/safte_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -253,21 +245,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/safte_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/safte_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/safte_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/safte_trim_signature.webp"
+    }
+   }
   },
   "compote": {
    "segment": "데일리 준중형 세단",
    "fuelType": "GASOLINE",
    "fromPrice": 2890,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.333,
-    "rear": 0.343
-   },
-   "mask": {
-    "front": "photos/masks/compote_front.png",
-    "rear": "photos/masks/compote_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -488,21 +484,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "obsidian": "photos/variants/compote_paint_obsidian.webp",
+     "pearl_white": "photos/variants/compote_paint_pearl_white.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/compote_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/compote_trim_signature.webp"
+    }
+   }
   },
   "elactro5": {
    "segment": "중형 전동 크로스오버 SUV",
    "fuelType": "ELECTRIC",
    "fromPrice": 4690,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.136,
-    "rear": 0.147
-   },
-   "mask": {
-    "front": "photos/masks/elactro5_front.png",
-    "rear": "photos/masks/elactro5_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -722,21 +722,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/elactro5_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/elactro5_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/elactro5_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/elactro5_trim_signature.webp"
+    }
+   }
   },
   "evc": {
    "segment": "도심형 컴팩트 전동 SUV",
    "fuelType": "ELECTRIC",
    "fromPrice": 3850,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.435,
-    "rear": 0.454
-   },
-   "mask": {
-    "front": "photos/masks/evc_front.png",
-    "rear": "photos/masks/evc_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -956,21 +960,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "obsidian": "photos/variants/evc_paint_obsidian.webp",
+     "crimson_red": "photos/variants/evc_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/evc_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/evc_trim_signature.webp"
+    }
+   }
   },
   "gx": {
    "segment": "플래그십 대형 SUV",
    "fuelType": "GASOLINE",
    "fromPrice": 9800,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.12,
-    "rear": 0.115
-   },
-   "mask": {
-    "front": "photos/masks/gx_front.png",
-    "rear": "photos/masks/gx_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -1191,21 +1199,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/gx_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/gx_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/gx_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/gx_trim_signature.webp"
+    }
+   }
   },
   "tarak": {
    "segment": "정통 박스형 오프로더",
    "fuelType": "GASOLINE",
    "fromPrice": 6890,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.19,
-    "rear": 0.181
-   },
-   "mask": {
-    "front": "photos/masks/tarak_front.png",
-    "rear": "photos/masks/tarak_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -1432,21 +1444,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/tarak_paint_pearl_white.webp",
+     "obsidian": "photos/variants/tarak_paint_obsidian.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/tarak_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/tarak_trim_signature.webp"
+    }
+   }
   },
   "speaka": {
    "segment": "플래그십 럭셔리 세단",
    "fuelType": "GASOLINE",
    "fromPrice": 9900,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.164,
-    "rear": 0.158
-   },
-   "mask": {
-    "front": "photos/masks/speaka_front.png",
-    "rear": "photos/masks/speaka_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -1666,21 +1682,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "crimson_red": "photos/variants/speaka_paint_crimson_red.webp",
+     "pearl_white": "photos/variants/speaka_paint_pearl_white.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/speaka_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/speaka_trim_signature.webp"
+    }
+   }
   },
   "sta": {
    "segment": "대형 패밀리 SUV",
    "fuelType": "GASOLINE",
    "fromPrice": 7900,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.186,
-    "rear": 0.178
-   },
-   "mask": {
-    "front": "photos/masks/sta_front.png",
-    "rear": "photos/masks/sta_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -1901,21 +1921,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/sta_paint_pearl_white.webp",
+     "glacier_blue": "photos/variants/sta_paint_glacier_blue.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/sta_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/sta_trim_signature.webp"
+    }
+   }
   },
   "elactro7": {
    "segment": "대형 전동 SUV",
    "fuelType": "ELECTRIC",
    "fromPrice": 6400,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.161,
-    "rear": 0.154
-   },
-   "mask": {
-    "front": "photos/masks/elactro7_front.png",
-    "rear": "photos/masks/elactro7_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -2135,21 +2159,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/elactro7_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/elactro7_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/elactro7_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/elactro7_trim_signature.webp"
+    }
+   }
   },
   "gms11": {
    "segment": "미드사이즈 SUV",
    "fuelType": "HYBRID",
    "fromPrice": 5290,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.211,
-    "rear": 0.219
-   },
-   "mask": {
-    "front": "photos/masks/gms11_front.png",
-    "rear": "photos/masks/gms11_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -2369,21 +2397,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "deep_navy": "photos/variants/gms11_paint_deep_navy.webp",
+     "pearl_white": "photos/variants/gms11_paint_pearl_white.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/gms11_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/gms11_trim_signature.webp"
+    }
+   }
   },
   "smoote": {
    "segment": "도시형 전동 SUV",
    "fuelType": "ELECTRIC",
    "fromPrice": 4350,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.284,
-    "rear": 0.305
-   },
-   "mask": {
-    "front": "photos/masks/smoote_front.png",
-    "rear": "photos/masks/smoote_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -2603,21 +2635,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "obsidian": "photos/variants/smoote_paint_obsidian.webp",
+     "crimson_red": "photos/variants/smoote_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/smoote_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/smoote_trim_signature.webp"
+    }
+   }
   },
   "elactro1": {
    "segment": "준중형 전동 SUV",
    "fuelType": "ELECTRIC",
    "fromPrice": 2990,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.183,
-    "rear": 0.158
-   },
-   "mask": {
-    "front": "photos/masks/elactro1_front.png",
-    "rear": "photos/masks/elactro1_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -2837,21 +2873,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/elactro1_paint_pearl_white.webp",
+     "sunset_copper": "photos/variants/elactro1_paint_sunset_copper.webp"
+    },
+    "wheels": {
+     "w3": "photos/variants/elactro1_wheel_w3.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/elactro1_trim_signature.webp"
+    }
+   }
   },
   "g6": {
    "segment": "중대형 럭셔리 전동 세단",
    "fuelType": "ELECTRIC",
    "fromPrice": 5590,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.122,
-    "rear": 0.113
-   },
-   "mask": {
-    "front": "photos/masks/g6_front.png",
-    "rear": "photos/masks/g6_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -3071,21 +3111,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/g6_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/g6_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/g6_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/g6_trim_signature.webp"
+    }
+   }
   },
   "smalter": {
    "segment": "스포티 컴팩트 해치",
    "fuelType": "GASOLINE",
    "fromPrice": 1990,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.247,
-    "rear": 0.235
-   },
-   "mask": {
-    "front": "photos/masks/smalter_front.png",
-    "rear": "photos/masks/smalter_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -3306,21 +3350,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/smalter_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/smalter_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/smalter_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/smalter_trim_signature.webp"
+    }
+   }
   },
   "g5": {
    "segment": "준대형 패밀리 SUV",
    "fuelType": "HYBRID",
    "fromPrice": 4650,
    "trimCount": 4,
-   "paintRef": {
-    "front": 0.177,
-    "rear": 0.178
-   },
-   "mask": {
-    "front": "photos/masks/g5_front.png",
-    "rear": "photos/masks/g5_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -3540,21 +3588,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/g5_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/g5_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/g5_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/g5_trim_signature.webp"
+    }
+   }
   },
   "safteneo": {
    "segment": "SAFTE 스페셜 에디션",
    "fuelType": "ELECTRIC",
    "fromPrice": 7690,
    "trimCount": 3,
-   "paintRef": {
-    "front": 0.139,
-    "rear": 0.139
-   },
-   "mask": {
-    "front": "photos/masks/safteneo_front.png",
-    "rear": "photos/masks/safteneo_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -3765,21 +3817,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/safteneo_paint_pearl_white.webp",
+     "obsidian": "photos/variants/safteneo_paint_obsidian.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/safteneo_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/safteneo_trim_signature.webp"
+    }
+   }
   },
   "compotere": {
    "segment": "COMPOTE 스페셜 세단",
    "fuelType": "GASOLINE",
    "fromPrice": 5250,
    "trimCount": 3,
-   "paintRef": {
-    "front": 0.373,
-    "rear": 0.419
-   },
-   "mask": {
-    "front": "photos/masks/compotere_front.png",
-    "rear": "photos/masks/compotere_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -3991,21 +4047,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "obsidian": "photos/variants/compotere_paint_obsidian.webp",
+     "crimson_red": "photos/variants/compotere_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/compotere_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/compotere_trim_signature.webp"
+    }
+   }
   },
   "smalter88": {
    "segment": "SMALTER 88 스페셜",
    "fuelType": "GASOLINE",
    "fromPrice": 2750,
    "trimCount": 3,
-   "paintRef": {
-    "front": 0.16,
-    "rear": 0.136
-   },
-   "mask": {
-    "front": "photos/masks/smalter88_front.png",
-    "rear": "photos/masks/smalter88_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -4217,21 +4277,25 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "pearl_white": "photos/variants/smalter88_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/smalter88_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/smalter88_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/smalter88_trim_signature.webp"
+    }
+   }
   },
   "no1": {
    "segment": "GMS 대표 스페셜 SUV",
    "fuelType": "GASOLINE",
    "fromPrice": 13500,
    "trimCount": 3,
-   "paintRef": {
-    "front": 0.499,
-    "rear": 0.541
-   },
-   "mask": {
-    "front": "photos/masks/no1_front.png",
-    "rear": "photos/masks/no1_rear.png"
-   },
    "trims": [
     {
      "id": "standard",
@@ -4443,7 +4507,19 @@
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
-   ]
+   ],
+   "photoVariants": {
+    "paints": {
+     "obsidian": "photos/variants/no1_paint_obsidian.webp",
+     "crimson_red": "photos/variants/no1_paint_crimson_red.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/no1_wheel_w2.webp"
+    },
+    "trims": {
+     "signature": "photos/variants/no1_trim_signature.webp"
+    }
+   }
   }
  }
 }
