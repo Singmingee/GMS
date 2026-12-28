@@ -150,9 +150,9 @@
       "modelPath": "models/base/cadillac_escalade.glb",
       "thumbPath": "thumbs/gx.jpg",
       "photoFront": "photos/gx_front.webp",
-      "photoRear": "photos/gx_rear.webp",
+      "photoRear": "photos/gx_rear.webp?v=3",
       "photoFrontJpg": "photos/gx_front.jpg",
-      "photoRearJpg": "photos/gx_rear.jpg"
+      "photoRearJpg": "photos/gx_rear.jpg?v=3"
     },
     {
       "slug": "tarak",
@@ -178,9 +178,9 @@
       "modelPath": "models/base/mercedes_g63_amg.glb",
       "thumbPath": "thumbs/tarak.jpg",
       "photoFront": "photos/tarak_front.webp",
-      "photoRear": "photos/tarak_rear.webp",
+      "photoRear": "photos/tarak_rear.webp?v=3",
       "photoFrontJpg": "photos/tarak_front.jpg",
-      "photoRearJpg": "photos/tarak_rear.jpg"
+      "photoRearJpg": "photos/tarak_rear.jpg?v=3"
     },
     {
       "slug": "speaka",
@@ -374,9 +374,9 @@
       "modelPath": "models/base/hyundai_ioniq_6.glb",
       "thumbPath": "thumbs/g6.jpg",
       "photoFront": "photos/g6_front.webp",
-      "photoRear": "photos/g6_rear.webp",
+      "photoRear": "photos/g6_rear.webp?v=3",
       "photoFrontJpg": "photos/g6_front.jpg",
-      "photoRearJpg": "photos/g6_rear.jpg"
+      "photoRearJpg": "photos/g6_rear.jpg?v=3"
     },
     {
       "slug": "smalter",
@@ -402,9 +402,9 @@
       "modelPath": "models/base/toyota_gr_yaris_2021.glb",
       "thumbPath": "thumbs/smalter.jpg",
       "photoFront": "photos/smalter_front.webp",
-      "photoRear": "photos/smalter_rear.webp",
+      "photoRear": "photos/smalter_rear.webp?v=3",
       "photoFrontJpg": "photos/smalter_front.jpg",
-      "photoRearJpg": "photos/smalter_rear.jpg"
+      "photoRearJpg": "photos/smalter_rear.jpg?v=3"
     },
     {
       "slug": "g5",
@@ -458,9 +458,9 @@
       "modelPath": "models/base/dg_macan.glb",
       "thumbPath": "thumbs/safteneo.jpg",
       "photoFront": "photos/safteneo_front.webp",
-      "photoRear": "photos/safteneo_rear.webp",
+      "photoRear": "photos/safteneo_rear.webp?v=3",
       "photoFrontJpg": "photos/safteneo_front.jpg",
-      "photoRearJpg": "photos/safteneo_rear.jpg"
+      "photoRearJpg": "photos/safteneo_rear.jpg?v=3"
     },
     {
       "slug": "compotere",

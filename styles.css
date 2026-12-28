@@ -499,16 +499,6 @@ body.editing .side-scroll{padding-bottom:120px}
 .paint-item .p-name{font-size:11px; font-weight:700; text-align:center; line-height:1.25; color:#e6edf5; word-break:keep-all}
 .paint-item .p-price{font-size:10px; color:#8fa0b2; font-variant-numeric:tabular-nums; white-space:nowrap}
 .paint-item .p-price.free{color:#7ee2a8}
-/* real studio photo tag (실사) */
-.pv-tag{
-  display:inline-flex; align-items:center; gap:3px; vertical-align:middle;
-  font-size:8.5px; font-weight:800; letter-spacing:.04em; line-height:1.5; white-space:nowrap;
-  color:#bfe3ff; background:rgba(159,208,255,.13); border:1px solid rgba(159,208,255,.45);
-  border-radius:999px; padding:0 5px; margin-left:2px; flex:none;
-}
-.pv-tag::before{content:''; width:4px; height:4px; border-radius:50%; background:#7cc4ff; flex:none}
-.paint-item .pv-tag{font-size:8px; padding:0 4px; letter-spacing:.02em}
-.paint-item.locked .pv-tag{opacity:.85}
 .paint-item .p-lock{
   position:absolute; left:5px; right:5px; top:5px; display:flex; align-items:center; justify-content:center; gap:2px;
   font-size:8.5px; font-weight:800; letter-spacing:.02em; padding:2px 4px; border-radius:5px;

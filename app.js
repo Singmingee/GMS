@@ -321,8 +321,8 @@ function cardHTML(car) {
   return `
   <article class="card" data-slug="${esc(car.slug)}">
     <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-      <img src="${esc(thumb)}" alt="${esc(car.name)} 실사 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
-      <span class="chip-photo">실사 화보 · <b>3D</b></span>
+      <img src="${esc(thumb)}" alt="${esc(car.name)} 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
+      <span class="chip-photo">스튜디오 화보 · <b>3D</b></span>
       <span class="chip-trims">${trimCount}개 트림</span>
     </button>
     <div class="card-body">
@@ -359,7 +359,7 @@ function reRenderAll() {
 
 /* ================================================================== REAL STUDIO PHOTOS · PAINT / WHEEL / TRIM VARIANTS */
 // Zero canvas tinting and zero masks: every exterior pick shows a genuine generative studio photo
-// (or the clean untouched factory photo + a small "대표 화보" note when that pick has no photo yet).
+// (all 19 cars are 100% covered: 6 paints + 2 wheels + 2–3 trims per car).
 
 function loadImage(url) {
   return new Promise((resolve, reject) => {
@@ -413,34 +413,38 @@ function variantUrl(pv, pick) {
 }
 
 // Resolve which genuine studio photo belongs on stage for the current selection + view.
-// { url, exact, shown, changed } — exact=false shows the "대표 화보 · 3D 탭에서 실시간 도색 확인" note.
+// { url, exact, shown, changed, note, noteText }
+// Front 3/4: every exterior option has its own studio photo — the most recently clicked one is shown, no note.
+// Rear 3/4: only the factory rear studio photo exists → subtle honest note while exterior options differ.
 function resolvePhoto(car, view) {
   const changed = exteriorChanges(car);
   const baseUrl = photoUrl(car, view);
   if (view === 'rear') {
-    // no rear variants exist: the matched rear studio photo is the factory rear (with front-matched wheels)
-    return { url: baseUrl, exact: changed.length === 0, shown: null, changed };
+    if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
+    return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
   }
-  if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed };
+  if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
   const pv = photoVariantsFor(car);
-  // most recently clicked option wins when it has its own real studio photo
+  // most recently clicked option wins when it has its own studio photo
   const order = [];
   const recent = changed.find((c) => c.type === state.lastChanged);
   if (recent) order.push(recent);
   changed.forEach((c) => { if (c !== recent) order.push(c); });
-  let pick = null;
-  for (const c of order) { if (variantUrl(pv, c)) { pick = c; break; } }
-  if (pick) return { url: variantUrl(pv, pick), exact: changed.length === 1, shown: pick, changed };
-  // no real studio photo for any changed pick → clean untouched factory studio photo
-  return { url: baseUrl, exact: false, shown: null, changed };
+  for (const c of order) {
+    const u = variantUrl(pv, c);
+    if (u) return { url: u, exact: true, shown: c, changed, note: false, noteText: '' };
+  }
+  // defensive fallback (missing asset): clean untouched factory studio photo
+  return { url: baseUrl, exact: false, shown: null, changed, note: false, noteText: '' };
 }
 
 function photoNoteUI(res) {
   const el = $('#photoNote');
   if (!el) return;
-  const show = !res.exact;
+  const show = !!res.note;
   el.hidden = !show;
   el.classList.toggle('show', show);
+  if (show && res.noteText) el.textContent = res.noteText;
 }
 
 function fitCanvas() {
@@ -464,7 +468,6 @@ async function showPhoto(car, view) {
   const token = ++photoToken;
   const res = resolvePhoto(car, view);
   let url = res.url;
-  let exact = res.exact;
   photoNoteUI(res);
   const cur = $('#scPhoto');
   const prev = $('#scPhotoPrev');
@@ -472,17 +475,16 @@ async function showPhoto(car, view) {
   if (!cur) return;
   if (shownPhotoUrl === url && cur.complete && cur.naturalWidth > 0) {
     if (bg && bg.getAttribute('src') !== url) bg.src = url;
-    cur.alt = `${car.name} ${currentPaint(car).name} 실사 스튜디오 화보`;
+    cur.alt = `${car.name} ${currentPaint(car).name} 스튜디오 화보`;
     return;
   }
   let loaded = true;
   try { await loadImage(url); } catch (e) { loaded = false; console.warn(e); }
   if (token !== photoToken) return;
   if (!loaded) {
-    // real studio photo failed to load → fall back to the clean factory photo, never a broken frame
+    // studio photo failed to load → fall back to the clean factory photo, never a broken frame
     url = photoUrl(car, view);
-    exact = false;
-    photoNoteUI({ exact });
+    photoNoteUI({ note: true, noteText: '화보를 불러오지 못해 기본 화보를 표시합니다' });
     try { await loadImage(url); } catch (e) { console.warn(e); }
     if (token !== photoToken) return;
   }
@@ -506,7 +508,7 @@ async function showPhoto(car, view) {
     fitCanvas();
   }
   shownPhotoUrl = url;
-  cur.alt = `${car.name} ${currentPaint(car).name} 실사 스튜디오 화보`;
+  cur.alt = `${car.name} ${currentPaint(car).name} 스튜디오 화보`;
 }
 
 function refreshPhotoPaint() {
@@ -591,10 +593,9 @@ function updateInfoUI(car) {
 
 function renderTrims(car, cfg, sel) {
   const wrap = $('#trimList');
-  const pv = photoVariantsFor(car);
   wrap.innerHTML = cfg.trims.map((t, i) => `
     <button class="trim-card${i === sel.trim ? ' on' : ''}" type="button" data-trim="${i}" role="radio" aria-checked="${i === sel.trim}">
-      <span class="trim-top"><span class="trim-name">${esc(t.name)}</span><span class="trim-right">${pv.trims[t.id] ? '<span class="pv-tag" title="실사 트림 화보 있음">실사</span>' : ''}<span class="trim-price">${esc(wonFull(t.price))}</span></span></span>
+      <span class="trim-top"><span class="trim-name">${esc(t.name)}</span><span class="trim-right"><span class="trim-price">${esc(wonFull(t.price))}</span></span></span>
       <span class="trim-desc">${esc(t.desc || '')}</span>
       <span class="trim-feats">${(t.features || []).map((f) => `<span>${esc(f)}</span>`).join('')}</span>
     </button>`).join('');
@@ -602,18 +603,16 @@ function renderTrims(car, cfg, sel) {
 
 function renderPaints(car, cfg, sel) {
   const wrap = $('#paintGrid');
-  const pv = photoVariantsFor(car);
   const ti = sel.trim;
   wrap.innerHTML = cfg.paints.map((p) => {
     const locked = isLocked(p, ti);
     const on = p.id === sel.paint && !locked;
     const priceTxt = p.default ? '기본' : wonPlus(p.price);
-    const real = !!pv.paints[p.id];
     return `
-    <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}${real ? ' has-real' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}${real ? ' · 실사 화보 있음' : ''}">
+    <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}">
       ${locked ? `<span class="p-lock">🔒 ${esc(trimNameAt(cfg, p.minTrim))}</span>` : ''}
       <span class="p-swatch" style="background:${esc(p.hex)}"></span>
-      <span class="p-name">${esc(p.name)}${real ? ' <span class="pv-tag" title="실사 컬러 화보 있음">실사</span>' : ''}</span>
+      <span class="p-name">${esc(p.name)}</span>
       <span class="p-price${p.price ? '' : ' free'}">${esc(priceTxt)}</span>
     </button>`;
   }).join('');
@@ -621,7 +620,7 @@ function renderPaints(car, cfg, sel) {
   $('#vColorDot').style.background = paint.hex;
   $('#vColorName').textContent = paint.name + (paint.default ? ' (기본)' : '');
   $('#paintPrice').textContent = paint.default ? '공장 기본 컬러' : (paint.price ? `${wonPlus(paint.price)} · ${paint.finish}` : paint.finish);
-  $('#paintHint').textContent = `실사 컬러 화보 ${Object.keys(pv.paints).length}종 · 3D 탭 실시간 도색 · 총 ${cfg.paints.length}컬러`;
+  $('#paintHint').textContent = `컬러를 누르면 스튜디오 화보가 바로 바뀝니다 · 총 ${cfg.paints.length}컬러`;
 }
 
 function optRadioRow(attrs, on, name, desc, rightHTML, extraClass = '', tagHTML = '') {
@@ -652,21 +651,19 @@ function renderPowertrains(car, cfg, sel) {
 
 function renderWheels(car, cfg, sel) {
   const ti = sel.trim;
-  const pv = photoVariantsFor(car);
   $('#wheelList').innerHTML = cfg.wheels.map((w) => {
     const locked = isLocked(w, ti);
     const on = w.id === sel.wheel && !locked;
     const desc = w.desc || `${w.size}인치`;
-    const tag = pv.wheels[w.id] ? ' <span class="pv-tag" title="실사 휠 화보 있음">실사</span>' : '';
     if (locked) {
       return `<div class="opt-item locked" role="radio" aria-disabled="true">
         <span class="opt-radio"></span>
-        <span class="opt-main"><span class="opt-name">${esc(w.name)}${tag}</span><span class="opt-desc">${esc(desc)}</span></span>
+        <span class="opt-main"><span class="opt-name">${esc(w.name)}</span><span class="opt-desc">${esc(desc)}</span></span>
         <span class="opt-right"><span class="opt-lockmsg">${esc(trimNameAt(cfg, w.minTrim))} 전용</span><button class="upgrade-btn" type="button" data-upgrade="${w.minTrim}">업그레이드</button></span>
       </div>`;
     }
     const right = `<span class="opt-price${w.price ? '' : ' free'}">${esc(w.price ? wonPlus(w.price) : '기본')}</span>`;
-    return optRadioRow(`data-wheel="${esc(w.id)}"`, on, w.name, desc, right, '', tag);
+    return optRadioRow(`data-wheel="${esc(w.id)}"`, on, w.name, desc, right);
   }).join('');
 }
 
@@ -1049,7 +1046,7 @@ function flashSwipeHint() {
   swipeHintTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-/* ---------------- tabs: 실사 화보 ↔ 3D 베이스 뷰어 ---------------- */
+/* ---------------- tabs: 스튜디오 화보 ↔ 3D 베이스 뷰어 ---------------- */
 function applyTabUI() {
   const isPhoto = state.tab === 'photo';
   $$('.sc-tab').forEach((b) => {
@@ -1229,7 +1226,7 @@ async function openLightbox() {
   $('#lbZoom').textContent = '1× 확대';
   const paint = currentPaint(car);
   const res = resolvePhoto(car, state.view);
-  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.exact ? '' : ' · 대표 화보'}`;
+  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.note ? ' · 기본 외관 기준' : ''}`;
   lb.hidden = false;
   try {
     const oc = await renderPhotoCanvas(car, state.view);
@@ -1237,7 +1234,7 @@ async function openLightbox() {
     if (lbBlobUrl) URL.revokeObjectURL(lbBlobUrl);
     lbBlobUrl = blob ? URL.createObjectURL(blob) : oc.toDataURL('image/jpeg', 0.92);
     $('#lbImg').src = lbBlobUrl;
-    $('#lbImg').alt = `${car.name} ${paint.name} 실사 화보`;
+    $('#lbImg').alt = `${car.name} ${paint.name} 스튜디오 화보`;
     $('#lbDownload').href = lbBlobUrl;
     $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}_${photoFileTag(res)}.jpg`);
   } catch (e) {
