@@ -411,10 +411,10 @@ export function createViewer({ canvas, container, onProgress, onLoading, onReady
   }
   refreshCorners();
 
-  function applyPaint(hex) {
+  function applyPaint(hex, finishOverride) {
     if (!baseEntry || !carDef) return;
     currentPaintHex = hex;
-    const finish = FINISHES[carDef.paintFinish] || FINISHES.satin;
+    const finish = FINISHES[finishOverride || carDef.paintFinish] || FINISHES.satin;
     const pc = new THREE.Color(hex);
     const ac = carDef.accentHex ? new THREE.Color(carDef.accentHex) : null;
     const wc = carDef.wheelAccentHex ? new THREE.Color(carDef.wheelAccentHex) : null;

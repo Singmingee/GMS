@@ -1,13 +1,16 @@
-// GMS GLOBAL Photoreal Concept Gallery — gallery, showcase modal (실사 화보 + lazy 3D), inline edit mode
+// GMS GLOBAL — 내 차 만들기 (Build & Price): gallery, configurator modal (live paint canvas + lazy 3D), estimate, inline edit mode
 // The Three.js 3D engine (viewer.js) is imported on demand ONLY when the 3D 베이스 뷰어 tab is opened.
 
 const STORAGE_KEY = 'gms-showroom-edits-v1';
+const CFG_STORE_KEY = 'gms-cfg-selection-v1';
+const PHOTO_W = 1344, PHOTO_H = 756;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const state = {
   loaded: false,
   data: null,
+  cfg: null,          // configurator.json
   brand: {},
   cars: [],
   overrides: { brand: {}, cars: {} },
@@ -16,7 +19,10 @@ const state = {
   idx: -1,             // showcase current car index
   view: 'front',       // 'front' | 'rear' photo
   tab: 'photo',        // 'photo' | '3d'
-  lightbox: null,      // 'photo' | null
+  lightbox: null,
+  selByCar: {},        // slug -> { trim, paint, powertrain, wheel, interior, packages: [] }
+  quoteOpen: false,
+  quote: { down: 0, months: 36 },
 };
 
 let viewer = null;       // 3D viewer instance (lazy)
@@ -31,6 +37,8 @@ let hintTimer = 0;
 let swipeHintTimer = 0;
 let resetArmed = false;
 let resetTimer = 0;
+let curPhoto = null;     // { car, view, rec }
+let lbBlobUrl = '';
 
 /* ------------------------------------------------------------------ utils */
 function esc(s) {
@@ -41,6 +49,19 @@ function esc(s) {
 const pad2 = (n) => String(n).padStart(2, '0');
 const fmtMm = (m) => Math.round(Number(m) * 1000).toLocaleString('en-US');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const num = (n) => Number(n).toLocaleString('en-US');
+const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+// Korean price formats (unit: 만 원)
+function wonFull(man) {
+  man = Math.round(man);
+  if (man >= 10000) {
+    const eok = Math.floor(man / 10000), rest = man % 10000;
+    return rest ? `${eok}억 ${num(rest)}만 원` : `${eok}억 원`;
+  }
+  return `${num(man)}만 원`;
+}
+const wonPlus = (man) => (man > 0 ? `+${num(man)}만 원` : '기본');
 
 function showToast(msg) {
   lastToast = msg;
@@ -64,9 +85,140 @@ function flushSave() {
   saveTimer = 0;
   persist();
 }
+function persistCfg() {
+  try { localStorage.setItem(CFG_STORE_KEY, JSON.stringify({ sel: state.selByCar, quote: state.quote })); } catch (e) {}
+}
+function loadCfgStore() {
+  try {
+    const raw = localStorage.getItem(CFG_STORE_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj === 'object') {
+      if (obj.sel && typeof obj.sel === 'object') {
+        for (const k of Object.keys(obj.sel)) {
+          const s = obj.sel[k];
+          if (s && typeof s === 'object') {
+            state.selByCar[k] = {
+              trim: Number.isFinite(s.trim) ? s.trim : 0,
+              paint: typeof s.paint === 'string' ? s.paint : 'factory',
+              powertrain: typeof s.powertrain === 'string' ? s.powertrain : '',
+              wheel: typeof s.wheel === 'string' ? s.wheel : '',
+              interior: typeof s.interior === 'string' ? s.interior : '',
+              packages: Array.isArray(s.packages) ? s.packages.filter((x) => typeof x === 'string') : [],
+            };
+          }
+        }
+      }
+      if (obj.quote && typeof obj.quote === 'object') {
+        state.quote = {
+          down: [0, 20, 30, 50].includes(Number(obj.quote.down)) ? Number(obj.quote.down) : 0,
+          months: [36, 48, 60].includes(Number(obj.quote.months)) ? Number(obj.quote.months) : 36,
+        };
+      }
+    }
+  } catch (e) {}
+}
 
 function effectiveCar(slug) { return state.cars.find((c) => c.slug === slug); }
 function currentCar() { return state.cars[state.idx] || null; }
+function cfgFor(slug) { return state.cfg && state.cfg.cars ? state.cfg.cars[slug] : null; }
+
+/* ------------------------------------------------------------------ configurator selection model */
+function defaultSel(cfg) {
+  return {
+    trim: 0,
+    paint: cfg.paints[0].id,
+    powertrain: cfg.powertrains[0].id,
+    wheel: cfg.wheels[0].id,
+    interior: cfg.interiors[0].id,
+    packages: [],
+  };
+}
+function selFor(slug) {
+  const cfg = cfgFor(slug);
+  if (!cfg) return null;
+  let sel = state.selByCar[slug];
+  if (!sel) { sel = defaultSel(cfg); state.selByCar[slug] = sel; }
+  return sel;
+}
+const isLocked = (item, ti) => (item.minTrim || 0) > ti;
+const isIncluded = (pkg, ti) => pkg.includedFrom != null && ti >= pkg.includedFrom;
+function trimNameAt(cfg, i) { const t = cfg.trims[Math.max(0, Math.min(cfg.trims.length - 1, i))]; return t ? t.name : ''; }
+
+function reconcileSel(cfg, sel) {
+  const ti = clamp(sel.trim, 0, cfg.trims.length - 1);
+  sel.trim = ti;
+  const fix = (arr, id) => { const it = arr.find((x) => x.id === id); return it && !isLocked(it, ti) ? it.id : arr[0].id; };
+  sel.powertrain = fix(cfg.powertrains, sel.powertrain);
+  sel.wheel = fix(cfg.wheels, sel.wheel);
+  sel.interior = fix(cfg.interiors, sel.interior);
+  sel.paint = fix(cfg.paints, sel.paint);
+  const pkgIds = new Set(cfg.packages.map((p) => p.id));
+  sel.packages = sel.packages.filter((id) => {
+    const pkg = cfg.packages.find((p) => p.id === id);
+    if (!pkgIdSafe(pkg, pkgIds) || isLocked(pkg, ti) || isIncluded(pkg, ti)) return false;
+    return true;
+  });
+}
+function pkgIdSafe(pkg, set) { return !!pkg && set.has(pkg.id); }
+
+function calcQuote(car, cfg, sel) {
+  const ti = sel.trim;
+  const trim = cfg.trims[ti];
+  const paint = cfg.paints.find((p) => p.id === sel.paint) || cfg.paints[0];
+  const pt = cfg.powertrains.find((p) => p.id === sel.powertrain) || cfg.powertrains[0];
+  const wh = cfg.wheels.find((p) => p.id === sel.wheel) || cfg.wheels[0];
+  const it = cfg.interiors.find((p) => p.id === sel.interior) || cfg.interiors[0];
+  const rows = [];
+  rows.push({ group: '트림', name: trim.name, price: trim.price });
+  if (paint.price) rows.push({ group: '컬러', name: paint.name, price: paint.price });
+  if (pt.price) rows.push({ group: '파워트레인', name: pt.name, price: pt.price });
+  if (wh.price) rows.push({ group: '휠', name: wh.name, price: wh.price });
+  if (it.price) rows.push({ group: '내장', name: it.name, price: it.price });
+  let options = 0;
+  const pkgs = [];
+  for (const pkg of cfg.packages) {
+    const included = isIncluded(pkg, ti);
+    const selected = !included && !isLocked(pkg, ti) && sel.packages.includes(pkg.id);
+    if (included) { rows.push({ group: '옵션', name: pkg.name, price: 0, free: true, note: '기본 포함', locked: true }); }
+    else if (selected) { options += pkg.price; pkgs.push(pkg); rows.push({ group: '옵션', name: pkg.name, price: pkg.price }); }
+  }
+  const deltas = {
+    trim: trim.price, paint: paint.price || 0, powertrain: pt.price || 0,
+    wheel: wh.price || 0, interior: it.price || 0, options,
+  };
+  const total = deltas.trim + deltas.paint + deltas.powertrain + deltas.wheel + deltas.interior + deltas.options;
+  const deltaParts = [['트림', deltas.trim], ['컬러', deltas.paint], ['파워트레인', deltas.powertrain], ['휠', deltas.wheel], ['내장', deltas.interior], ['옵션', deltas.options]]
+    .filter(([, v]) => v > 0).map(([k, v]) => `${k} ${num(v)}`);
+  return { ti, trim, paint, pt, wh, it, pkgs, rows, deltas, total, deltaText: deltaParts.join(' + ') };
+}
+
+function taxInfo(car, cfg, vehiclePrice) {
+  const meta = state.cfg.meta;
+  const pct = meta.acquisitionTaxPct; // 7
+  const gross = Math.round(vehiclePrice * pct / 100);
+  if (cfg.fuelType === 'ELECTRIC') {
+    const relief = Math.min(meta.evTaxRelief, gross);
+    return {
+      label: `취득세 ${pct}% − 전기차 감면`,
+      tax: gross - relief,
+      gross, relief,
+      note: `차량가의 ${pct}%(${num(gross)}만 원)에서 전기차 취득세 감면 최대 ${num(meta.evTaxRelief)}만 원을 적용한 참고 금액입니다. 지자체·차종에 따라 달라질 수 있습니다.`,
+    };
+  }
+  return {
+    label: `취득세 ${pct}%`,
+    tax: gross, gross, relief: 0,
+    note: `차량가의 ${pct}%로 계산한 참고 금액입니다. 실제 취득세는 지자체·차종·감면 여부에 따라 달라질 수 있습니다. 취등록세에는 등록세·지방교육세 등이 포함된 통상 비율 기준입니다.`,
+  };
+}
+function financeCalc(vehiclePrice, downPct, months) {
+  const meta = state.cfg.meta.finance;
+  const r = meta.ratePct / 100 / 12;
+  const principal = vehiclePrice * (1 - downPct / 100);
+  const monthly = principal * r / (1 - Math.pow(1 + r, -months));
+  return { principal, monthly };
+}
 
 /* ------------------------------------------------------------------ edit model */
 function setEffective(key, val) {
@@ -133,7 +285,7 @@ function renderBrand() {
     const f = el.dataset.ek.split('.')[1];
     if (f && state.brand[f] != null) el.textContent = state.brand[f];
   });
-  document.title = `${state.brand.name || 'GMS GLOBAL'} · Photoreal Concept Gallery`;
+  document.title = `${state.brand.name || 'GMS GLOBAL'} · 내 차 만들기 — Build & Price`;
 }
 
 function categoryCounts() {
@@ -161,11 +313,16 @@ function setFilter(cat) {
 function cardHTML(car) {
   const color = car.defaultColorHex || '#888';
   const thumb = car.thumbPath || `thumbs/${car.slug}.jpg`;
+  const cfg = cfgFor(car.slug);
+  const from = cfg ? cfg.fromPrice : 0;
+  const trimCount = cfg ? cfg.trims.length : 0;
+  const dots = (cfg ? cfg.paints.slice(0, 5) : []).map((p) => `<i style="background:${esc(p.hex)}"></i>`).join('');
   return `
   <article class="card" data-slug="${esc(car.slug)}">
-    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 실사 화보 열기">
+    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
       <img src="${esc(thumb)}" alt="${esc(car.name)} 실사 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
       <span class="chip-photo">실사 화보 · <b>3D</b></span>
+      <span class="chip-trims">${trimCount}개 트림</span>
     </button>
     <div class="card-body">
       <div class="card-top">
@@ -180,7 +337,11 @@ function cardHTML(car) {
         <span class="sep">·</span>
         <span class="cname">${esc(car.colorName)}</span>
       </div>
-      <button class="open-btn" type="button" data-open="${esc(car.slug)}">화보 보기 <span aria-hidden="true">→</span></button>
+      <div class="price-row">
+        <div class="price-from"><small>시작 가격 · ${esc(cfg ? cfg.segment : '')}</small><b>${esc(wonFull(from))}~</b></div>
+        <div class="swatch-dots" aria-hidden="true">${dots}</div>
+      </div>
+      <button class="open-btn cta" type="button" data-open="${esc(car.slug)}">내 차 만들기 <span aria-hidden="true">→</span></button>
     </div>
   </article>`;
 }
@@ -195,42 +356,201 @@ function reRenderAll() {
   renderBrand(); renderFilters(); renderGrid();
 }
 
-/* ================================================================== SHOWCASE */
+/* ================================================================== PHOTO CANVAS · LIVE PAINT */
+const LUT_LIN = new Float32Array(256);
+for (let i = 0; i < 256; i++) { const c = i / 255; LUT_LIN[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+const LUT_SRGB = new Uint8Array(4096);
+for (let k = 0; k < 4096; k++) { const c = k / 4095; const s = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; LUT_SRGB[k] = Math.round(clamp(s, 0, 1) * 255); }
+const N_PIX = PHOTO_W * PHOTO_H;
+
+const photoStore = new Map(); // url -> rec
+
+function hexToLin(hex) {
+  const h = String(hex || '#888888').replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const r = parseInt(full.slice(0, 2), 16) / 255, g = parseInt(full.slice(2, 4), 16) / 255, b = parseInt(full.slice(4, 6), 16) / 255;
+  return [LUT_LIN[Math.round(r * 255)], LUT_LIN[Math.round(g * 255)], LUT_LIN[Math.round(b * 255)]];
+}
+
+async function loadPhotoData(url) {
+  if (photoStore.has(url)) return photoStore.get(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  await img.decode();
+  const oc = document.createElement('canvas'); oc.width = PHOTO_W; oc.height = PHOTO_H;
+  const octx = oc.getContext('2d', { willReadFrequently: true });
+  octx.drawImage(img, 0, 0, PHOTO_W, PHOTO_H);
+  const src = octx.getImageData(0, 0, PHOTO_W, PHOTO_H).data;
+  const rec = { url, img, src: new Uint8ClampedArray(src), w: null, buf: null, out: new Uint8ClampedArray(N_PIX * 4), outImg: null, origImg: new ImageData(new Uint8ClampedArray(src), PHOTO_W, PHOTO_H) };
+  rec.outImg = new ImageData(rec.out, PHOTO_W, PHOTO_H);
+  photoStore.set(url, rec);
+  return rec;
+}
+
+async function ensureMaskBuf(car, view, rec, ref) {
+  if (rec.buf) return rec;
+  const cfg = cfgFor(car.slug);
+  const murl = cfg.mask[view];
+  const mimg = new Image();
+  mimg.decoding = 'async';
+  mimg.src = murl;
+  await mimg.decode();
+  const oc = document.createElement('canvas'); oc.width = PHOTO_W; oc.height = PHOTO_H;
+  const octx = oc.getContext('2d', { willReadFrequently: true });
+  octx.drawImage(mimg, 0, 0, PHOTO_W, PHOTO_H);
+  const md = octx.getImageData(0, 0, PHOTO_W, PHOTO_H).data;
+  const w = new Float32Array(N_PIX);
+  for (let i = 0, j = 0; i < N_PIX; i++, j += 4) w[i] = md[j] / 255;
+  rec.w = w;
+  const r = Math.max(ref || (cfg.paintRef ? cfg.paintRef[view] : 0.3) || 0.3, 0.1);
+  const g = new Float32Array(N_PIX), b0 = new Float32Array(N_PIX), b1 = new Float32Array(N_PIX), b2 = new Float32Array(N_PIX);
+  const src = rec.src;
+  for (let i = 0, j = 0; i < N_PIX; i++, j += 4) {
+    const ww = w[i];
+    const lr = LUT_LIN[src[j]], lg = LUT_LIN[src[j + 1]], lb = LUT_LIN[src[j + 2]];
+    if (ww < 0.004) { g[i] = 0; b0[i] = lr; b1[i] = lg; b2[i] = lb; continue; }
+    const L = 0.2126 * (src[j] / 255) + 0.7152 * (src[j + 1] / 255) + 0.0722 * (src[j + 2] / 255);
+    let shade = L / r;
+    shade = shade <= 1 ? Math.pow(Math.max(shade, 0), 0.95) : 1 + (shade - 1) * 0.85;
+    const hi = smoothstep(0.66, 0.90, L);
+    g[i] = (1 - hi) * shade * ww;
+    const keep = hi * ww + (1 - ww);
+    b0[i] = lr * keep; b1[i] = lg * keep; b2[i] = lb * keep;
+  }
+  rec.buf = { g, b0, b1, b2, ref: r };
+  return rec;
+}
+
+function paintInto(rec, hex, ctx) {
+  const { g, b0, b1, b2 } = rec.buf;
+  const tgt = hexToLin(hex);
+  const tr = tgt[0], tg = tgt[1], tb = tgt[2];
+  const out = rec.out, src = rec.src, w = rec.w;
+  for (let i = 0, j = 0; i < N_PIX; i++, j += 4) {
+    const ww = w[i];
+    if (ww < 0.002) { out[j] = src[j]; out[j + 1] = src[j + 1]; out[j + 2] = src[j + 2]; out[j + 3] = 255; continue; }
+    const gi = g[i];
+    let r = tr * gi + b0[i], gg = tg * gi + b1[i], b = tb * gi + b2[i];
+    out[j] = LUT_SRGB[r >= 1 ? 4095 : (r <= 0 ? 0 : (r * 4095) | 0)];
+    out[j + 1] = LUT_SRGB[gg >= 1 ? 4095 : (gg <= 0 ? 0 : (gg * 4095) | 0)];
+    out[j + 2] = LUT_SRGB[b >= 1 ? 4095 : (b <= 0 ? 0 : (b * 4095) | 0)];
+    out[j + 3] = 255;
+  }
+  ctx.putImageData(rec.outImg, 0, 0);
+}
+
+/* ------------------------------------------------------------------ showcase photo helpers */
 function photoUrl(car, view) {
   return view === 'rear' ? (car.photoRear || car.thumbPath) : (car.photoFront || car.thumbPath);
 }
-function photoDownloadUrl(car, view) {
-  return view === 'rear' ? (car.photoRearJpg || car.photoRear || car.thumbPath) : (car.photoFrontJpg || car.photoFront || car.thumbPath);
-}
-let displayToken = 0;
-function showPhoto(url, alt) {
-  const token = ++displayToken;
-  const ph = $('#scPhoto');
-  const bg = $('#scPhotoBg');
-  const pre = new Image();
-  pre.onload = () => {
-    if (token !== displayToken) return;
-    ph.classList.add('fading');
-    requestAnimationFrame(() => {
-      ph.src = url; bg.src = url; ph.alt = alt || '';
-      const clear = () => ph.classList.remove('fading');
-      ph.onload = clear;
-      setTimeout(clear, 240);
-    });
-  };
-  pre.onerror = () => {
-    if (token !== displayToken) return;
-    ph.src = url; bg.src = url; ph.alt = alt || '';
-    ph.classList.remove('fading');
-  };
-  pre.src = url;
+function currentPaint(car) {
+  const cfg = cfgFor(car.slug);
+  const sel = selFor(car.slug);
+  if (!cfg || !sel) return { id: 'factory', hex: car.defaultColorHex || '#888888', name: car.colorName || '', finish: car.paintFinish || 'metallic', price: 0, default: true };
+  const p = cfg.paints.find((x) => x.id === sel.paint) || cfg.paints[0];
+  return p;
 }
 
+function fitCanvas() {
+  const wrap = $('#photoWrap'); const cv = $('#scCanvas');
+  if (!wrap || !cv || wrap.hidden) return;
+  const rw = wrap.clientWidth, rh = wrap.clientHeight;
+  if (!rw || !rh) return;
+  const ar = PHOTO_W / PHOTO_H;
+  let w = rw, h = w / ar;
+  if (h > rh) { h = rh; w = h * ar; }
+  cv.style.width = Math.round(w) + 'px';
+  cv.style.height = Math.round(h) + 'px';
+}
+
+async function showPhoto(car, view) {
+  const token = ++photoToken;
+  const url = photoUrl(car, view);
+  const bg = $('#scPhotoBg');
+  bg.src = url;
+  const cv = $('#scCanvas');
+  const ctx = cv.getContext('2d', { willReadFrequently: false });
+  cv.classList.add('fading');
+  try {
+    const rec = await loadPhotoData(url);
+    if (token !== photoToken) return;
+    curPhoto = { car, view, rec };
+    await drawSelection(rec, car, view, ctx, token);
+  } catch (e) {
+    console.warn('photo load failed', e);
+  }
+  if (token === photoToken) requestAnimationFrame(() => cv.classList.remove('fading'));
+}
+
+async function drawSelection(rec, car, view, ctx, token) {
+  const paint = currentPaint(car);
+  if (paint.default) {
+    ctx.putImageData(rec.origImg, 0, 0);
+    rec.shownHex = paint.hex;
+    return;
+  }
+  await ensureMaskBuf(car, view, rec);
+  if (token != null && token !== photoToken) return;
+  paintInto(rec, paint.hex, ctx);
+  rec.shownHex = paint.hex;
+}
+
+async function refreshPhotoPaint() {
+  const car = currentCar();
+  if (!car || state.tab !== 'photo') return;
+  if (!curPhoto || curPhoto.car.slug !== car.slug || curPhoto.view !== state.view) {
+    showPhoto(car, state.view);
+    return;
+  }
+  const token = photoToken;
+  const ctx = $('#scCanvas').getContext('2d');
+  await drawSelection(curPhoto.rec, car, state.view, ctx, token);
+}
+
+async function renderPhotoCanvas(car, view) {
+  const rec = await loadPhotoData(photoUrl(car, view));
+  const paint = currentPaint(car);
+  const oc = document.createElement('canvas'); oc.width = PHOTO_W; oc.height = PHOTO_H;
+  const octx = oc.getContext('2d');
+  if (paint.default) {
+    octx.putImageData(rec.origImg, 0, 0);
+  } else {
+    await ensureMaskBuf(car, view, rec);
+    paintInto(rec, paint.hex, octx);
+  }
+  return oc;
+}
+
+async function savePhoto(view) {
+  const car = currentCar();
+  if (!car) return;
+  const paint = currentPaint(car);
+  showToast('화보 저장 준비 중…');
+  try {
+    const oc = await renderPhotoCanvas(car, view);
+    oc.toBlob((blob) => {
+      if (!blob) { showToast('화보 저장에 실패했어요'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `GMS-${car.slug}_${view}_${paint.id}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('화보 저장됨');
+    }, 'image/jpeg', 0.92);
+  } catch (e) {
+    showToast('화보 저장에 실패했어요');
+  }
+}
+
+/* ================================================================== CONFIGURATOR UI */
 function updateInfoUI(car) {
   if (!car) return;
   const i = state.idx;
+  const cfg = cfgFor(car.slug);
   $('#scIndex').textContent = `${pad2(i + 1)} / ${pad2(state.cars.length)}`;
-  const setEk = (el, field, val) => { el.dataset.ek = `car.${car.slug}.${field}`; el.textContent = val; };
+  const setEk = (el, field, val) => { if (!el) return; el.dataset.ek = `car.${car.slug}.${field}`; el.textContent = val; };
   setEk($('#vName'), 'name', car.name);
   setEk($('#vBadge'), 'badge', car.badge);
   setEk($('#vCat'), 'category', car.category);
@@ -238,19 +558,13 @@ function updateInfoUI(car) {
   setEk($('#vDesc'), 'description', car.description);
   setEk($('#vQuote'), 'quote', car.quote);
   $('#vPlate').textContent = car.plateText || `GMS · ${car.name}`;
+  $('#vSegment').textContent = cfg ? `GMS GLOBAL · ${cfg.segment}` : 'GMS GLOBAL · BUILD & PRICE';
+  $('#vFrom').textContent = cfg ? `${wonFull(cfg.fromPrice)}부터` : '';
   const d = car.dims || {};
   $('#dL').textContent = fmtMm(d.L || 0);
   $('#dW').textContent = fmtMm(d.W || 0);
   $('#dH').textContent = fmtMm(d.H || 0);
   $('#dB').textContent = fmtMm(d.wheelbase || 0);
-  $('#vColorDot').style.background = car.defaultColorHex || '#888';
-  $('#vColorName').textContent = car.colorName || '';
-
-  // photo tab
-  $('#scSaveFront').href = car.photoFrontJpg || car.photoFront || '#';
-  $('#scSaveFront').setAttribute('download', `GMS-${car.slug}_front.jpg`);
-  $('#scSaveRear').href = car.photoRearJpg || car.photoRear || '#';
-  $('#scSaveRear').setAttribute('download', `GMS-${car.slug}_rear.jpg`);
 
   // 3D tab bits that are safe without the module
   $('#stagePoster').src = car.photoFront || car.thumbPath || '';
@@ -260,6 +574,367 @@ function updateInfoUI(car) {
   applyEditable();
 }
 
+function renderTrims(car, cfg, sel) {
+  const wrap = $('#trimList');
+  wrap.innerHTML = cfg.trims.map((t, i) => `
+    <button class="trim-card${i === sel.trim ? ' on' : ''}" type="button" data-trim="${i}" role="radio" aria-checked="${i === sel.trim}">
+      <span class="trim-top"><span class="trim-name">${esc(t.name)}</span><span class="trim-price">${esc(wonFull(t.price))}</span></span>
+      <span class="trim-desc">${esc(t.desc || '')}</span>
+      <span class="trim-feats">${(t.features || []).map((f) => `<span>${esc(f)}</span>`).join('')}</span>
+    </button>`).join('');
+}
+
+function renderPaints(car, cfg, sel) {
+  const wrap = $('#paintGrid');
+  const ti = sel.trim;
+  wrap.innerHTML = cfg.paints.map((p) => {
+    const locked = isLocked(p, ti);
+    const on = p.id === sel.paint && !locked;
+    const priceTxt = p.default ? '기본' : wonPlus(p.price);
+    return `
+    <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}">
+      ${locked ? `<span class="p-lock">🔒 ${esc(trimNameAt(cfg, p.minTrim))}</span>` : ''}
+      <span class="p-swatch" style="background:${esc(p.hex)}"></span>
+      <span class="p-name">${esc(p.name)}</span>
+      <span class="p-price${p.price ? '' : ' free'}">${esc(priceTxt)}</span>
+    </button>`;
+  }).join('');
+  const paint = cfg.paints.find((p) => p.id === sel.paint) || cfg.paints[0];
+  $('#vColorDot').style.background = paint.hex;
+  $('#vColorName').textContent = paint.name + (paint.default ? ' (기본)' : '');
+  $('#paintPrice').textContent = paint.default ? '공장 기본 컬러' : (paint.price ? `${wonPlus(paint.price)} · ${paint.finish}` : paint.finish);
+  $('#paintHint').textContent = `차체 색이 실시간으로 바뀝니다 · ${cfg.paints.length}컬러`;
+}
+
+function optRadioRow(attrs, on, name, desc, rightHTML, extraClass = '') {
+  return `<button class="opt-item${on ? ' on' : ''}${extraClass}" type="button" ${attrs} role="radio" aria-checked="${on}">
+    <span class="opt-radio"></span>
+    <span class="opt-main"><span class="opt-name">${esc(name)}</span>${desc ? `<span class="opt-desc">${esc(desc)}</span>` : ''}</span>
+    <span class="opt-right">${rightHTML}</span>
+  </button>`;
+}
+
+function renderPowertrains(car, cfg, sel) {
+  const ti = sel.trim;
+  $('#powertrainList').innerHTML = cfg.powertrains.map((p) => {
+    const locked = isLocked(p, ti);
+    const on = p.id === sel.powertrain && !locked;
+    const desc = `${p.power}ps · ${p.zero}초 · ${p.eff} · ${p.drive}`;
+    if (locked) {
+      return `<div class="opt-item locked" role="radio" aria-disabled="true">
+        <span class="opt-radio"></span>
+        <span class="opt-main"><span class="opt-name">${esc(p.name)}</span><span class="opt-desc">${esc(desc)}</span></span>
+        <span class="opt-right"><span class="opt-lockmsg">${esc(trimNameAt(cfg, p.minTrim))} 전용</span><button class="upgrade-btn" type="button" data-upgrade="${p.minTrim}">업그레이드</button></span>
+      </div>`;
+    }
+    const right = `<span class="opt-price${p.price ? '' : ' free'}">${esc(p.price ? wonPlus(p.price) : '기본')}</span>`;
+    return optRadioRow(`data-pt="${esc(p.id)}"`, on, p.name, desc, right);
+  }).join('');
+}
+
+function renderWheels(car, cfg, sel) {
+  const ti = sel.trim;
+  $('#wheelList').innerHTML = cfg.wheels.map((w) => {
+    const locked = isLocked(w, ti);
+    const on = w.id === sel.wheel && !locked;
+    const desc = w.desc || `${w.size}인치`;
+    if (locked) {
+      return `<div class="opt-item locked" role="radio" aria-disabled="true">
+        <span class="opt-radio"></span>
+        <span class="opt-main"><span class="opt-name">${esc(w.name)}</span><span class="opt-desc">${esc(desc)}</span></span>
+        <span class="opt-right"><span class="opt-lockmsg">${esc(trimNameAt(cfg, w.minTrim))} 전용</span><button class="upgrade-btn" type="button" data-upgrade="${w.minTrim}">업그레이드</button></span>
+      </div>`;
+    }
+    const right = `<span class="opt-price${w.price ? '' : ' free'}">${esc(w.price ? wonPlus(w.price) : '기본')}</span>`;
+    return optRadioRow(`data-wheel="${esc(w.id)}"`, on, w.name, desc, right);
+  }).join('');
+}
+
+function renderInteriors(car, cfg, sel) {
+  const ti = sel.trim;
+  $('#interiorList').innerHTML = cfg.interiors.map((it) => {
+    const locked = isLocked(it, ti);
+    const on = it.id === sel.interior && !locked;
+    return `<button class="int-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-int="${esc(it.id)}" ${locked ? 'aria-disabled="true"' : ''} aria-checked="${on}" role="radio">
+      <span class="int-swatch" style="background:${esc(it.hex)}"></span>
+      <span class="int-name">${esc(it.name)}</span>
+      <span class="int-meta${!locked && !it.price ? ' free' : ''}${locked ? ' lockmsg' : ''}">${locked ? `🔒 ${esc(trimNameAt(cfg, it.minTrim))}` : (it.price ? `${esc(wonPlus(it.price))} · ${esc(it.material)}` : '기본')}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderPackages(car, cfg, sel) {
+  const ti = sel.trim;
+  $('#packageList').innerHTML = cfg.packages.map((pkg) => {
+    const included = isIncluded(pkg, ti);
+    const locked = !included && isLocked(pkg, ti);
+    const on = included || (!locked && sel.packages.includes(pkg.id));
+    const needName = trimNameAt(cfg, pkg.minTrim);
+    const needTxt = pkg.minTrim >= 2 ? `${needName} 전용` : `${needName} 이상`;
+    if (included) {
+      return `<div class="opt-item included" role="checkbox" aria-checked="true" aria-disabled="true">
+        <span class="opt-radio"></span>
+        <span class="opt-main"><span class="pkg-head"><span class="opt-name">${esc(pkg.name)}</span><span class="pkg-badge free">기본 포함</span></span><span class="opt-desc">${esc(pkg.desc)}</span></span>
+        <span class="opt-right"><span class="opt-price incl">포함</span></span>
+      </div>`;
+    }
+    if (locked) {
+      return `<div class="opt-item locked" role="checkbox" aria-checked="false" aria-disabled="true">
+        <span class="opt-radio"></span>
+        <span class="opt-main"><span class="pkg-head"><span class="opt-name">${esc(pkg.name)}</span></span><span class="opt-desc">${esc(pkg.desc)}</span></span>
+        <span class="opt-right"><span class="opt-lockmsg">${esc(needTxt)}</span><button class="upgrade-btn" type="button" data-upgrade="${pkg.minTrim}">업그레이드</button></span>
+      </div>`;
+    }
+    return `<button class="opt-item${on ? ' on' : ''}" type="button" data-pkg="${esc(pkg.id)}" role="checkbox" aria-checked="${on}">
+      <span class="opt-radio"></span>
+      <span class="opt-main"><span class="pkg-head"><span class="opt-name">${esc(pkg.name)}</span></span><span class="opt-desc">${esc(pkg.desc)}</span></span>
+      <span class="opt-right"><span class="opt-price">+${num(pkg.price)}만 원</span></span>
+    </button>`;
+  }).join('');
+}
+
+function renderSpecs(cfg, sel) {
+  const pt = cfg.powertrains.find((p) => p.id === sel.powertrain) || cfg.powertrains[0];
+  const setV = (el, txt, small) => { if (!el) return; el.textContent = txt; el.classList.toggle('small-txt', !!small); };
+  setV($('#spPower'), String(pt.power), false);
+  setV($('#spZero'), Number(pt.zero).toFixed(1), false);
+  setV($('#spEff'), pt.eff, String(pt.eff).length > 8);
+  setV($('#spDrive'), pt.drive, String(pt.drive).length > 6);
+}
+
+function renderEstBar(car, cfg, sel, q) {
+  $('#estTotal').textContent = wonFull(q.total);
+  $('#estDelta').textContent = q.deltaText;
+  $('#spTrim').textContent = q.trim.name;
+  $('#spDot').style.background = q.paint.hex;
+  $('#spPaint').textContent = q.paint.name;
+}
+
+function renderCfg(car) {
+  if (!car) return;
+  const cfg = cfgFor(car.slug);
+  if (!cfg) return;
+  const sel = selFor(car.slug);
+  reconcileSel(cfg, sel);
+  renderTrims(car, cfg, sel);
+  renderPaints(car, cfg, sel);
+  renderPowertrains(car, cfg, sel);
+  renderWheels(car, cfg, sel);
+  renderInteriors(car, cfg, sel);
+  renderPackages(car, cfg, sel);
+  renderSpecs(cfg, sel);
+  const q = calcQuote(car, cfg, sel);
+  renderEstBar(car, cfg, sel, q);
+  updateQuoteModalLive();
+  sync3DPaint(car);
+}
+
+/* ------------------------------------------------------------------ selection actions */
+function selectTrim(i, opts = {}) {
+  const car = currentCar(); if (!car) return;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  i = clamp(i, 0, cfg.trims.length - 1);
+  if (sel.trim === i && !opts.force) return;
+  sel.trim = i;
+  reconcileSel(cfg, sel);
+  persistCfg();
+  renderCfg(car);
+  refreshPhotoPaint();
+  if (!opts.silent) showToast(`${cfg.trims[i].name} 트림으로 변경`);
+}
+function selectPaint(id) {
+  const car = currentCar(); if (!car) return false;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const p = cfg.paints.find((x) => x.id === id);
+  if (!p) return false;
+  if (isLocked(p, sel.trim)) {
+    showToast(`${trimNameAt(cfg, p.minTrim)} 전용 컬러입니다`);
+    return false;
+  }
+  if (sel.paint === id) return true;
+  sel.paint = id;
+  persistCfg();
+  renderCfg(car);
+  refreshPhotoPaint();
+  return true;
+}
+function selectPowertrain(id) {
+  const car = currentCar(); if (!car) return;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const it = cfg.powertrains.find((x) => x.id === id);
+  if (!it || isLocked(it, sel.trim)) return;
+  sel.powertrain = id; persistCfg(); renderCfg(car);
+}
+function selectWheel(id) {
+  const car = currentCar(); if (!car) return;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const it = cfg.wheels.find((x) => x.id === id);
+  if (!it || isLocked(it, sel.trim)) return;
+  sel.wheel = id; persistCfg(); renderCfg(car);
+}
+function selectInterior(id) {
+  const car = currentCar(); if (!car) return;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const it = cfg.interiors.find((x) => x.id === id);
+  if (!it || isLocked(it, sel.trim)) return;
+  sel.interior = id; persistCfg(); renderCfg(car);
+}
+function togglePackage(id) {
+  const car = currentCar(); if (!car) return;
+  const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const pkg = cfg.packages.find((x) => x.id === id);
+  if (!pkg) return;
+  if (isIncluded(pkg, sel.trim) || isLocked(pkg, sel.trim)) return;
+  const i = sel.packages.indexOf(id);
+  if (i >= 0) sel.packages.splice(i, 1); else sel.packages.push(id);
+  persistCfg();
+  renderCfg(car);
+}
+function upgradeTrim(minTrim) {
+  selectTrim(minTrim, { silent: true });
+  showToast(`${trimNameAt(cfgFor(currentCar().slug), minTrim)} 트림으로 업그레이드했습니다`);
+}
+
+/* ------------------------------------------------------------------ estimate modal */
+function quotePayload() {
+  const car = currentCar(); const cfg = cfgFor(car.slug); const sel = selFor(car.slug);
+  const q = calcQuote(car, cfg, sel);
+  const tax = taxInfo(car, cfg, q.total);
+  const fin = financeCalc(q.total, state.quote.down, state.quote.months);
+  return { car, cfg, sel, q, tax, fin, down: state.quote.down, months: state.quote.months, rate: state.cfg.meta.finance.ratePct };
+}
+
+function quoteTextFor(p) {
+  const { car, cfg, q, tax, fin, down, months, rate } = p;
+  const lines = [];
+  lines.push('[GMS GLOBAL · 내 차 만들기 견적서]');
+  lines.push(`차량: GMS ${car.name} ${q.trim.name}`);
+  lines.push('');
+  for (const r of q.rows) {
+    if (r.free) lines.push(`· ${r.group}: ${r.name} (${r.note})`);
+    else if (r.group === '트림') lines.push(`· 트림: ${r.name} ${num(r.price)}만 원`);
+    else lines.push(`· ${r.group}: ${r.name} +${num(r.price)}만 원`);
+  }
+  lines.push('');
+  lines.push(`차량가 합계: ${wonFull(q.total)}`);
+  lines.push(`${tax.label}: ${wonFull(tax.tax)}${tax.relief ? ` (감면 -${num(tax.relief)}만 원)` : ''}`);
+  lines.push(`예상 월 납입금: ${fin.monthly.toFixed(1)}만 원 (선수금 ${down}% · ${months}개월 · 연 ${rate}% 기준)`);
+  lines.push('');
+  lines.push('※ 모든 금액은 예시이며 실제 판매 견적이 아닙니다.');
+  return lines.join('\n');
+}
+
+function renderQuoteModal() {
+  if (!state.quoteOpen) return;
+  const car = currentCar(); if (!car) return;
+  const p = quotePayload();
+  const { cfg, q, tax, fin } = p;
+  $('#qmCar').textContent = `${car.name} ${q.trim.name}`;
+  $('#qmBreakdown').innerHTML = q.rows.map((r) => `
+    <div class="qm-row"><span class="g">${esc(r.group)}</span><span class="n">${esc(r.name)}</span>
+      <span class="p${r.free || r.price === 0 ? ' free' : ''}">${r.free ? esc(r.note || '포함') : (r.group === '트림' ? esc(wonFull(r.price)) : esc(wonPlus(r.price)))}</span></div>`).join('');
+  $('#qmTotal').textContent = wonFull(q.total);
+  $('#qmTaxLabel').textContent = tax.label;
+  $('#qmTax').textContent = wonFull(tax.tax) + (tax.relief ? ` (−${num(tax.relief)})` : '');
+  $('#qmTaxNote').textContent = tax.note;
+  // chips
+  const meta = state.cfg.meta.finance;
+  $('#qmDown').innerHTML = meta.downOptions.map((d) => `<button type="button" data-down="${d}" class="${p.down === d ? 'on' : ''}" aria-pressed="${p.down === d}">${d}%</button>`).join('');
+  $('#qmMonths').innerHTML = meta.months.map((m) => `<button type="button" data-months="${m}" class="${p.months === m ? 'on' : ''}" aria-pressed="${p.months === m}">${m}개월</button>`).join('');
+  $('#qmMonthly').textContent = `${fin.monthly.toFixed(1)}만 원`;
+  $('#qmMonthlyNote').textContent = `선수금 ${num(Math.round(fin.principal && q.total * p.down / 100))}만 원 · 잔액 ${num(Math.round(q.total - q.total * p.down / 100))}만 원 · 연 ${p.rate}% 기준 (취득세·보험료 별도)`;
+  $('#qmText').textContent = quoteTextFor(p);
+}
+function updateQuoteModalLive() { if (state.quoteOpen) renderQuoteModal(); }
+
+function openQuote() {
+  const car = currentCar(); if (!car) return;
+  state.quoteOpen = true;
+  const m = $('#quoteModal');
+  m.hidden = false;
+  renderQuoteModal();
+  $('#qmBody').scrollTop = 0;
+  $('#qmOk').focus({ preventScroll: true });
+}
+function closeQuote() {
+  state.quoteOpen = false;
+  $('#quoteModal').hidden = true;
+}
+function setQuoteOpt(group, val) {
+  if (group === 'down') state.quote.down = Number(val);
+  if (group === 'months') state.quote.months = Number(val);
+  persistCfg();
+  renderQuoteModal();
+}
+function quoteJson() {
+  const p = quotePayload();
+  return {
+    brand: 'GMS GLOBAL', model: p.car.name, trim: p.q.trim.name,
+    selections: {
+      trim: p.q.trim.name, paint: p.q.paint.name, paintHex: p.q.paint.hex,
+      powertrain: p.q.pt.name, wheel: p.q.wh.name, interior: p.q.it.name,
+      packages: p.q.pkgs.map((x) => x.name),
+    },
+    items: p.q.rows.map((r) => ({ group: r.group, name: r.name, priceMan: r.price, included: !!r.free })),
+    deltas: p.q.deltas, vehiclePriceMan: p.q.total,
+    acquisitionTaxEstimateMan: p.tax.tax, acquisitionTaxNote: p.tax.note,
+    finance: { downPct: p.down, months: p.months, annualRatePct: p.rate, monthlyMan: +p.fin.monthly.toFixed(1) },
+    note: '모든 금액은 예시이며 실제 판매 견적이 아닙니다.',
+    createdAt: new Date().toISOString(),
+  };
+}
+async function copyText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { ok = false; }
+  }
+  return ok;
+}
+async function copyQuote() {
+  const p = quotePayload();
+  const ok = await copyText(quoteTextFor(p));
+  showToast(ok ? '견적이 복사되었습니다' : '복사에 실패했어요');
+  if (ok) { /* also show a copyable modal sheet */ showCopySheet(quoteTextFor(p)); }
+}
+function showCopySheet(text) {
+  let sheet = $('#copySheet');
+  if (!sheet) {
+    sheet = document.createElement('div');
+    sheet.id = 'copySheet';
+    sheet.className = 'quote-modal';
+    sheet.innerHTML = `<div class="qm-card" role="document" aria-label="견적 텍스트">
+      <header class="qm-head"><div class="qm-head-txt"><span class="qm-kicker">COPY SHEET</span><h3>견적 텍스트</h3></div>
+      <button id="copySheetClose" class="icon-btn" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div class="qm-body"><pre id="copySheetText" class="qm-text"></pre></div>
+      <footer class="qm-foot"><button id="copySheetClose2" class="pill primary" type="button">닫기</button></footer></div>`;
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('#copySheetClose,#copySheetClose2')) sheet.hidden = true; });
+  }
+  sheet.hidden = false;
+  $('#copySheetText').textContent = text;
+}
+function saveQuoteJson() {
+  const car = currentCar(); if (!car) return;
+  const blob = new Blob([JSON.stringify(quoteJson(), null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `GMS-견적서-${car.slug}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  showToast('견적서 JSON이 저장되었습니다');
+}
+
+/* ================================================================== SHOWCASE */
 function updateViewer3DUI(car) {
   if (!car || !viewerMod) return;
   const base = viewerMod.BASE_MODELS ? viewerMod.BASE_MODELS[car.baseModel] : null;
@@ -276,19 +951,19 @@ function updateShowcaseUI(opts = {}) {
   const car = currentCar();
   if (!car) return;
   updateInfoUI(car);
+  renderCfg(car);
   // photo + view segment
   $$('#scViewSeg .seg-btn').forEach((b) => {
     const on = b.dataset.photoView === state.view;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  if (!opts.keepPhoto) showPhoto(photoUrl(car, state.view), `${car.name} 실사 스튜디오 화보 · ${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'}`);
+  if (!opts.keepPhoto) showPhoto(car, state.view);
+  fitCanvas();
   // 3D
   updateViewer3DUI(car);
   if (state.tab === '3d' && viewer) {
-    window.__VIEWER_READY__ = false;
-    showLoading(car);
-    try { viewer.open(car); } catch (e) { showViewerError(e); }
+    openViewerForCurrent(car);
   }
 }
 
@@ -303,7 +978,7 @@ function setPhotoView(view) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  showPhoto(photoUrl(car, view), `${car.name} 실사 스튜디오 화보 · ${view === 'rear' ? '뒤 3/4' : '앞 3/4'}`);
+  showPhoto(car, view);
 }
 
 /* ---------------- showcase open / close / navigate ---------------- */
@@ -319,10 +994,12 @@ function openShowcase(slug) {
   updateShowcaseUI();
   if (state.tab === 'photo') applyTabUI();
   flashSwipeHint();
+  fitCanvas();
   window.scrollTo(0, 0);
 }
 function closeShowcase() {
   closeLightbox();
+  if (state.quoteOpen) closeQuote();
   const sc = $('#showcase');
   sc.hidden = true;
   sc.setAttribute('aria-hidden', 'true');
@@ -339,6 +1016,7 @@ function stepCar(delta) {
   state.view = 'front';
   updateShowcaseUI();
   flashSwipeHint();
+  $('#sideScroll').scrollTop = 0;
 }
 function flashSwipeHint() {
   const el = $('#scSwipeHint');
@@ -357,13 +1035,34 @@ function applyTabUI() {
     b.setAttribute('aria-selected', String(on));
   });
   $('#photoWrap').hidden = !isPhoto;
-  $('#scBottom').hidden = !isPhoto;
-  $('#scZoom').hidden = !isPhoto;
-  $('#photoPanel').hidden = !isPhoto;
-  $('#threePanel').hidden = isPhoto;
   $('#stage').hidden = isPhoto;
+  $('#cfgWrap').hidden = !isPhoto;
+  $('#threePanel').hidden = isPhoto;
+  $('#carDetails').hidden = !isPhoto;
   if (!isPhoto) $('#scSwipeHint').classList.remove('show');
+  if (isPhoto) { fitCanvas(); refreshPhotoPaint(); }
 }
+function effectiveViewerCar(car) {
+  const paint = currentPaint(car);
+  return { ...car, defaultColorHex: paint.hex, paintFinish: paint.finish || car.paintFinish };
+}
+function openViewerForCurrent(car) {
+  if (!viewer) return;
+  window.__VIEWER_READY__ = false;
+  showLoading(car);
+  setLightUI();
+  const spin = $('#btnSpin'); spin.classList.remove('on'); spin.setAttribute('aria-pressed', 'false');
+  viewer.setAutoRotate(false);
+  try { viewer.open(effectiveViewerCar(car)); } catch (e) { showViewerError(e); }
+}
+function sync3DPaint(car) {
+  if (!viewer || !car || state.tab !== '3d') return;
+  const paint = currentPaint(car);
+  try { viewer.applyPaint(paint.hex, paint.finish); } catch (e) {}
+  $('#swatchName').textContent = paint.name;
+  markSwatch(paint.hex);
+}
+
 async function setTab(tab) {
   if (tab !== 'photo' && tab !== '3d') return;
   if (state.tab === tab && (tab === 'photo' || viewer)) { applyTabUI(); return; }
@@ -375,17 +1074,12 @@ async function setTab(tab) {
     if (!car || !viewer) return;
     viewer.resize();
     updateViewer3DUI(car);
-    window.__VIEWER_READY__ = false;
-    showLoading(car);
-    setLightUI();
-    const spin = $('#btnSpin'); spin.classList.remove('on'); spin.setAttribute('aria-pressed', 'false');
-    viewer.setAutoRotate(false);
-    try { viewer.open(car); } catch (e) { showViewerError(e); }
+    openViewerForCurrent(car);
   } else {
     if (viewer) { try { viewer.close(); } catch (e) {} }
     window.__VIEWER_READY__ = false;
     const c = currentCar();
-    if (c) showPhoto(photoUrl(c, state.view), `${c.name} 실사 스튜디오 화보`);
+    if (c) showPhoto(c, state.view);
   }
 }
 
@@ -409,7 +1103,8 @@ function ensureViewer3D() {
         onError: (err) => showViewerError(err),
         onStageCredit: (txt) => { const el = $('#vStageCredit'); if (el) el.textContent = txt; },
       });
-      if (car) updateViewer3DUI(car);
+      const c = currentCar();
+      if (c) updateViewer3DUI(c);
       window.__3D_READY__ = true;
       return viewer;
     } catch (err) {
@@ -454,25 +1149,28 @@ function onViewerReady() {
   hint.classList.add('show');
   clearTimeout(hintTimer);
   hintTimer = setTimeout(() => hint.classList.remove('show'), 4200);
+  const car = currentCar();
+  if (car) {
+    const paint = currentPaint(car);
+    $('#swatchName').textContent = paint.name;
+    markSwatch(paint.hex);
+  }
 }
 
 function renderSwatches(car) {
   const wrap = $('#swatches');
-  if (!viewerMod || !viewerMod.SWATCHES) return;
-  const defHex = (car.defaultColorHex || '#888888').toLowerCase();
-  const list = [{ hex: car.defaultColorHex, name: car.colorName, def: true }].concat(
-    viewerMod.SWATCHES.filter((s) => s.hex.toLowerCase() !== defHex)
-  );
-  wrap.innerHTML = list.map((s) =>
-    `<button class="swatch${s.def ? ' def' : ''}" type="button" data-hex="${esc(s.hex)}" data-name="${esc(s.name)}" title="${esc(s.name)}" aria-label="${esc(s.name)}" aria-pressed="false" style="--c:${esc(s.hex)}"><span></span></button>`
-  ).join('');
-  $('#swatchName').textContent = car.colorName;
-  markSwatch(car.defaultColorHex);
+  const cfg = cfgFor(car.slug);
+  if (!wrap || !cfg) return;
+  const ti = selFor(car.slug).trim;
+  wrap.innerHTML = cfg.paints.map((p) => {
+    const locked = isLocked(p, ti);
+    return `<button class="swatch${locked ? ' locked' : ''}" type="button" data-pid="${esc(p.id)}" data-hex="${esc(p.hex)}" data-name="${esc(p.name)}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}" aria-label="${esc(p.name)}" aria-pressed="false" style="--c:${esc(p.hex)}"><span></span></button>`;
+  }).join('');
 }
 function markSwatch(hex) {
   const h = String(hex || '').toLowerCase();
   $$('#swatches .swatch').forEach((b) => {
-    const on = b.dataset.hex.toLowerCase() === h;
+    const on = b.dataset.hex.toLowerCase() === h && !b.classList.contains('locked');
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
@@ -496,23 +1194,31 @@ function setLightUI() {
 }
 
 /* ---------------- lightbox (tap-to-zoom) ---------------- */
-function openLightbox(kind) {
+async function openLightbox() {
   const car = currentCar();
   if (!car) return;
-  state.lightbox = kind;
-  const img = $('#lbImg');
+  state.lightbox = 'photo';
   const lb = $('#lightbox');
   const view = $('#lbView');
   view.classList.remove('zoomed');
   $('#lbZoom').classList.remove('on');
   $('#lbZoom').setAttribute('aria-pressed', 'false');
   $('#lbZoom').textContent = '1× 확대';
-  img.src = photoUrl(car, state.view);
-  img.alt = `${car.name} 실사 화보`;
-  $('#lbTitle').textContent = `GMS · ${car.name} — 실사 화보 (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})`;
-  $('#lbDownload').href = photoDownloadUrl(car, state.view);
-  $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}.jpg`);
+  const paint = currentPaint(car);
+  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})`;
   lb.hidden = false;
+  try {
+    const oc = await renderPhotoCanvas(car, state.view);
+    const blob = await new Promise((res) => oc.toBlob(res, 'image/jpeg', 0.92));
+    if (lbBlobUrl) URL.revokeObjectURL(lbBlobUrl);
+    lbBlobUrl = blob ? URL.createObjectURL(blob) : oc.toDataURL('image/jpeg', 0.92);
+    $('#lbImg').src = lbBlobUrl;
+    $('#lbImg').alt = `${car.name} ${paint.name} 실사 화보`;
+    $('#lbDownload').href = lbBlobUrl;
+    $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}_${paint.id}.jpg`);
+  } catch (e) {
+    $('#lbImg').src = photoUrl(car, state.view);
+  }
 }
 function closeLightbox() {
   if (!state.lightbox) { const lb = $('#lightbox'); if (lb) lb.hidden = true; return; }
@@ -576,20 +1282,7 @@ function exportData() {
 
 async function copyJson() {
   const text = JSON.stringify(exportData(), null, 2);
-  let ok = false;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
-  } catch (e) { ok = false; }
-  if (!ok) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      ok = document.execCommand('copy');
-      ta.remove();
-    } catch (e) { ok = false; }
-  }
+  const ok = await copyText(text);
   showToast(ok ? 'JSON 복사됨' : '복사에 실패했어요');
 }
 function downloadJson() {
@@ -608,7 +1301,7 @@ function doReset() {
   state.cars = state.data.cars.map((c) => ({ ...c }));
   clearTimeout(saveTimer);
   reRenderAll();
-  if (!$('#showcase').hidden && currentCar()) updateShowcaseUI({ keepPhoto: true });
+  if (!$('#showcase').hidden && currentCar()) updateShowcaseUI({ keepPhoto: false });
   showToast('초기화됨');
 }
 
@@ -622,7 +1315,7 @@ function attachPhotoGestures() {
   let sx = 0, sy = 0, moved = false, tracking = false;
   wrap.addEventListener('pointerdown', (e) => {
     if (state.tab !== 'photo') return;
-    if (e.target.closest('button, a, .sc-bottom')) return;
+    if (e.target.closest('button, a, .sc-bottom, .stage-pill')) return;
     tracking = true; moved = false; sx = e.clientX; sy = e.clientY;
   });
   wrap.addEventListener('pointermove', (e) => {
@@ -632,13 +1325,13 @@ function attachPhotoGestures() {
   wrap.addEventListener('pointerup', (e) => {
     if (!tracking) return;
     tracking = false;
-    if (e.target.closest('button, a, .sc-bottom')) return;
+    if (e.target.closest('button, a, .sc-bottom, .stage-pill')) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       setPhotoView(dx < 0 ? 'rear' : 'front');
       flashSwipeHint();
-    } else if (!moved && e.target === $('#scPhoto')) {
-      openLightbox('photo');
+    } else if (!moved) {
+      openLightbox();
     }
   });
   wrap.addEventListener('pointercancel', () => { tracking = false; });
@@ -656,7 +1349,7 @@ function bindEvents() {
     if (b) setFilter(b.dataset.cat);
   });
 
-  // open showcase from gallery cards / hero feature (editable text keeps its own click in edit mode)
+  // open showcase from gallery cards / hero feature / hero CTA (editable text keeps its own click in edit mode)
   document.addEventListener('click', (e) => {
     if (state.editMode && e.target.closest('[data-ek]')) return;
     const open = e.target.closest('[data-open]');
@@ -676,17 +1369,71 @@ function bindEvents() {
     if (b) setPhotoView(b.dataset.photoView);
   });
   // zoom button
-  $('#scZoom').addEventListener('click', () => openLightbox('photo'));
+  $('#scZoom').addEventListener('click', () => openLightbox());
+  // save buttons
+  $('#scSaveFront').addEventListener('click', () => savePhoto('front'));
+  $('#scSaveRear').addEventListener('click', () => savePhoto('rear'));
 
   // tabs
   $$('.sc-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+  // configurator delegated clicks
+  const side = $('#scSide');
+  side.addEventListener('click', (e) => {
+    const up = e.target.closest('[data-upgrade]');
+    if (up) { e.preventDefault(); e.stopPropagation(); upgradeTrim(Number(up.dataset.upgrade)); return; }
+    const tr = e.target.closest('[data-trim]');
+    if (tr) { selectTrim(Number(tr.dataset.trim)); return; }
+    const pt = e.target.closest('[data-paint]');
+    if (pt) { selectPaint(pt.dataset.paint); return; }
+    const pw = e.target.closest('[data-pt]');
+    if (pw) { selectPowertrain(pw.dataset.pt); return; }
+    const wh = e.target.closest('[data-wheel]');
+    if (wh) { selectWheel(wh.dataset.wheel); return; }
+    const it = e.target.closest('[data-int]');
+    if (it) {
+      const cfg = cfgFor(currentCar().slug); const sel = selFor(currentCar().slug);
+      const obj = cfg.interiors.find((x) => x.id === it.dataset.int);
+      if (obj && isLocked(obj, sel.trim)) { showToast(`${trimNameAt(cfg, obj.minTrim)} 전용 내장 테마입니다`); return; }
+      selectInterior(it.dataset.int); return;
+    }
+    const pk = e.target.closest('[data-pkg]');
+    if (pk) { togglePackage(pk.dataset.pkg); return; }
+    const step = e.target.closest('#cfgSteps [data-step]');
+    if (step) {
+      const target = document.getElementById(step.dataset.step);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $$('#cfgSteps button').forEach((b) => b.classList.toggle('on', b === step));
+      return;
+    }
+    const sw = e.target.closest('#swatches .swatch');
+    if (sw) {
+      const cfg = cfgFor(currentCar().slug); const p = cfg && cfg.paints.find((x) => x.id === sw.dataset.pid);
+      if (p && isLocked(p, selFor(currentCar().slug).trim)) { showToast(`${trimNameAt(cfg, p.minTrim)} 전용 컬러입니다`); return; }
+      selectPaint(sw.dataset.pid);
+      return;
+    }
+  });
+
+  $('#btnQuote').addEventListener('click', openQuote);
+  $('#qmClose').addEventListener('click', closeQuote);
+  $('#qmOk').addEventListener('click', closeQuote);
+  $('#quoteModal').addEventListener('click', (e) => {
+    if (e.target === $('#quoteModal')) { closeQuote(); return; }
+    const d = e.target.closest('[data-down]');
+    if (d) { setQuoteOpt('down', d.dataset.down); return; }
+    const m = e.target.closest('[data-months]');
+    if (m) { setQuoteOpt('months', m.dataset.months); return; }
+  });
+  $('#qmCopy').addEventListener('click', copyQuote);
+  $('#qmSave').addEventListener('click', saveQuoteJson);
 
   // 3D controls (work once the viewer is loaded)
   $('#btnRetry').addEventListener('click', () => {
     const c = currentCar();
     if (!c) return;
-    if (viewer) { showLoading(c); window.__VIEWER_READY__ = false; viewer.open(c); }
-    else ensureViewer3D().then((v) => { if (v) { v.resize(); showLoading(c); v.open(c); } });
+    if (viewer) { showLoading(c); window.__VIEWER_READY__ = false; viewer.open(effectiveViewerCar(c)); }
+    else ensureViewer3D().then((v) => { if (v) { v.resize(); showLoading(c); v.open(effectiveViewerCar(c)); } });
   });
   $('#presets').addEventListener('click', (e) => {
     const b = e.target.closest('[data-view]');
@@ -708,18 +1455,10 @@ function bindEvents() {
     viewer.setStage(next);
     setLightUI();
   });
-  $('#swatches').addEventListener('click', (e) => {
-    const b = e.target.closest('.swatch');
-    if (!b || !viewer) return;
-    const hex = b.dataset.hex;
-    viewer.applyPaint(hex);
-    markSwatch(hex);
-    $('#swatchName').textContent = b.dataset.name;
-  });
 
   // lightbox
   $('#lbClose').addEventListener('click', closeLightbox);
-  $('#lbZoom').addEventListener('click', (e) => toggleLightboxZoom(null));
+  $('#lbZoom').addEventListener('click', () => toggleLightboxZoom(null));
   $('#lbView').addEventListener('click', (e) => {
     const view = $('#lbView');
     if (view.classList.contains('zoomed')) { toggleLightboxZoom(null); return; }
@@ -766,6 +1505,15 @@ function bindEvents() {
       if (e.key === 'Escape') { el.blur(); return; }
     }
     if (e.defaultPrevented) return;
+    const sheet = $('#copySheet');
+    if (sheet && !sheet.hidden) {
+      if (e.key === 'Escape') sheet.hidden = true;
+      return;
+    }
+    if (state.quoteOpen) {
+      if (e.key === 'Escape') closeQuote();
+      return;
+    }
     if (state.lightbox) {
       if (e.key === 'Escape') {
         if ($('#lbView').classList.contains('zoomed')) toggleLightboxZoom(null);
@@ -805,9 +1553,12 @@ function bindEvents() {
   window.addEventListener('resize', setHeaderVar);
   window.addEventListener('orientationchange', () => setTimeout(setHeaderVar, 150));
 
-  window.addEventListener('resize', () => {
+  const onResize = () => {
+    fitCanvas();
     if (viewer && state.tab === '3d') { try { viewer.resize(); } catch (e) {} }
-  });
+  };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', () => setTimeout(onResize, 180));
 
   attachPhotoGestures();
 }
@@ -816,10 +1567,16 @@ function bindEvents() {
 async function boot() {
   bindEvents();
   try {
-    const res = await fetch('data/cars.json', { cache: 'no-store' });
+    const [res, resCfg] = await Promise.all([
+      fetch('data/cars.json', { cache: 'no-store' }),
+      fetch('data/configurator.json', { cache: 'no-store' }),
+    ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
+    if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
     const data = await res.json();
+    const cfg = await resCfg.json();
     state.data = data;
+    state.cfg = cfg;
     let ov = null;
     try { ov = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { ov = null; }
     if (ov && typeof ov === 'object') {
@@ -830,10 +1587,12 @@ async function boot() {
     }
     state.brand = { ...data.brand, ...state.overrides.brand };
     state.cars = data.cars.map((c) => ({ ...c, ...(state.overrides.cars[c.slug] || {}) }));
+    loadCfgStore();
     state.loaded = true;
     reRenderAll();
     applyEditable();
     window.__SHOWROOM_LOADED__ = true;
+    window.__CFG_LOADED__ = true;
   } catch (err) {
     const grid = $('#grid');
     if (grid) grid.innerHTML = `<p style="color:#ffc9b8">차량 데이터를 불러오지 못했어요. (${esc(err.message)})</p>`;
@@ -856,13 +1615,36 @@ window.__SHOWROOM__ = {
   viewer: () => viewer,
   setTab: (tab) => setTab(tab),
   setView: (v) => setPhotoView(v),
-  openLightbox: (kind) => openLightbox(kind),
+  openLightbox: () => openLightbox(),
   closeLightbox: () => closeLightbox(),
+  // configurator API
+  cfg: (slug) => cfgFor(slug || (currentCar() ? currentCar().slug : '')),
+  selection: (slug) => { const c = slug ? effectiveCar(slug) : currentCar(); if (!c) return null; const cfg = cfgFor(c.slug); if (!cfg) return null; const sel = selFor(c.slug); reconcileSel(cfg, sel); const q = calcQuote(c, cfg, sel); return { ...sel, packages: [...sel.packages], quote: q, tax: taxInfo(c, cfg, q.total), finance: financeCalc(q.total, state.quote.down, state.quote.months), quoteOpt: { ...state.quote } }; },
+  selectTrim: (i) => selectTrim(i),
+  selectPaint: (id) => selectPaint(id),
+  selectPowertrain: (id) => selectPowertrain(id),
+  selectWheel: (id) => selectWheel(id),
+  selectInterior: (id) => selectInterior(id),
+  togglePackage: (id) => togglePackage(id),
+  upgradeTrim: (i) => upgradeTrim(i),
+  openQuote: () => openQuote(),
+  closeQuote: () => closeQuote(),
+  setQuoteOpt: (g, v) => setQuoteOpt(g, v),
+  quoteText: () => quoteTextFor(quotePayload()),
+  quoteJson: () => quoteJson(),
+  quoteOpen: () => state.quoteOpen,
+  savePhoto: (v) => savePhoto(v || state.view),
+  renderPhotoCanvas: (slug, view, paintId) => {
+    const c = effectiveCar(slug); if (!c) return null;
+    if (paintId) { const s = selFor(c.slug); s.paint = paintId; }
+    return renderPhotoCanvas(c, view || 'front');
+  },
+  fitCanvas: () => fitCanvas(),
   getState: () => ({
     loaded: state.loaded, filter: state.filter, editMode: state.editMode,
     showcaseOpen: !$('#showcase').hidden, slug: currentCar() ? currentCar().slug : null,
     index: state.idx, tab: state.tab, view: state.view,
-    lightbox: state.lightbox, toast: lastToast,
+    lightbox: state.lightbox, toast: lastToast, quoteOpen: state.quoteOpen,
     viewer3d: viewer ? viewer.getState() : null,
   }),
 };
