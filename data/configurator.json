@@ -5409,6 +5409,3036 @@
      "sunset_copper__w3": "photos/variants/rc/no1__sunset_copper__w3.webp"
     }
    }
+  },
+  "compote_ev": {
+   "segment": "전기 준중형 세단",
+   "fuelType": "ELECTRIC",
+   "fromPrice": 3990,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 3990,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 4490,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 4990,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 5490,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "다크 그라파이트 메탈릭",
+     "hex": "#4a525c",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "ev_std",
+     "name": "EV 스탠다드 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.2,
+     "eff": "1회 충전 480km",
+     "drive": "후륜 (2WD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_long",
+     "name": "롱레인지 AWD",
+     "price": 320,
+     "power": 306,
+     "zero": 5.6,
+     "eff": "1회 충전 560km",
+     "drive": "사륜 (AWD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_dual",
+     "name": "듀얼 모터 퍼포먼스",
+     "price": 680,
+     "power": 430,
+     "zero": 4.3,
+     "eff": "1회 충전 520km",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "ELECTRIC"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "18인치 멀티스포크 에어로 휠",
+     "price": 0,
+     "size": 18,
+     "desc": "다크 투톤 멀티스포크 공력 휠"
+    },
+    {
+     "id": "w2",
+     "name": "19인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 19,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "20인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 20,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "new10": {
+   "segment": "미드사이즈 SUV",
+   "fuelType": "GASOLINE",
+   "fromPrice": 4690,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 4690,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 5190,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 5690,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 6190,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "스틸 블루 메탈릭",
+     "hex": "#506b84",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.6,
+     "eff": "복합 11.8km/L",
+     "drive": "후륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
+     "price": 320,
+     "power": 315,
+     "zero": 6.0,
+     "eff": "복합 10.2km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
+     "price": 680,
+     "power": 438,
+     "zero": 4.4,
+     "eff": "복합 9.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "19인치 트윈-Y 멀티스포크 휠",
+     "price": 0,
+     "size": 19,
+     "desc": "투톤 트윈-Y 스포크 SUV 휠"
+    },
+    {
+     "id": "w2",
+     "name": "20인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 20,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "21인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 21,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "g01": {
+   "segment": "엔트리 컴팩트 세단",
+   "fuelType": "GASOLINE",
+   "fromPrice": 1990,
+   "trimCount": 3,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 1990,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 2290,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 2590,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 0,
+     "finish": "pearl",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "desert_sand",
+     "name": "데저트 샌드 매트",
+     "hex": "#9a8a6c",
+     "price": 120,
+     "finish": "matte",
+     "minTrim": 2,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t16_2wd",
+     "name": "1.6 터보 가솔린 2WD",
+     "price": 0,
+     "power": 180,
+     "zero": 8.4,
+     "eff": "복합 14.2km/L",
+     "drive": "전륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t20_2wd",
+     "name": "2.0 터보 가솔린 2WD",
+     "price": 170,
+     "power": 245,
+     "zero": 6.8,
+     "eff": "복합 12.6km/L",
+     "drive": "전륜 (2WD)",
+     "minTrim": 1,
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t20_awd",
+     "name": "2.0 터보 가솔린 AWD",
+     "price": 340,
+     "power": 245,
+     "zero": 6.5,
+     "eff": "복합 11.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "16인치 기하학 멀티블록 휠",
+     "price": 0,
+     "size": 16,
+     "desc": "스케치 전용 멀티블록 패턴 · 팔각 GMS 캡"
+    },
+    {
+     "id": "w2",
+     "name": "17인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 17,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "18인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 18,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "granix": {
+   "segment": "중형 SUV",
+   "fuelType": "GASOLINE",
+   "fromPrice": 4590,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 4590,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 5090,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 5590,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 6090,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "딥 티타늄 실버",
+     "hex": "#727a83",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.6,
+     "eff": "복합 11.8km/L",
+     "drive": "후륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
+     "price": 320,
+     "power": 315,
+     "zero": 6.0,
+     "eff": "복합 10.2km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
+     "price": 680,
+     "power": 438,
+     "zero": 4.4,
+     "eff": "복합 9.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "19인치 트윈-Y 투톤 휠",
+     "price": 0,
+     "size": 19,
+     "desc": "투톤 트윈-Y 멀티스포크 휠"
+    },
+    {
+     "id": "w2",
+     "name": "20인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 20,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "21인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 21,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "roadmax": {
+   "segment": "대형 전동 MPV · 647km",
+   "fuelType": "ELECTRIC",
+   "fromPrice": 6890,
+   "trimCount": 3,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 6890,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "black_edition",
+     "name": "BLACK EDITION",
+     "price": 7490,
+     "desc": "블랙 익스테리어 스페셜",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트",
+      "프리미엄 서라운드 사운드"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 8290,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어",
+      "스페셜 익스테리어 패키지"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "아틱 펄 화이트 / 라이트 티타늄 실버",
+     "hex": "#e6e8ea",
+     "price": 0,
+     "finish": "pearl",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 2,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "ev_std",
+     "name": "EV 스탠다드 2WD",
+     "price": 0,
+     "power": 238,
+     "zero": 8.4,
+     "eff": "1회 충전 540km",
+     "drive": "전륜 (2WD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_long",
+     "name": "롱레인지 647 AWD",
+     "price": 350,
+     "power": 325,
+     "zero": 6.8,
+     "eff": "1회 충전 647km",
+     "drive": "사륜 (AWD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_dual",
+     "name": "듀얼 모터 퍼포먼스",
+     "price": 720,
+     "power": 435,
+     "zero": 5.2,
+     "eff": "1회 충전 610km",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "ELECTRIC"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "20인치 멀티스포크 투톤 휠",
+     "price": 0,
+     "size": 20,
+     "desc": "대형 MPV 전용 투톤 멀티스포크 휠"
+    },
+    {
+     "id": "w2",
+     "name": "21인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 21,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "22인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 22,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "elactro4": {
+   "segment": "소형 전동 SUV",
+   "fuelType": "ELECTRIC",
+   "fromPrice": 3490,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 3490,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 3890,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 4290,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 4690,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "아이시 글레이셔 블루",
+     "hex": "#a9c4d4",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "ev_std",
+     "name": "EV 스탠다드 2WD",
+     "price": 0,
+     "power": 170,
+     "zero": 8.2,
+     "eff": "1회 충전 380km",
+     "drive": "전륜 (2WD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_long",
+     "name": "롱레인지 AWD",
+     "price": 250,
+     "power": 235,
+     "zero": 6.4,
+     "eff": "1회 충전 460km",
+     "drive": "사륜 (AWD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_dual",
+     "name": "듀얼 모터 퍼포먼스",
+     "price": 560,
+     "power": 320,
+     "zero": 5.1,
+     "eff": "1회 충전 430km",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "ELECTRIC"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "18인치 에어로 커버 EV 휠",
+     "price": 0,
+     "size": 18,
+     "desc": "매끈한 공력 커버형 EV 휠"
+    },
+    {
+     "id": "w2",
+     "name": "19인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 19,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "20인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 20,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "elactro2": {
+   "segment": "소형 전동 세단",
+   "fuelType": "ELECTRIC",
+   "fromPrice": 3690,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 3690,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 4090,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 4490,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 4890,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "샤프 메탈릭 실버",
+     "hex": "#b7bcc2",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "ev_std",
+     "name": "EV 스탠다드 2WD",
+     "price": 0,
+     "power": 170,
+     "zero": 7.9,
+     "eff": "1회 충전 420km",
+     "drive": "후륜 (2WD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_long",
+     "name": "롱레인지 AWD",
+     "price": 250,
+     "power": 235,
+     "zero": 6.1,
+     "eff": "1회 충전 500km",
+     "drive": "사륜 (AWD)",
+     "fuel": "ELECTRIC"
+    },
+    {
+     "id": "ev_dual",
+     "name": "듀얼 모터 퍼포먼스",
+     "price": 560,
+     "power": 320,
+     "zero": 4.7,
+     "eff": "1회 충전 470km",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "ELECTRIC"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "18인치 블레이드 에어로 휠",
+     "price": 0,
+     "size": 18,
+     "desc": "날렵한 블레이드형 EV 세단 휠"
+    },
+    {
+     "id": "w2",
+     "name": "19인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 19,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "20인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 20,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "compote_s": {
+   "segment": "중형 SUV",
+   "fuelType": "GASOLINE",
+   "fromPrice": 4390,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 4390,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 4890,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 5390,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 5890,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "다크 차콜 티타늄",
+     "hex": "#3f4348",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.6,
+     "eff": "복합 11.8km/L",
+     "drive": "후륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
+     "price": 320,
+     "power": 315,
+     "zero": 6.0,
+     "eff": "복합 10.2km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
+     "price": 680,
+     "power": 438,
+     "zero": 4.4,
+     "eff": "복합 9.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "19인치 다이아몬드 컷 5트윈 스포크 휠",
+     "price": 0,
+     "size": 19,
+     "desc": "입체적 5트윈 스포크 SUV 휠"
+    },
+    {
+     "id": "w2",
+     "name": "20인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 20,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "21인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 21,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "axer": {
+   "segment": "중형 SUV · GMS × SMC × SYC",
+   "fuelType": "GASOLINE",
+   "fromPrice": 4990,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 4990,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 5490,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 5990,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 6490,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "매트 건메탈 티타늄",
+     "hex": "#43474a",
+     "price": 0,
+     "finish": "matte",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.6,
+     "eff": "복합 11.8km/L",
+     "drive": "후륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
+     "price": 320,
+     "power": 315,
+     "zero": 6.0,
+     "eff": "복합 10.2km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
+     "price": 680,
+     "power": 438,
+     "zero": 4.4,
+     "eff": "복합 9.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "20인치 5트윈스포크 머신드 휠",
+     "price": 0,
+     "size": 20,
+     "desc": "다크 건메탈 10스포크 머신드 엣지 휠"
+    },
+    {
+     "id": "w2",
+     "name": "21인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 21,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "22인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 22,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "nabaka": {
+   "segment": "중형 SUV · SMC · GMS group",
+   "fuelType": "GASOLINE",
+   "fromPrice": 4890,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 4890,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 5390,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 5890,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 6390,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "메탈릭 선셋 브론즈",
+     "hex": "#8a5a3c",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
+     "price": 0,
+     "power": 218,
+     "zero": 7.6,
+     "eff": "복합 11.8km/L",
+     "drive": "후륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
+     "price": 320,
+     "power": 315,
+     "zero": 6.0,
+     "eff": "복합 10.2km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
+     "price": 680,
+     "power": 438,
+     "zero": 4.4,
+     "eff": "복합 9.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "20인치 Y스포크 매트 브론즈 휠",
+     "price": 0,
+     "size": 20,
+     "desc": "Y스포크 5조 매트 브론즈/건메탈 투톤 휠"
+    },
+    {
+     "id": "w2",
+     "name": "21인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 21,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "22인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 22,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "neverke": {
+   "segment": "소형 SUV · GMS × SMC",
+   "fuelType": "GASOLINE",
+   "fromPrice": 3990,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 3990,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 4440,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 4890,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 5340,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "새틴 어반 카키 그레이",
+     "hex": "#7d7b6e",
+     "price": 0,
+     "finish": "satin",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t16_2wd",
+     "name": "1.6 터보 가솔린 2WD",
+     "price": 0,
+     "power": 180,
+     "zero": 8.4,
+     "eff": "복합 14.2km/L",
+     "drive": "전륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t16_perf",
+     "name": "1.6 터보 퍼포먼스 2WD",
+     "price": 180,
+     "power": 245,
+     "zero": 5.9,
+     "eff": "복합 11.9km/L",
+     "drive": "전륜 (2WD)",
+     "minTrim": 1,
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t20_4wd",
+     "name": "2.0 터보 4WD",
+     "price": 360,
+     "power": 280,
+     "zero": 5.2,
+     "eff": "복합 10.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "18인치 블록 4스포크 어반 휠",
+     "price": 0,
+     "size": 18,
+     "desc": "직각 블록 4스포크 · 8윈도우 투톤 휠"
+    },
+    {
+     "id": "w2",
+     "name": "19인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 19,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "20인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 20,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "speaka_s": {
+   "segment": "대형 럭셔리 LX SUV",
+   "fuelType": "GASOLINE",
+   "fromPrice": 8900,
+   "trimCount": 3,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 8900,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "black_edition",
+     "name": "BLACK EDITION",
+     "price": 9700,
+     "desc": "블랙 익스테리어 스페셜",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트",
+      "프리미엄 서라운드 사운드"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 10800,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어",
+      "스페셜 익스테리어 패키지"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "글로스 옵시디언 블랙",
+     "hex": "#101216",
+     "price": 0,
+     "finish": "gloss",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "deep_navy",
+     "name": "딥 네이비",
+     "hex": "#1d3052",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 2,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "v62_awd",
+     "name": "6.2 V8 가솔린 AWD",
+     "price": 0,
+     "power": 426,
+     "zero": 6.9,
+     "eff": "복합 7.1km/L",
+     "drive": "사륜 (AWD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "v62_sc",
+     "name": "6.2 V8 슈퍼차지 AWD",
+     "price": 650,
+     "power": 510,
+     "zero": 5.8,
+     "eff": "복합 6.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 1,
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "v40_hyb",
+     "name": "4.0 V8 하이브리드 AWD",
+     "price": 820,
+     "power": 500,
+     "zero": 6.0,
+     "eff": "복합 11.2km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "HYBRID"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "22인치 14스포크 럭셔리 휠",
+     "price": 0,
+     "size": 22,
+     "desc": "머신드 실버 + 글로스 블랙 투톤 럭셔리 휠"
+    },
+    {
+     "id": "w2",
+     "name": "23인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 23,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "24인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 24,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
+  },
+  "vento": {
+   "segment": "소형/준중형 SUV",
+   "fuelType": "GASOLINE",
+   "fromPrice": 3790,
+   "trimCount": 4,
+   "trims": [
+    {
+     "id": "standard",
+     "name": "STANDARD",
+     "price": 3790,
+     "desc": "엔트리 트림",
+     "features": [
+      "12.3인치 풀 디지털 클러스터",
+      "스마트 크루즈 컨트롤",
+      "긴급 제동 시스템"
+     ]
+    },
+    {
+     "id": "prestige",
+     "name": "PRESTIGE",
+     "price": 4240,
+     "desc": "밸런스 트림",
+     "features": [
+      "드라이빙 어시스트 프로 기본",
+      "파노라마 글라스 루프",
+      "1열 통풍 시트"
+     ]
+    },
+    {
+     "id": "exclusive",
+     "name": "EXCLUSIVE",
+     "price": 4690,
+     "desc": "하이 트림",
+     "features": [
+      "프리미엄 서라운드 사운드",
+      "헤드업 디스플레이",
+      "어댑티브 풀 LED 램프"
+     ]
+    },
+    {
+     "id": "signature",
+     "name": "SIGNATURE",
+     "price": 5140,
+     "desc": "플래그십 트림",
+     "features": [
+      "나파 가죽 시트",
+      "디지털 사이드 미러",
+      "최상위 휠 · 익스테리어"
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "id": "factory",
+     "name": "메탈릭 다크 글레이셔 블루",
+     "hex": "#2f4a63",
+     "price": 0,
+     "finish": "metallic",
+     "default": true,
+     "desc": "공장 출고 기본 컬러"
+    },
+    {
+     "id": "obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#121419",
+     "price": 60,
+     "finish": "gloss"
+    },
+    {
+     "id": "pearl_white",
+     "name": "펄 화이트",
+     "hex": "#e7eaed",
+     "price": 70,
+     "finish": "pearl"
+    },
+    {
+     "id": "titanium_silver",
+     "name": "티타늄 실버",
+     "hex": "#9aa2ab",
+     "price": 60,
+     "finish": "metallic"
+    },
+    {
+     "id": "crimson_red",
+     "name": "크림슨 레드",
+     "hex": "#96182a",
+     "price": 70,
+     "finish": "gloss"
+    },
+    {
+     "id": "olive_drab",
+     "name": "올리브 드랩",
+     "hex": "#4d5a43",
+     "price": 90,
+     "finish": "matte"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 3,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
+    }
+   ],
+   "powertrains": [
+    {
+     "id": "t16_2wd",
+     "name": "1.6 터보 가솔린 2WD",
+     "price": 0,
+     "power": 180,
+     "zero": 8.4,
+     "eff": "복합 14.2km/L",
+     "drive": "전륜 (2WD)",
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t20_2wd",
+     "name": "2.0 터보 가솔린 2WD",
+     "price": 170,
+     "power": 245,
+     "zero": 6.8,
+     "eff": "복합 12.6km/L",
+     "drive": "전륜 (2WD)",
+     "minTrim": 1,
+     "fuel": "GASOLINE"
+    },
+    {
+     "id": "t20_awd",
+     "name": "2.0 터보 가솔린 AWD",
+     "price": 340,
+     "power": 245,
+     "zero": 6.5,
+     "eff": "복합 11.4km/L",
+     "drive": "사륜 (AWD)",
+     "minTrim": 2,
+     "fuel": "GASOLINE"
+    }
+   ],
+   "wheels": [
+    {
+     "id": "w1",
+     "name": "18인치 터빈 블레이드 10스포크 휠",
+     "price": 0,
+     "size": 18,
+     "desc": "다크 그래파이트 터빈 스포티 휠"
+    },
+    {
+     "id": "w2",
+     "name": "19인치 다이아몬드 커팅 휠",
+     "price": 70,
+     "size": 19,
+     "minTrim": 1
+    },
+    {
+     "id": "w3",
+     "name": "20인치 퍼포먼스 휠",
+     "price": 140,
+     "size": 20,
+     "minTrim": 2
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i_obsidian",
+     "name": "옵시디언 블랙",
+     "hex": "#15171b",
+     "price": 0,
+     "material": "인조가죽 · 스웨이드"
+    },
+    {
+     "id": "i_beige",
+     "name": "워밍 베이지",
+     "hex": "#c6b394",
+     "price": 40,
+     "material": "천연가죽",
+     "minTrim": 1
+    },
+    {
+     "id": "i_burgundy",
+     "name": "딥 버건디 나파",
+     "hex": "#5a1f26",
+     "price": 90,
+     "material": "나파가죽",
+     "minTrim": 2
+    }
+   ],
+   "packages": [
+    {
+     "id": "adas",
+     "name": "드라이빙 어시스트 프로",
+     "price": 150,
+     "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
+     "includedFrom": 1
+    },
+    {
+     "id": "comfort",
+     "name": "컴포트 플러스",
+     "price": 120,
+     "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
+     "includedFrom": 2
+    },
+    {
+     "id": "roof",
+     "name": "파노라마 글라스 루프",
+     "price": 100,
+     "desc": "이중 단열 유리 · 전동 선쉐이드",
+     "minTrim": 1
+    },
+    {
+     "id": "sound",
+     "name": "프리미엄 서라운드 사운드",
+     "price": 90,
+     "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
+     "minTrim": 1
+    },
+    {
+     "id": "hud",
+     "name": "헤드업 디스플레이 · 디지털 사이드 미러",
+     "price": 80,
+     "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
+     "minTrim": 2
+    }
+   ],
+   "photoVariants": {
+    "paints": {},
+    "wheels": {},
+    "trims": {},
+    "combos": {},
+    "rearPaints": {},
+    "rearWheels": {},
+    "rearCombos": {}
+   }
   }
  }
 }

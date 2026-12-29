@@ -137,10 +137,16 @@ function effectiveCar(slug) { return state.cars.find((c) => c.slug === slug); }
 function currentCar() { return state.cars[state.idx] || null; }
 function cfgFor(slug) { return state.cfg && state.cfg.cars ? state.cfg.cars[slug] : null; }
 function isElectric(car) { const cfg = cfgFor(car.slug); return !!cfg && cfg.fuelType === 'ELECTRIC'; }
+// a car belongs to its primary category plus any optional extraCategories (e.g. G1 → 세단 + 컴팩트, SPEAKA S → SUV + 스페셜)
+function carCats(car) {
+  const list = [car.category];
+  if (Array.isArray(car.extraCategories)) car.extraCategories.forEach((c) => { if (c && !list.includes(c)) list.push(c); });
+  return list;
+}
 function filteredCars(cat = state.filter) {
   if (cat === '전체') return state.cars;
   if (cat === '전기') return state.cars.filter(isElectric);
-  return state.cars.filter((c) => c.category === cat);
+  return state.cars.filter((c) => carCats(c).includes(cat));
 }
 
 /* ------------------------------------------------------------------ configurator selection model */
@@ -394,7 +400,7 @@ const brandText = (key, fallback) => (state.brand[key] != null && state.brand[ke
 function categoryCounts() {
   const counts = { 전체: state.cars.length };
   (state.data.categories || []).forEach((c) => { if (c !== '전체') counts[c] = 0; });
-  state.cars.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
+  state.cars.forEach((c) => { carCats(c).forEach((k) => { counts[k] = (counts[k] || 0) + 1; }); });
   if ('전기' in counts) counts['전기'] = state.cars.filter(isElectric).length;
   return counts;
 }
@@ -579,7 +585,9 @@ function setHeroPaused(paused) {
 
 /* ================================================================== REAL STUDIO PHOTOS · PAINT / WHEEL / TRIM VARIANTS */
 // Zero canvas tinting and zero masks: every exterior pick shows a genuine generative studio photo
-// (all 19 cars are 100% covered: 6 paints + 2 wheels + 2–3 trims per car).
+// (original 19 cars: 6 paints + 2 wheels + 2–3 trims per car, 100% covered; new 13 cars: factory front/rear
+// studio photos connected — unpainted paint/wheel/trim combos fall back to the factory photo with a one-line note
+// until the Stage 2 variant matrix fills them in).
 
 function loadImage(url) {
   return new Promise((resolve, reject) => {
@@ -635,7 +643,7 @@ function exteriorChanges(car) {
 //   3) single-axis photo: trim (only when paint=factory and default wheel) / wheel (factory paint) / paint (default wheel)
 //   4) base factory photo
 // Rear 3/4 — synced rear photo priority matrix (deterministic, same selection regardless of click order):
-//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — 19 cars, 228 combos = 399/399 complete)
+//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — original 19 cars, 228 combos = 399/399 complete)
 //   2) single-axis rear photo: wheel = default `w1` → `rearPaints[paint]`; paint = `factory` → `rearWheels[wheel]`
 //   3) defensive fallback if a rear combo asset is ever missing: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
 //   4) base factory rear photo (`{slug}_rear.webp`)
@@ -674,6 +682,9 @@ function resolveRearPhoto(car) {
     if (u) return { url: u, exact: false, shown: { type: 'paint', id: sel.paint }, changed, note: true, noteText: '뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨' };
   }
   // 4) base factory rear photo (defensive fallback when an asset is missing)
+  if (paintChanged || wheelChanged) {
+    return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 조합 화보 준비 중 · 기본 화보로 표시합니다' };
+  }
   return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
 }
 function resolvePhoto(car, view) {
@@ -702,7 +713,7 @@ function resolvePhoto(car, view) {
   if (exactTriple) {
     return { url: exactTriple, exact: true, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel, trim: trim.id }, changed, note: false, noteText: '' };
   }
-  // 2) exact paint × wheel combo (Wave 1 — all 399/399 combinations)
+  // 2) exact paint × wheel combo (Wave 1 — original 19 cars, all 399/399 combinations)
   const exactCombo = pv.combos[`${sel.paint}__${sel.wheel}`];
   if (exactCombo) {
     return { url: exactCombo, exact: !trimNote.note, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel }, changed, ...trimNote };
@@ -711,7 +722,7 @@ function resolvePhoto(car, view) {
   if (!paintChanged && !wheelChanged) {
     // trim-only change (factory paint + default wheel) → exact trim studio photo
     if (trimPhoto) return { url: trimPhoto, exact: true, shown: { type: 'trim', id: trim.id, name: trim.name }, changed, note: false, noteText: '' };
-    return { url: baseUrl, exact: false, shown: null, changed, note: false, noteText: '' };
+    return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: `${trim ? trim.name : ''} 트림 화보 준비 중 · 기본 화보로 표시합니다` };
   }
   if (paintChanged && !wheelChanged) {
     const u = pv.paints[sel.paint];
@@ -721,8 +732,8 @@ function resolvePhoto(car, view) {
     const u = pv.wheels[sel.wheel];
     if (u) return { url: u, exact: !trimNote.note, shown: { type: 'wheel', id: sel.wheel }, changed, ...trimNote };
   }
-  // defensive fallback (missing asset): clean untouched factory studio photo
-  return { url: baseUrl, exact: false, shown: null, changed, note: false, noteText: '' };
+  // defensive fallback (missing asset): clean untouched factory studio photo + honest one-line note
+  return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '선택한 조합 화보 준비 중 · 기본 화보로 표시합니다' };
 }
 
 function photoNoteUI(res) {
