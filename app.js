@@ -635,9 +635,9 @@ function exteriorChanges(car) {
 //   3) single-axis photo: trim (only when paint=factory and default wheel) / wheel (factory paint) / paint (default wheel)
 //   4) base factory photo
 // Rear 3/4 — synced rear photo priority matrix (deterministic, same selection regardless of click order):
-//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — 12 cars, 144 combos)
+//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — 19 cars, 228 combos = 399/399 complete)
 //   2) single-axis rear photo: wheel = default `w1` → `rearPaints[paint]`; paint = `factory` → `rearWheels[wheel]`
-//   3) 7 cars awaiting rear combos: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
+//   3) defensive fallback if a rear combo asset is ever missing: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
 //   4) base factory rear photo (`{slug}_rear.webp`)
 // The old blanket "기본 외관 기준" note only remains when the factory rear photo itself is on stage (e.g. trim-only change).
 function resolveRearPhoto(car) {
@@ -668,7 +668,7 @@ function resolveRearPhoto(car) {
     const u = pv.rearWheels[sel.wheel];
     if (u) return { url: u, exact: true, shown: { type: 'wheel', id: sel.wheel }, changed, note: false, noteText: '' };
   }
-  // 3) awaiting rear paint × wheel combo (7 cars): exact rear paint photo + subtle honest note
+  // 3) defensive fallback when a rear paint × wheel combo asset is missing: exact rear paint photo + subtle honest note
   if (paintChanged) {
     const u = pv.rearPaints[sel.paint];
     if (u) return { url: u, exact: false, shown: { type: 'paint', id: sel.paint }, changed, note: true, noteText: '뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨' };

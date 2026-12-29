@@ -493,7 +493,7 @@ body.editing .side-scroll{padding-bottom:120px}
 .stage-pill .sp-swatch{width:9px; height:9px; border:1px solid rgba(255,255,255,.4); flex:none}
 .stage-pill .sp-paint{overflow:hidden; text-overflow:ellipsis; font-size:10.5px; color:var(--ink-dim)}
 .zoom-btn{
-  position:absolute; top:18px; right:22px; z-index:5;
+  position:absolute; top:calc(64px + 16px); right:22px; z-index:6;
   min-height:36px; padding:0 13px; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.35); color:var(--ink);
   font-size:10.5px; font-weight:500; letter-spacing:.1em; display:inline-flex; align-items:center; gap:8px;
   cursor:zoom-in; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
@@ -747,6 +747,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .sc-side{border-left:none; border-top:1px solid rgba(255,255,255,.1)}
   .stage-pill{bottom:84px}
   .photo-note{top:calc(56px + 14px)}
+  .zoom-btn{top:calc(56px + 14px)}
   .v-name{font-size:28px}
 }
 @media (orientation: portrait) and (max-width: 600px){
@@ -765,7 +766,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .side-scroll{padding:16px 16px 22px; gap:22px}
   .v-name{font-size:26px}
   .sc-swipe-hint{display:none}
-  .zoom-btn{top:12px; right:12px; min-height:32px; padding:0 10px; font-size:9.5px}
+  .zoom-btn{top:calc(52px + 12px); right:12px; min-height:32px; padding:0 10px; font-size:9.5px}
   .photo-note{top:calc(52px + 12px); left:12px; padding:5px 9px; font-size:9.5px; max-width:calc(100% - 130px)}
   .sc-bottom{padding:28px 10px calc(10px + var(--safe-b)); gap:6px 18px}
   .seg{gap:16px}
@@ -801,7 +802,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .v-brand .v-word{display:none}
   .side-scroll{padding:12px 14px 18px; gap:18px}
   .v-name{font-size:22px}
-  .zoom-btn{top:10px; right:10px; min-height:30px; padding:0 9px; font-size:9.5px}
+  .zoom-btn{top:calc(48px + 10px); right:10px; min-height:30px; padding:0 9px; font-size:9.5px}
   .sc-bottom{padding:16px 10px calc(6px + var(--safe-b)); gap:4px 16px}
   .seg-btn{min-height:28px; font-size:10.5px}
   .text-link{min-height:28px; font-size:10px}
