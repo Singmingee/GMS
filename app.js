@@ -12,7 +12,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Hero flagship slides + OUR MODELS tab labels (Korean + Genesis-style English caps)
 const HERO_SLUGS = ['safte', 'tarak', 'no1', 'speaka'];
 const HERO_INTERVAL = 6800;
-const CAT_EN = { '전체': 'ALL', '세단': 'SEDAN', 'SUV': 'SUV', '전기': 'ELECTRIC', '컴팩트': 'COMPACT', '오프로더': 'OFF-ROAD', '스페셜': 'SPECIAL' };
+const CAT_EN = { '전체': 'ALL', '세단': 'SEDAN', 'SUV': 'SUV', '밴': 'VAN', '전기': 'ELECTRIC', '컴팩트': 'COMPACT', '오프로더': 'OFF-ROAD', '스페셜': 'SPECIAL' };
 const DISCOVER_SLUGS = ['speaka', 'tarak', 'elactro7'];
 
 const state = {

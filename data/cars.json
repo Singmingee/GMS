@@ -9,6 +9,7 @@
     "전체",
     "세단",
     "SUV",
+    "밴",
     "전기",
     "컴팩트",
     "오프로더",
@@ -566,7 +567,7 @@
     },
     {
       "slug": "new10",
-      "name": "NEW CAR 10",
+      "name": "10",
       "badge": "VERSE 3 Start · M",
       "category": "SUV",
       "year": 2026,
@@ -575,7 +576,7 @@
       "paintFinish": "metallic",
       "accentHex": "",
       "wheelAccentHex": "",
-      "plateText": "GMS · NEW CAR 10",
+      "plateText": "GMS · 10",
       "dims": {
         "L": 4.7,
         "W": 2.12,
@@ -649,10 +650,8 @@
       "slug": "roadmax",
       "name": "ROADMAX",
       "badge": "EV model · 647km",
-      "category": "스페셜",
-      "extraCategories": [
-        "SUV"
-      ],
+      "category": "밴",
+      "extraCategories": [],
       "year": 2026,
       "defaultColorHex": "#e6e8ea",
       "colorName": "아틱 펄 화이트 / 라이트 티타늄 실버",
@@ -731,6 +730,7 @@
       "name": "COMPOTE S",
       "badge": "Full change · SUV",
       "category": "SUV",
+      "extraCategories": [],
       "year": 2026,
       "defaultColorHex": "#3f4348",
       "colorName": "다크 차콜 티타늄",
