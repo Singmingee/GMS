@@ -6,8 +6,16 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
+const PHOTO_V = 15; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+// Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
+function withPhotoV(url) {
+  if (!url || typeof url !== 'string') return url;
+  if (!/^(\.\/)?(photos|thumbs)\//.test(url)) return url;
+  if (/[?&]v=\d+(&|$)/.test(url)) return url;
+  return url + (url.includes('?') ? '&' : '?') + 'v=' + PHOTO_V;
+}
 
 // Hero flagship slides + OUR MODELS tab labels (Korean + Genesis-style English caps)
 const HERO_SLUGS = ['safte', 'tarak', 'no1', 'speaka'];
@@ -423,7 +431,7 @@ function setFilter(cat) {
 
 function cardHTML(car) {
   const color = car.defaultColorHex || '#888';
-  const photo = car.photoFront || car.thumbPath || `thumbs/${car.slug}.jpg`;
+  const photo = withPhotoV(car.photoFront || car.thumbPath || `thumbs/${car.slug}.jpg`);
   const cfg = cfgFor(car.slug);
   const from = cfg ? cfg.fromPrice : 0;
   const dots = (cfg ? cfg.paints.slice(0, 5) : []).map((p) => `<i style="background:${esc(p.hex)}"></i>`).join('');
@@ -472,7 +480,7 @@ function discoverHTML(car) {
   return `
   <article class="d-card" data-slug="${esc(car.slug)}">
     <button class="d-photo" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-      <img src="${esc(car.photoFront || car.thumbPath)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+      <img src="${esc(withPhotoV(car.photoFront || car.thumbPath))}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
     </button>
     <div class="d-body">
       <p class="d-seg">${esc(cfg.segment)}</p>
@@ -502,7 +510,7 @@ function heritageHTML(car) {
   return `
   <article class="h-card" data-her="${esc(car.slug)}">
     <button class="h-photo" type="button" data-her-open="${esc(car.slug)}" aria-label="${esc(car.name)} 헤리티지 화보 보기">
-      <img src="${esc(car.photoFront)}" alt="${esc(car.name)} 2024 헤리티지 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+      <img src="${esc(withPhotoV(car.photoFront))}" alt="${esc(car.name)} 2024 헤리티지 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
     </button>
     <div class="h-body">
       <p class="h-date" data-ek="her.${esc(car.slug)}.date">${esc(car.date)}</p>
@@ -531,7 +539,7 @@ function initHero() {
   const cars = heroCars();
   if (!media || !lines || !cars.length) return;
   media.innerHTML = cars.map((c, i) =>
-    `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(c.photoFront || c.thumbPath)}" alt="${esc(c.name)} 스튜디오 화보" width="1344" height="756" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`
+    `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(withPhotoV(c.photoFront || c.thumbPath))}" alt="${esc(c.name)} 스튜디오 화보" width="1344" height="756" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`
   ).join('');
   lines.innerHTML = cars.map((c, i) =>
     `<button type="button" class="hero-line${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${esc(c.name)} 슬라이드" data-hero="${i}"></button>`
@@ -601,7 +609,7 @@ function loadImage(url) {
 
 /* ------------------------------------------------------------------ showcase photo helpers */
 function photoUrl(car, view) {
-  return view === 'rear' ? (car.photoRear || car.thumbPath) : (car.photoFront || car.thumbPath);
+  return withPhotoV(view === 'rear' ? (car.photoRear || car.thumbPath) : (car.photoFront || car.thumbPath));
 }
 function currentPaint(car) {
   const cfg = cfgFor(car.slug);
@@ -765,7 +773,7 @@ function fitCanvas() {
 async function showPhoto(car, view) {
   const token = ++photoToken;
   const res = resolvePhoto(car, view);
-  let url = res.url;
+  let url = withPhotoV(res.url);
   photoNoteUI(res);
   const cur = $('#scPhoto');
   const prev = $('#scPhotoPrev');
@@ -828,7 +836,7 @@ async function renderPhotoCanvas(car, view) {
   const res = resolvePhoto(car, view);
   let img;
   try {
-    img = await loadImage(res.url);
+    img = await loadImage(withPhotoV(res.url));
   } catch (e) {
     img = await loadImage(photoUrl(car, view));
   }
@@ -1355,7 +1363,7 @@ async function openLightbox() {
     $('#lbDownload').href = lbBlobUrl;
     $('#lbDownload').setAttribute('download', `GMS-${car.slug}_${state.view}_${photoFileTag(res)}.jpg`);
   } catch (e) {
-    $('#lbImg').src = res.url;
+    $('#lbImg').src = withPhotoV(res.url);
   }
 }
 // "자세히 보기" on a model card → fullscreen studio photo of that model (front 3/4)
@@ -1370,7 +1378,7 @@ function openLightboxFor(slug) {
 
 /* ---------------- HERITAGE 2024 showcase (studio photos only — no trims, no configurator, no pricing) ---------------- */
 function currentHeritage() { return state.heritage[state.herIdx] || null; }
-function heritagePhotoUrl(car, view) { return view === 'rear' ? car.photoRear : car.photoFront; }
+function heritagePhotoUrl(car, view) { return withPhotoV(view === 'rear' ? car.photoRear : car.photoFront); }
 function openHeritage(slug) {
   const idx = state.heritage.findIndex((h) => h.slug === slug);
   if (idx < 0) return;
@@ -2154,7 +2162,7 @@ window.__SHOWROOM__ = {
   photo: () => {
     const car = currentCar(); if (!car) return null;
     const res = resolvePhoto(car, state.view);
-    return { url: res.url, exact: res.exact, shown: res.shown, lastChanged: state.lastChanged, shownUrl: shownPhotoUrl };
+    return { url: withPhotoV(res.url), exact: res.exact, shown: res.shown, lastChanged: state.lastChanged, shownUrl: shownPhotoUrl };
   },
   getState: () => ({
     loaded: state.loaded, filter: state.filter, editMode: state.editMode,
