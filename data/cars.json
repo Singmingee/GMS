@@ -833,11 +833,8 @@
     {
       "slug": "speaka_s",
       "name": "SPEAKA S",
-      "badge": "LX SUV · 대형 럭셔리",
+      "badge": "LX SUV · 초호화 플래그십",
       "category": "SUV",
-      "extraCategories": [
-        "스페셜"
-      ],
       "year": 2026,
       "defaultColorHex": "#101216",
       "colorName": "글로스 옵시디언 블랙",
@@ -851,8 +848,8 @@
         "H": 1.85,
         "wheelbase": 3.15
       },
-      "description": "SPEAKA의 이름을 달고 올라선 대형 럭셔리 LX SUV. 글로스 옵시디언 블랙 바디에 풀와이드 다이아몬드 메쉬 그릴과 슬림 수평 DRL, 14스포크 럭셔리 휠이 최상위의 품격을 보여줍니다.",
-      "quote": "GLOBAL GMS · 가장 커진 SPEAKA, LX SUV.",
+      "description": "SPEAKA의 이름을 달고 올라선 초호화 플래그십 LX SUV. 글로스 옵시디언 블랙 바디에 풀와이드 다이아몬드 메쉬 그릴과 슬림 수평 DRL, 14스포크 럭셔리 휠이 최상위의 품격을 보여줍니다. 최상위 COACH EDITION은 B필러 없는 파노라마 코치도어(전동 후방 힌지 리어 도어)와 2열 풀 리클라이닝 라운지 시트, 전동 오토 도어 클로징을 갖춘 초호화 플래그십입니다.",
+      "quote": "GLOBAL GMS · 가장 크고 가장 호화로운 SPEAKA, 초호화 플래그십 LX SUV.",
       "thumbPath": "thumbs/speaka_s.jpg",
       "photoFront": "photos/speaka_s_front.webp",
       "photoRear": "photos/speaka_s_rear.webp",

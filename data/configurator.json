@@ -8119,16 +8119,16 @@
    }
   },
   "speaka_s": {
-   "segment": "대형 럭셔리 LX SUV",
+   "segment": "초호화 플래그십 LX SUV",
    "fuelType": "GASOLINE",
-   "fromPrice": 8900,
+   "fromPrice": 18900,
    "trimCount": 3,
    "trims": [
     {
      "id": "standard",
      "name": "STANDARD",
-     "price": 8900,
-     "desc": "엔트리 트림",
+     "price": 18900,
+     "desc": "플래그십 4도어 기본",
      "features": [
       "12.3인치 풀 디지털 클러스터",
       "스마트 크루즈 컨트롤",
@@ -8136,27 +8136,32 @@
      ]
     },
     {
-     "id": "black_edition",
-     "name": "BLACK EDITION",
-     "price": 9700,
-     "desc": "블랙 익스테리어 스페셜",
-     "features": [
-      "드라이빙 어시스트 프로 기본",
-      "파노라마 글라스 루프",
-      "1열 통풍 시트",
-      "프리미엄 서라운드 사운드"
-     ]
-    },
-    {
      "id": "signature",
      "name": "SIGNATURE",
-     "price": 10800,
-     "desc": "플래그십 트림",
+     "price": 25900,
+     "desc": "4인승 독립 리어 라운지 · 최고급 오디오",
      "features": [
+      "4인승 독립 리어 라운지 시트",
+      "최고급 서라운드 오디오",
       "나파 가죽 시트",
       "디지털 사이드 미러",
       "최상위 휠 · 익스테리어",
       "스페셜 익스테리어 패키지"
+     ]
+    },
+    {
+     "id": "coach_edition",
+     "name": "COACH EDITION",
+     "price": 34900,
+     "desc": "B필러리스 파노라마 코치도어 플래그십",
+     "features": [
+      "코치도어 (전동 후방 힌지 리어 도어)",
+      "B필러 없는 파노라마 코치도어",
+      "2열 풀 리클라이닝 라운지 시트",
+      "전동 오토 도어 클로징",
+      "4인승 독립 리어 라운지 시트",
+      "최고급 서라운드 오디오",
+      "디지털 사이드 미러"
      ]
     }
    ],
@@ -8174,42 +8179,42 @@
      "id": "pearl_white",
      "name": "펄 화이트",
      "hex": "#e7eaed",
-     "price": 70,
+     "price": 150,
      "finish": "pearl"
     },
     {
      "id": "titanium_silver",
      "name": "티타늄 실버",
      "hex": "#9aa2ab",
-     "price": 60,
+     "price": 120,
      "finish": "metallic"
     },
     {
      "id": "deep_navy",
      "name": "딥 네이비",
      "hex": "#1d3052",
-     "price": 70,
+     "price": 150,
      "finish": "metallic"
     },
     {
      "id": "crimson_red",
      "name": "크림슨 레드",
      "hex": "#96182a",
-     "price": 70,
+     "price": 150,
      "finish": "gloss"
     },
     {
      "id": "glacier_blue",
      "name": "글레이셔 블루",
      "hex": "#6c92bb",
-     "price": 70,
+     "price": 150,
      "finish": "metallic"
     },
     {
      "id": "sunset_copper",
      "name": "선셋 코퍼",
      "hex": "#8a4b2e",
-     "price": 110,
+     "price": 400,
      "finish": "metallic",
      "minTrim": 2,
      "badge": "전용 컬러",
@@ -8230,7 +8235,7 @@
     {
      "id": "v62_sc",
      "name": "6.2 V8 슈퍼차지 AWD",
-     "price": 650,
+     "price": 1200,
      "power": 510,
      "zero": 5.8,
      "eff": "복합 6.4km/L",
@@ -8241,7 +8246,7 @@
     {
      "id": "v40_hyb",
      "name": "4.0 V8 하이브리드 AWD",
-     "price": 820,
+     "price": 2200,
      "power": 500,
      "zero": 6.0,
      "eff": "복합 11.2km/L",
@@ -8261,14 +8266,14 @@
     {
      "id": "w2",
      "name": "23인치 다이아몬드 커팅 휠",
-     "price": 70,
+     "price": 250,
      "size": 23,
      "minTrim": 1
     },
     {
      "id": "w3",
      "name": "24인치 퍼포먼스 휠",
-     "price": 140,
+     "price": 500,
      "size": 24,
      "minTrim": 2
     }
@@ -8285,7 +8290,7 @@
      "id": "i_beige",
      "name": "워밍 베이지",
      "hex": "#c6b394",
-     "price": 40,
+     "price": 150,
      "material": "천연가죽",
      "minTrim": 1
     },
@@ -8293,7 +8298,7 @@
      "id": "i_burgundy",
      "name": "딥 버건디 나파",
      "hex": "#5a1f26",
-     "price": 90,
+     "price": 400,
      "material": "나파가죽",
      "minTrim": 2
     }
@@ -8302,35 +8307,35 @@
     {
      "id": "adas",
      "name": "드라이빙 어시스트 프로",
-     "price": 150,
+     "price": 200,
      "desc": "고속도로 주행 보조 · 차로 변경 보조 · 전방/측후방 충돌 방지",
      "includedFrom": 1
     },
     {
      "id": "comfort",
      "name": "컴포트 플러스",
-     "price": 120,
+     "price": 250,
      "desc": "1열 통풍·마사지 시트 · 전동 스티어링 휠 · 2열 전동 시트",
      "includedFrom": 2
     },
     {
      "id": "roof",
      "name": "파노라마 글라스 루프",
-     "price": 100,
+     "price": 200,
      "desc": "이중 단열 유리 · 전동 선쉐이드",
      "minTrim": 1
     },
     {
      "id": "sound",
      "name": "프리미엄 서라운드 사운드",
-     "price": 90,
+     "price": 200,
      "desc": "16채널 앰프 · 14스피커 · 액티브 노이즈 캔슬링",
      "minTrim": 1
     },
     {
      "id": "hud",
      "name": "헤드업 디스플레이 · 디지털 사이드 미러",
-     "price": 80,
+     "price": 200,
      "desc": "증강현실 HUD · 카메라 기반 사이드 미러",
      "minTrim": 2
     }
