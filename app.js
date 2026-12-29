@@ -606,7 +606,10 @@ function currentPaint(car) {
 function photoVariantsFor(car) {
   const cfg = cfgFor(car.slug);
   const pv = cfg && cfg.photoVariants;
-  return { paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {}, combos: (pv && pv.combos) || {} };
+  return {
+    paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {}, combos: (pv && pv.combos) || {},
+    rearPaints: (pv && pv.rearPaints) || {}, rearWheels: (pv && pv.rearWheels) || {}, rearCombos: (pv && pv.rearCombos) || {},
+  };
 }
 
 // Which exterior picks differ from the untouched factory studio photo? (paint, wheel, SIGNATURE trim)
@@ -631,14 +634,52 @@ function exteriorChanges(car) {
 //   2) exact paint × wheel combo photo (Wave 1: every paint×wheel pair, 399/399 — combos key `{paint}__{wheel}`, standard trim)
 //   3) single-axis photo: trim (only when paint=factory and default wheel) / wheel (factory paint) / paint (default wheel)
 //   4) base factory photo
-// Rear 3/4: only the factory rear studio photo exists → subtle honest note while exterior options differ.
+// Rear 3/4 — synced rear photo priority matrix (deterministic, same selection regardless of click order):
+//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — 12 cars, 144 combos)
+//   2) single-axis rear photo: wheel = default `w1` → `rearPaints[paint]`; paint = `factory` → `rearWheels[wheel]`
+//   3) 7 cars awaiting rear combos: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
+//   4) base factory rear photo (`{slug}_rear.webp`)
+// The old blanket "기본 외관 기준" note only remains when the factory rear photo itself is on stage (e.g. trim-only change).
+function resolveRearPhoto(car) {
+  const changed = exteriorChanges(car);
+  const baseUrl = photoUrl(car, 'rear');
+  const cfg = cfgFor(car.slug);
+  const sel = selFor(car.slug);
+  if (!cfg || !sel) return { url: baseUrl, exact: !changed.length, shown: null, changed, note: !!changed.length, noteText: changed.length ? '뒤 3/4 화보는 기본 외관 기준입니다' : '' };
+  const pv = photoVariantsFor(car);
+  const defaultPaint = cfg.paints.find((p) => p.default) || cfg.paints[0];
+  const defaultWheel = cfg.wheels[0];
+  const paintChanged = sel.paint !== defaultPaint.id;
+  const wheelChanged = sel.wheel !== defaultWheel.id;
+  if (!paintChanged && !wheelChanged) {
+    // factory paint + factory wheel → base factory rear photo (trim-only changes keep the honest baseline note)
+    if (changed.length) return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
+    return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
+  }
+  // 1) exact paint × wheel rear combo
+  const exactCombo = pv.rearCombos[`${sel.paint}__${sel.wheel}`];
+  if (exactCombo) return { url: exactCombo, exact: true, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel }, changed, note: false, noteText: '' };
+  // 2) single-axis exact rear photos (default wheel → paint photo, factory paint → wheel photo)
+  if (!wheelChanged) {
+    const u = pv.rearPaints[sel.paint];
+    if (u) return { url: u, exact: true, shown: { type: 'paint', id: sel.paint }, changed, note: false, noteText: '' };
+  }
+  if (!paintChanged) {
+    const u = pv.rearWheels[sel.wheel];
+    if (u) return { url: u, exact: true, shown: { type: 'wheel', id: sel.wheel }, changed, note: false, noteText: '' };
+  }
+  // 3) awaiting rear paint × wheel combo (7 cars): exact rear paint photo + subtle honest note
+  if (paintChanged) {
+    const u = pv.rearPaints[sel.paint];
+    if (u) return { url: u, exact: false, shown: { type: 'paint', id: sel.paint }, changed, note: true, noteText: '뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨' };
+  }
+  // 4) base factory rear photo (defensive fallback when an asset is missing)
+  return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
+}
 function resolvePhoto(car, view) {
   const changed = exteriorChanges(car);
   const baseUrl = photoUrl(car, view);
-  if (view === 'rear') {
-    if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
-    return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
-  }
+  if (view === 'rear') return resolveRearPhoto(car);
   if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
   const cfg = cfgFor(car.slug);
   const sel = selFor(car.slug);
@@ -1290,7 +1331,7 @@ async function openLightbox() {
   $('#lbZoom').textContent = '1× 확대';
   const paint = currentPaint(car);
   const res = resolvePhoto(car, state.view);
-  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.note && state.view === 'rear' ? ' · 기본 외관 기준' : ''}`;
+  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.note && res.noteText ? ' · ' + res.noteText : ''}`;
   lb.hidden = false;
   try {
     const oc = await renderPhotoCanvas(car, state.view);

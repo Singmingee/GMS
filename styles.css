@@ -475,7 +475,7 @@ body.editing .side-scroll{padding-bottom:120px}
 .photo-fg.photo-prev{opacity:0; z-index:2}
 .photo-fg.photo-prev.show{opacity:1}
 .photo-note{
-  position:absolute; left:24px; top:18px; z-index:5;
+  position:absolute; left:24px; top:calc(64px + 16px); z-index:5;
   display:inline-flex; align-items:center; gap:8px; max-width:calc(100% - 190px);
   padding:7px 11px; background:rgba(8,8,10,.62); border:1px solid var(--line); border-left:2px solid var(--copper);
   color:var(--ink-dim); font-size:10px; font-weight:400; letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -746,6 +746,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .sc-top{height:56px; padding:0 12px 0 16px; gap:10px}
   .sc-side{border-left:none; border-top:1px solid rgba(255,255,255,.1)}
   .stage-pill{bottom:84px}
+  .photo-note{top:calc(56px + 14px)}
   .v-name{font-size:28px}
 }
 @media (orientation: portrait) and (max-width: 600px){
@@ -765,7 +766,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .v-name{font-size:26px}
   .sc-swipe-hint{display:none}
   .zoom-btn{top:12px; right:12px; min-height:32px; padding:0 10px; font-size:9.5px}
-  .photo-note{top:12px; left:12px; padding:5px 9px; font-size:9.5px; max-width:calc(100% - 130px)}
+  .photo-note{top:calc(52px + 12px); left:12px; padding:5px 9px; font-size:9.5px; max-width:calc(100% - 130px)}
   .sc-bottom{padding:28px 10px calc(10px + var(--safe-b)); gap:6px 18px}
   .seg{gap:16px}
   .seg-btn{font-size:11px; min-height:30px}
@@ -805,7 +806,7 @@ body.editing .side-scroll{padding-bottom:120px}
   .seg-btn{min-height:28px; font-size:10.5px}
   .text-link{min-height:28px; font-size:10px}
   .stage-pill{bottom:56px; left:10px; padding:5px 9px; font-size:10px}
-  .photo-note{top:10px; left:10px; padding:4px 8px; font-size:9px}
+  .photo-note{top:calc(48px + 10px); left:10px; padding:4px 8px; font-size:9px}
   .est-bar{padding:8px 14px calc(8px + var(--safe-b)); gap:10px}
   .est-total{font-size:20px}
   .est-cta{min-height:40px; padding:0 14px; font-size:11px}

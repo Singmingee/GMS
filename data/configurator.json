@@ -277,6 +277,32 @@
      "sunset_copper__w3": "photos/variants/c/safte__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/safte__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/safte__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/safte_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/safte_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/safte_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/safte_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/safte_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/safte_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/safte_wheel_w2.webp",
+     "w3": "photos/variants/r/safte_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/safte__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/safte__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/safte__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/safte__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/safte__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/safte__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/safte__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/safte__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/safte__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/safte__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/safte__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/safte__sunset_copper__w3.webp"
     }
    }
   },
@@ -537,6 +563,32 @@
      "pearl_white__w3": "photos/variants/c/compote__pearl_white__w3.webp",
      "sunset_copper__w2": "photos/variants/c/compote__sunset_copper__w2.webp",
      "sunset_copper__w3": "photos/variants/c/compote__sunset_copper__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/compote_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/compote_paint_pearl_white.webp",
+     "deep_navy": "photos/variants/r/compote_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/compote_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/compote_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/compote_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/compote_wheel_w2.webp",
+     "w3": "photos/variants/r/compote_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/compote__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/compote__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/compote__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/compote__pearl_white__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/compote__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/compote__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/compote__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/compote__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/compote__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/compote__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/compote__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/compote__sunset_copper__w3.webp"
     }
    }
   },
@@ -796,6 +848,32 @@
      "sunset_copper__w3": "photos/variants/c/elactro5__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/elactro5__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/elactro5__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/elactro5_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/elactro5_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/elactro5_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/elactro5_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/elactro5_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/elactro5_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/elactro5_wheel_w2.webp",
+     "w3": "photos/variants/r/elactro5_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/elactro5__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/elactro5__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/elactro5__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/elactro5__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/elactro5__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/elactro5__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/elactro5__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/elactro5__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/elactro5__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/elactro5__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/elactro5__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/elactro5__sunset_copper__w3.webp"
     }
    }
   },
@@ -1055,6 +1133,32 @@
      "olive_drab__w3": "photos/variants/c/evc__olive_drab__w3.webp",
      "titanium_silver__w2": "photos/variants/c/evc__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/evc__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/evc_paint_obsidian.webp",
+     "titanium_silver": "photos/variants/r/evc_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/evc_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/evc_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/evc_paint_olive_drab.webp",
+     "desert_sand": "photos/variants/r/evc_paint_desert_sand.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/evc_wheel_w2.webp",
+     "w3": "photos/variants/r/evc_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/evc__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/evc__obsidian__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/evc__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/evc__titanium_silver__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/evc__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/evc__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/evc__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/evc__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/evc__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/evc__olive_drab__w3.webp",
+     "desert_sand__w2": "photos/variants/rc/evc__desert_sand__w2.webp",
+     "desert_sand__w3": "photos/variants/rc/evc__desert_sand__w3.webp"
     }
    }
   },
@@ -1315,6 +1419,32 @@
      "sunset_copper__w3": "photos/variants/c/gx__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/gx__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/gx__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "pearl_white": "photos/variants/r/gx_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/gx_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/gx_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/gx_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/gx_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/gx_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/gx_wheel_w2.webp",
+     "w3": "photos/variants/r/gx_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "pearl_white__w2": "photos/variants/rc/gx__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/gx__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/gx__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/gx__titanium_silver__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/gx__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/gx__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/gx__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/gx__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/gx__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/gx__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/gx__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/gx__sunset_copper__w3.webp"
     }
    }
   },
@@ -1581,6 +1711,32 @@
      "pearl_white__w3": "photos/variants/c/tarak__pearl_white__w3.webp",
      "titanium_silver__w2": "photos/variants/c/tarak__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/tarak__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/tarak_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/tarak_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/tarak_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/tarak_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/tarak_paint_crimson_red.webp",
+     "desert_sand": "photos/variants/r/tarak_paint_desert_sand.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/tarak_wheel_w2.webp",
+     "w3": "photos/variants/r/tarak_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/tarak__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/tarak__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/tarak__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/tarak__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/tarak__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/tarak__titanium_silver__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/tarak__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/tarak__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/tarak__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/tarak__crimson_red__w3.webp",
+     "desert_sand__w2": "photos/variants/rc/tarak__desert_sand__w2.webp",
+     "desert_sand__w3": "photos/variants/rc/tarak__desert_sand__w3.webp"
     }
    }
   },
@@ -1840,6 +1996,32 @@
      "pearl_white__w3": "photos/variants/c/speaka__pearl_white__w3.webp",
      "sunset_copper__w2": "photos/variants/c/speaka__sunset_copper__w2.webp",
      "sunset_copper__w3": "photos/variants/c/speaka__sunset_copper__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/speaka_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/speaka_paint_pearl_white.webp",
+     "crimson_red": "photos/variants/r/speaka_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/speaka_paint_olive_drab.webp",
+     "glacier_blue": "photos/variants/r/speaka_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/speaka_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/speaka_wheel_w2.webp",
+     "w3": "photos/variants/r/speaka_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/speaka__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/speaka__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/speaka__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/speaka__pearl_white__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/speaka__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/speaka__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/speaka__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/speaka__olive_drab__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/speaka__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/speaka__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/speaka__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/speaka__sunset_copper__w3.webp"
     }
    }
   },
@@ -2100,6 +2282,32 @@
      "sunset_copper__w3": "photos/variants/c/sta__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/sta__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/sta__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/sta_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/sta_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/sta_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/sta_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/sta_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/sta_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/sta_wheel_w2.webp",
+     "w3": "photos/variants/r/sta_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/sta__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/sta__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/sta__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/sta__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/sta__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/sta__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/sta__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/sta__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/sta__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/sta__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/sta__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/sta__sunset_copper__w3.webp"
     }
    }
   },
@@ -2359,6 +2567,32 @@
      "sunset_copper__w3": "photos/variants/c/elactro7__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/elactro7__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/elactro7__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/elactro7_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/elactro7_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/elactro7_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/elactro7_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/elactro7_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/elactro7_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/elactro7_wheel_w2.webp",
+     "w3": "photos/variants/r/elactro7_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/elactro7__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/elactro7__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/elactro7__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/elactro7__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/elactro7__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/elactro7__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/elactro7__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/elactro7__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/elactro7__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/elactro7__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/elactro7__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/elactro7__sunset_copper__w3.webp"
     }
    }
   },
@@ -2618,6 +2852,32 @@
      "sunset_copper__w3": "photos/variants/c/gms11__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/gms11__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/gms11__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/gms11_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/gms11_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/gms11_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/gms11_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/gms11_paint_crimson_red.webp",
+     "sunset_copper": "photos/variants/r/gms11_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/gms11_wheel_w2.webp",
+     "w3": "photos/variants/r/gms11_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/gms11__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/gms11__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/gms11__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/gms11__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/gms11__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/gms11__titanium_silver__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/gms11__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/gms11__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/gms11__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/gms11__crimson_red__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/gms11__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/gms11__sunset_copper__w3.webp"
     }
    }
   },
@@ -2877,6 +3137,32 @@
      "pearl_white__w3": "photos/variants/c/smoote__pearl_white__w3.webp",
      "sunset_copper__w2": "photos/variants/c/smoote__sunset_copper__w2.webp",
      "sunset_copper__w3": "photos/variants/c/smoote__sunset_copper__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/smoote_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/smoote_paint_pearl_white.webp",
+     "deep_navy": "photos/variants/r/smoote_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/smoote_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/smoote_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/smoote_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/smoote_wheel_w2.webp",
+     "w3": "photos/variants/r/smoote_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/smoote__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/smoote__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/smoote__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/smoote__pearl_white__w3.webp",
+     "deep_navy__w2": "photos/variants/rc/smoote__deep_navy__w2.webp",
+     "deep_navy__w3": "photos/variants/rc/smoote__deep_navy__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/smoote__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/smoote__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/smoote__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/smoote__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/smoote__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/smoote__sunset_copper__w3.webp"
     }
    }
   },
@@ -3136,6 +3422,32 @@
      "sunset_copper__w3": "photos/variants/c/elactro1__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/elactro1__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/elactro1__titanium_silver__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/elactro1_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/elactro1_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/elactro1_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/elactro1_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/elactro1_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/elactro1_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/elactro1_wheel_w2.webp",
+     "w3": "photos/variants/r/elactro1_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/elactro1__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/elactro1__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/elactro1__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/elactro1__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/elactro1__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/elactro1__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/elactro1__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/elactro1__crimson_red__w3.webp",
+     "olive_drab__w2": "photos/variants/rc/elactro1__olive_drab__w2.webp",
+     "olive_drab__w3": "photos/variants/rc/elactro1__olive_drab__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/elactro1__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/elactro1__sunset_copper__w3.webp"
     }
    }
   },
@@ -3395,7 +3707,20 @@
      "sunset_copper__w3": "photos/variants/c/g6__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/g6__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/g6__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "pearl_white": "photos/variants/r/g6_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/g6_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/g6_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/g6_paint_olive_drab.webp",
+     "glacier_blue": "photos/variants/r/g6_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/g6_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/g6_wheel_w2.webp",
+     "w3": "photos/variants/r/g6_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "smalter": {
@@ -3655,7 +3980,20 @@
      "sunset_copper__w3": "photos/variants/c/smalter__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/smalter__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/smalter__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/smalter_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/smalter_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/smalter_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/smalter_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/smalter_paint_crimson_red.webp",
+     "sunset_copper": "photos/variants/r/smalter_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/smalter_wheel_w2.webp",
+     "w3": "photos/variants/r/smalter_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "g5": {
@@ -3914,7 +4252,20 @@
      "sunset_copper__w3": "photos/variants/c/g5__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/g5__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/g5__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/g5_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/g5_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/g5_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/g5_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/g5_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/g5_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/g5_wheel_w2.webp",
+     "w3": "photos/variants/r/g5_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "safteneo": {
@@ -4163,7 +4514,20 @@
      "sunset_copper__w3": "photos/variants/c/safteneo__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/safteneo__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/safteneo__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/safteneo_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/safteneo_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/safteneo_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/safteneo_paint_deep_navy.webp",
+     "olive_drab": "photos/variants/r/safteneo_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/safteneo_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/safteneo_wheel_w2.webp",
+     "w3": "photos/variants/r/safteneo_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "compotere": {
@@ -4413,7 +4777,20 @@
      "sunset_copper__w3": "photos/variants/c/compotere__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/compotere__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/compotere__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/compotere_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/compotere_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/compotere_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/compotere_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/compotere_paint_crimson_red.webp",
+     "sunset_copper": "photos/variants/r/compotere_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/compotere_wheel_w2.webp",
+     "w3": "photos/variants/r/compotere_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "smalter88": {
@@ -4663,7 +5040,20 @@
      "satin_champagne__w3": "photos/variants/c/smalter88__satin_champagne__w3.webp",
      "titanium_silver__w2": "photos/variants/c/smalter88__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/smalter88__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/smalter88_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/smalter88_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/smalter88_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/smalter88_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/smalter88_paint_olive_drab.webp",
+     "satin_champagne": "photos/variants/r/smalter88_paint_satin_champagne.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/smalter88_wheel_w2.webp",
+     "w3": "photos/variants/r/smalter88_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   },
   "no1": {
@@ -4913,7 +5303,20 @@
      "sunset_copper__w3": "photos/variants/c/no1__sunset_copper__w3.webp",
      "titanium_silver__w2": "photos/variants/c/no1__titanium_silver__w2.webp",
      "titanium_silver__w3": "photos/variants/c/no1__titanium_silver__w3.webp"
-    }
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/no1_paint_obsidian.webp",
+     "titanium_silver": "photos/variants/r/no1_paint_titanium_silver.webp",
+     "deep_navy": "photos/variants/r/no1_paint_deep_navy.webp",
+     "crimson_red": "photos/variants/r/no1_paint_crimson_red.webp",
+     "olive_drab": "photos/variants/r/no1_paint_olive_drab.webp",
+     "sunset_copper": "photos/variants/r/no1_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/no1_wheel_w2.webp",
+     "w3": "photos/variants/r/no1_wheel_w3.webp"
+    },
+    "rearCombos": {}
    }
   }
  }

@@ -2,7 +2,7 @@
 
 **Live:** https://singmingee.github.io/GMS/
 
-**GMS GLOBAL 19대**의 실사 스튜디오 화보 **471장**(공장 38 · 변형 205 · 컬러×휠 조합 228)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
+**GMS GLOBAL 19대**의 실사 스튜디오 화보 **767장**(공장 38 · 변형 205 · 앞 3/4 컬러×휠 조합 228 · 뒤 3/4 단일 축 152 · 뒤 3/4 컬러×휠 조합 144)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
 제네시스 공식 사이트(홈 · OUR MODELS · Build To Order)의 레이아웃 문법을 참고해 **전면 리디자인(v8)** 했으며, 입체 뷰어와 외부 런타임·모델 파일은 저장소에서 완전히 제거했습니다.
 외부 CDN 의존 0 — 모든 화보·데이터가 저장소 안에서 로컬로 로드됩니다.
 
@@ -35,13 +35,20 @@
   - `paints`: `photos/variants/{slug}_paint_{paint_id}.webp` — 공장 기본 컬러 제외 6종
   - `wheels`: `photos/variants/{slug}_wheel_{wheel_id}.webp` — 기본 `w1` 제외 2종
   - `trims`: `photos/variants/{slug}_trim_{trim_id}.webp` — 상위 트림
-  - `combos`: `photos/variants/c/{slug}__{paint}__{wheel}.webp` — **컬러 × 휠 399/399 조합**
+  - `combos`: `photos/variants/c/{slug}__{paint}__{wheel}.webp` — **앞 3/4 컬러 × 휠 399/399 조합**
+  - `rearPaints`: `photos/variants/r/{slug}_paint_{paint_id}.webp` — **뒤 3/4** 공장 기본 컬러 제외 6종 (19대)
+  - `rearWheels`: `photos/variants/r/{slug}_wheel_{wheel_id}.webp` — **뒤 3/4** 기본 `w1` 제외 2종 (19대)
+  - `rearCombos`: `photos/variants/rc/{slug}__{paint}__{wheel}.webp` — **뒤 3/4 컬러 × 휠 조합 144장** (12대 × 12조합 · 나머지 7대는 컬러 단일 축 + 안내 문구)
 - **화보 우선순위 (앞 3/4 — 클릭 순서와 무관한 결정적 매트릭스)**:
   1. `paint × wheel × trim` 조합 화보 (`combos["{paint}__{wheel}__{trim}"]`)
   2. `paint × wheel` 조합 화보 (`combos["{paint}__{wheel}"]`, 399/399)
   3. 단일 축 화보 — 트림 (`paint=factory`·기본 휠일 때만) / 휠 (`paint=factory`) / 컬러 (기본 휠)
   4. 공장 기본 화보
-- 뒤 3/4는 공장 화보 1장만 있어 외관 옵션 선택 시 `뒤 3/4 화보는 기본 외관 기준입니다` 안내가 표시됩니다.
+- **화보 우선순위 (뒤 3/4 — 동기화된 뒷모습 화보)**:
+  1. `rearCombos["{paint}__{wheel}"]` — 정확한 컬러 × 휠 뒤 3/4 조합 화보 (12대, 144조합)
+  2. 단일 축 — 기본 휠(`w1`)이면 `rearPaints[paint]`, 공장 컬러(`factory`)이면 `rearWheels[wheel]`
+  3. 컬러 × 휠 조합 화보 준비 중인 7대: 비기본 컬러 + 비기본 휠이면 `rearPaints[paint]` + `뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨` 안내
+  4. 공장 기본 뒤 3/4 화보 (`{slug}_rear.webp`) — 트림만 바뀐 경우에만 `뒤 3/4 화보는 기본 외관 기준입니다` 안내
 - 모든 가격·견적·월 납입금은 예시입니다.
 
 ---
@@ -49,7 +56,7 @@
 ## 🖼 화보 · 데이터 소스
 
 - `photos/{slug}_front.webp` · `photos/{slug}_rear.webp` — 공장 화보 38장 (1344×756 WebP)
-- `photos/variants/*.webp` — 변형 화보 205장 · `photos/variants/c/*.webp` — 컬러 × 휠 조합 228장
+- `photos/variants/*.webp` — 변형 화보 205장 · `photos/variants/c/*.webp` — 앞 3/4 컬러 × 휠 조합 228장 · `photos/variants/r/*.webp` — 뒤 3/4 단일 축 152장 · `photos/variants/rc/*.webp` — 뒤 3/4 컬러 × 휠 조합 144장
 - `photos/heritage/{compote_2024|saftiy_2024|smalter_2024}_{front|rear}.webp` — 헤리티지 2024 화보 6장 (1344×756 WebP)
 - `photos/*.jpg` — 저장용 공장 JPEG (1344×756)
 - `thumbs/{slug}.jpg` — 갤러리 썸네일 640×360 (사용 안 함 · 보존)
@@ -76,7 +83,7 @@ GMS/
 ├── app.js                히어로 슬라이더 · 필터 · 컨피규레이터 · 견적 · 헤리티지 · 숨김 관리자/편집
 ├── data/cars.json        차량 19대 + 브랜드 + categories + heritage
 ├── data/configurator.json 컨피규레이터 데이터 (트림·컬러·휠·옵션·photoVariants)
-├── photos/               공장 화보 38 · JPEG 저장본 · variants/ 205 · variants/c/ 228 · heritage/ 6
+├── photos/               공장 화보 38 · JPEG 저장본 · variants/ 205 · variants/c/ 228 · variants/r/ 152 · variants/rc/ 144 · heritage/ 6
 ├── thumbs/               썸네일 19 (보존)
 ├── CREDITS.md            화보·브랜딩·라이선스
 └── README.md
@@ -99,7 +106,7 @@ python3 -m http.server 8000
 
 1. 화보 2장을 `photos/{slug}_front.webp` · `photos/{slug}_rear.webp`로 넣습니다.
 2. `data/cars.json`의 `cars` 배열에 항목 추가 (`slug`, `name`, `badge`, `category`, `year`, `defaultColorHex`, `paintFinish`, `dims`, `description`, `quote`, `thumbPath`, `photoFront`, `photoRear`, `photoFrontJpg`, `photoRearJpg`).
-3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims, combos }`를 추가하면 변형 화보 전환이 자동으로 붙습니다.
+3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims, combos, rearPaints, rearWheels, rearCombos }`를 추가하면 변형 화보 전환이 자동으로 붙습니다.
 4. 전기차는 `configurator.json`의 `fuelType: "ELECTRIC"`을 주면 `전기 ELECTRIC` 탭에 자동 포함됩니다.
 
 ---
