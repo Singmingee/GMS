@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#0b0b0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="GMS GLOBAL 내 차 만들기 — 19대 스튜디오 화보와 컬러·휠·트림 변형 화보, 3D 베이스 뷰어로 트림·컬러·옵션을 고르고 실시간 견적까지 확인하는 컨피규레이터.">
 <title>GMS GLOBAL · 내 차 만들기 — Build &amp; Price</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Cg fill='%23eef2f6' transform='translate(12.96 14) scale(0.04)'%3E%3Cpath d='M0 0h952v100H100v200h852v100H0z'/%3E%3Cpath d='M0 500h952v400H0V800h852V600H0z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Cg fill='%23f2f1ed' transform='translate(12.96 14) scale(0.04)'%3E%3Cpath d='M0 0h952v100H100v200h852v100H0z'/%3E%3Cpath d='M0 500h952v400H0V800h852V600H0z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
         <span class="eyebrow" data-ek="brand.subtitle">BUILD &amp; PRICE · 19 CARS</span>
       </span>
     </a>
-    <button id="btnEdit" class="pill edit-toggle" type="button" aria-pressed="false">✏️ 편집 모드</button>
+    <button id="btnEdit" class="pill edit-toggle" type="button" aria-pressed="false">편집 모드</button>
   </div>
 </header>
 
@@ -40,14 +40,14 @@
           <span><b>0</b>EXTERNAL CDN</span>
         </div>
         <div class="hero-cta">
-          <button class="pill primary hero-cta-btn" type="button" data-open="safte">내 차 만들기 <span aria-hidden="true">→</span></button>
+          <button class="pill primary hero-cta-btn" type="button" data-open="safte">내 차 만들기 <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           <span class="hero-cta-note">GMS SAFTE · 4,190만 원부터</span>
         </div>
       </div>
       <button class="hero-feature" type="button" data-open="safte" aria-label="GMS SAFTE 내 차 만들기 열기">
         <img src="photos/safte_front.webp" alt="GMS SAFTE 스튜디오 화보" width="1344" height="756" fetchpriority="high" decoding="async">
         <span class="hero-feature-tag"><i>FEATURED</i> GMS SAFTE</span>
-        <span class="hero-feature-cta">내 차 만들기 <span aria-hidden="true">→</span></span>
+        <span class="hero-feature-cta">내 차 만들기 <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </button>
     </div>
   </section>
@@ -125,7 +125,7 @@
         <span>크게 보기</span>
       </button>
 
-      <div class="sc-swipe-hint" id="scSwipeHint">← 옆으로 밀면 앞 3/4 ↔ 뒤 3/4 →</div>
+      <div class="sc-swipe-hint" id="scSwipeHint">옆으로 밀어 앞 3/4 ↔ 뒤 3/4 전환</div>
 
       <div class="sc-bottom" id="scBottom">
         <div class="seg" role="group" aria-label="화보 방향" id="scViewSeg">
@@ -133,8 +133,8 @@
           <button class="seg-btn" type="button" data-photo-view="rear" aria-pressed="false">뒤 3/4</button>
         </div>
         <div class="sc-save">
-          <button id="scSaveFront" class="pill save-btn" type="button"><span aria-hidden="true">⬇</span> 앞 화보 저장</button>
-          <button id="scSaveRear" class="pill save-btn" type="button"><span aria-hidden="true">⬇</span> 뒤 화보 저장</button>
+          <button id="scSaveFront" class="pill save-btn" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 앞 화보 저장</button>
+          <button id="scSaveRear" class="pill save-btn" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 뒤 화보 저장</button>
         </div>
       </div>
     </div>
@@ -279,12 +279,12 @@
         <p class="credit-line" id="vCredit"></p>
         <p class="credit-line" id="vStageCredit"></p>
         <div class="three-actions">
-          <a id="btnDownload" class="pill primary" href="#" download>⬇ .glb 다운로드</a>
+          <a id="btnDownload" class="pill primary" href="#" download><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> .glb 다운로드</a>
         </div>
       </div>
 
       <div class="side-actions">
-        <button id="btnEditViewer" class="pill edit-toggle" type="button" aria-pressed="false">✏️ 편집 모드</button>
+        <button id="btnEditViewer" class="pill edit-toggle" type="button" aria-pressed="false">편집 모드</button>
       </div>
     </div>
 
@@ -295,7 +295,7 @@
         <div class="est-total" id="estTotal">0만 원</div>
         <div class="est-delta" id="estDelta">트림 0</div>
       </div>
-      <button id="btnQuote" class="pill primary est-cta" type="button">견적서 보기 <span aria-hidden="true">→</span></button>
+      <button id="btnQuote" class="pill primary est-cta" type="button">견적서 보기 <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
     </div>
   </aside>
 </section>
@@ -357,7 +357,7 @@
     <span class="lb-title" id="lbTitle">GMS · SAFTE</span>
     <div class="lb-actions">
       <button id="lbZoom" class="pill" type="button" aria-pressed="false">1× 확대</button>
-      <a id="lbDownload" class="pill primary" href="#" download>⬇ 저장</a>
+      <a id="lbDownload" class="pill primary" href="#" download><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 저장</a>
       <button id="lbClose" class="icon-btn" type="button" aria-label="크게 보기 닫기">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -368,6 +368,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=6"></script>
+<script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

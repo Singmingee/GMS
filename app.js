@@ -264,7 +264,7 @@ function applyEditable() {
 function setEditMode(on) {
   state.editMode = !!on;
   document.body.classList.toggle('editing', state.editMode);
-  const label = state.editMode ? '✏️ 편집 모드 ON' : '✏️ 편집 모드';
+  const label = state.editMode ? '편집 모드 ON' : '편집 모드';
   [$('#btnEdit'), $('#btnEditViewer')].forEach((b) => {
     if (!b) return;
     b.classList.toggle('on', state.editMode);
@@ -322,7 +322,7 @@ function cardHTML(car) {
   <article class="card" data-slug="${esc(car.slug)}">
     <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
       <img src="${esc(thumb)}" alt="${esc(car.name)} 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
-      <span class="chip-photo">스튜디오 화보 · <b>3D</b></span>
+      <span class="chip-photo">스튜디오 화보</span>
       <span class="chip-trims">${trimCount}개 트림</span>
     </button>
     <div class="card-body">
@@ -342,7 +342,7 @@ function cardHTML(car) {
         <div class="price-from"><small>시작 가격 · ${esc(cfg ? cfg.segment : '')}</small><b>${esc(wonFull(from))}~</b></div>
         <div class="swatch-dots" aria-hidden="true">${dots}</div>
       </div>
-      <button class="open-btn cta" type="button" data-open="${esc(car.slug)}">내 차 만들기 <span aria-hidden="true">→</span></button>
+      <button class="open-btn cta" type="button" data-open="${esc(car.slug)}">내 차 만들기 <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
     </div>
   </article>`;
 }
@@ -641,7 +641,7 @@ function renderPaints(car, cfg, sel) {
     const priceTxt = p.default ? '기본' : wonPlus(p.price);
     return `
     <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}">
-      ${locked ? `<span class="p-lock">🔒 ${esc(trimNameAt(cfg, p.minTrim))}</span>` : ''}
+      ${locked ? `<span class="p-lock">${esc(trimNameAt(cfg, p.minTrim))}</span>` : ''}
       <span class="p-swatch" style="background:${esc(p.hex)}"></span>
       <span class="p-name">${esc(p.name)}</span>
       <span class="p-price${p.price ? '' : ' free'}">${esc(priceTxt)}</span>
@@ -706,7 +706,7 @@ function renderInteriors(car, cfg, sel) {
     return `<button class="int-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-int="${esc(it.id)}" ${locked ? 'aria-disabled="true"' : ''} aria-checked="${on}" role="radio">
       <span class="int-swatch" style="background:${esc(it.hex)}"></span>
       <span class="int-name">${esc(it.name)}</span>
-      <span class="int-meta${!locked && !it.price ? ' free' : ''}${locked ? ' lockmsg' : ''}">${locked ? `🔒 ${esc(trimNameAt(cfg, it.minTrim))}` : (it.price ? `${esc(wonPlus(it.price))} · ${esc(it.material)}` : '기본')}</span>
+      <span class="int-meta${!locked && !it.price ? ' free' : ''}${locked ? ' lockmsg' : ''}">${locked ? `${esc(trimNameAt(cfg, it.minTrim))} 전용` : (it.price ? `${esc(wonPlus(it.price))} · ${esc(it.material)}` : '기본')}</span>
     </button>`;
   }).join('');
 }
