@@ -1277,6 +1277,7 @@ function setPhotoView(view) {
 function openShowcase(slug) {
   const idx = state.cars.findIndex((c) => c.slug === slug);
   if (idx < 0) return;
+  closeMenu();
   state.idx = idx;
   state.view = 'front';
   const sc = $('#showcase');
@@ -1362,6 +1363,7 @@ function heritagePhotoUrl(car, view) { return view === 'rear' ? car.photoRear : 
 function openHeritage(slug) {
   const idx = state.heritage.findIndex((h) => h.slug === slug);
   if (idx < 0) return;
+  closeMenu();
   state.herIdx = idx;
   state.herView = 'front';
   const m = $('#heritageModal');
@@ -1709,6 +1711,25 @@ function updateHeaderOnScroll() {
   h.classList.toggle('solid', window.scrollY > 24);
 }
 
+/* ------------------------------------------------------------------ phone menu drawer */
+const isPhoneLayout = () => window.matchMedia('(max-width: 760px), (orientation: landscape) and (max-height: 520px) and (max-width: 950px)').matches;
+function openMenu() {
+  const drawer = $('#menuDrawer');
+  const toggle = $('#menuToggle');
+  if (!drawer) return;
+  drawer.hidden = false;
+  if (toggle) toggle.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('modal-open');
+}
+function closeMenu() {
+  const drawer = $('#menuDrawer');
+  const toggle = $('#menuToggle');
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  if ($('#showcase').hidden && $('#heritageModal').hidden) document.body.classList.remove('modal-open');
+}
+
 function bindEvents() {
   // header — logo: single click scrolls to top, triple-click quietly opens the admin code modal
   let logoClicks = 0, logoTimer = 0;
@@ -1732,6 +1753,22 @@ function bindEvents() {
   $('#adminCancel').addEventListener('click', closeAdminModal);
   $('#adminModal').addEventListener('click', (e) => { if (e.target === $('#adminModal')) closeAdminModal(); });
   $('#adminCode').addEventListener('input', () => { const err = $('#adminError'); if (err) err.hidden = true; });
+
+  // phone menu drawer (toggle / scrim / close / link navigation)
+  const menuToggle = $('#menuToggle');
+  const menuDrawer = $('#menuDrawer');
+  if (menuToggle) menuToggle.addEventListener('click', () => {
+    if (!menuDrawer) return;
+    if (menuDrawer.hidden) openMenu(); else closeMenu();
+  });
+  if ($('#menuClose')) $('#menuClose').addEventListener('click', closeMenu);
+  if ($('#menuScrim')) $('#menuScrim').addEventListener('click', closeMenu);
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-menu-close]');
+    if (!item) return;
+    if (state.editMode && e.target.closest('[data-ek]')) return;
+    closeMenu();
+  });
 
   // hero slider
   $('#heroPrev').addEventListener('click', () => showHero(state.heroIdx - 1));
@@ -1801,6 +1838,26 @@ function bindEvents() {
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setActiveStep(step.dataset.step);
   });
+  // phone: keep the active breadcrumb step in sync while the option panel scrolls
+  const sideScrollEl = $('#sideScroll');
+  if (sideScrollEl) {
+    const stepSecs = ['secTrim', 'secPaint', 'secSpec', 'secWheel', 'secOptions'];
+    let spyRaf = 0;
+    sideScrollEl.addEventListener('scroll', () => {
+      if (!isPhoneLayout() || spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        const line = sideScrollEl.getBoundingClientRect().top + 72;
+        let cur = stepSecs[0];
+        for (const id of stepSecs) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= line) cur = id;
+        }
+        if (sideScrollEl.scrollTop + sideScrollEl.clientHeight >= sideScrollEl.scrollHeight - 6) cur = stepSecs[stepSecs.length - 1];
+        setActiveStep(cur);
+      });
+    }, { passive: true });
+  }
 
   // showcase top bar
   $('#scClose').addEventListener('click', closeShowcase);
@@ -1915,6 +1972,11 @@ function bindEvents() {
       if (e.key === 'Escape') closeAdminModal();
       return;
     }
+    // phone menu drawer
+    if (menuDrawer && !menuDrawer.hidden) {
+      if (e.key === 'Escape') closeMenu();
+      return;
+    }
     const sheet = $('#copySheet');
     if (sheet && !sheet.hidden) {
       if (e.key === 'Escape') sheet.hidden = true;
@@ -1970,7 +2032,10 @@ function bindEvents() {
     }
   });
 
-  const onResize = () => { fitCanvas(); };
+  const onResize = () => {
+    if (!window.matchMedia('(max-width: 760px)').matches) closeMenu();
+    fitCanvas();
+  };
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', () => setTimeout(onResize, 180));
 

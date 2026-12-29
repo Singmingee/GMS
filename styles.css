@@ -1033,3 +1033,268 @@ body.modal-open .toast{bottom:calc(84px + var(--safe-b))}
   *, *::before, *::after{animation-duration:.001s !important; transition-duration:.001s !important}
   html{scroll-behavior:auto}
 }
+
+/* ==========================================================================
+   v12 — DEDICATED LUXURY PHONE LAYOUT (Genesis KR mobile reference)
+   Scoped to portrait phones (≤760px) + phone landscape (≤950px wide, ≤520px tall).
+   Desktop (1024+) and tablet layouts are untouched.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- phone menu toggle + drawer (base) */
+.menu-toggle{display:none; align-items:center; gap:10px; height:44px; margin-left:auto; padding:0 0 0 10px; border:0; background:transparent; color:#fff; cursor:pointer; flex:none}
+.mt-label{font-size:11px; letter-spacing:.2em; font-weight:500; color:rgba(255,255,255,.92); line-height:1}
+.mt-bars{display:inline-flex; flex-direction:column; justify-content:center; gap:5px; width:20px; height:20px}
+.mt-bars i{display:block; width:100%; height:1px; background:currentColor}
+.menu-drawer{position:fixed; inset:0; z-index:95; display:flex; justify-content:flex-end}
+.md-scrim{position:absolute; inset:0; border:0; padding:0; margin:0; background:rgba(0,0,0,.68); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); cursor:pointer}
+.md-panel{position:relative; z-index:1; width:min(86vw, 360px); height:100%; display:flex; flex-direction:column; overflow-y:auto; background:#0b0b0c; border-left:1px solid rgba(255,255,255,.1); box-shadow:-40px 0 90px -40px rgba(0,0,0,.95); padding:calc(var(--safe-t) + 6px) calc(22px + var(--safe-r)) calc(26px + var(--safe-b)) calc(26px + var(--safe-l)); animation:mdIn .34s var(--ease)}
+@keyframes mdIn{from{transform:translateX(30px); opacity:0} to{transform:none; opacity:1}}
+.md-head{flex:none; display:flex; align-items:center; justify-content:space-between; height:52px; margin-bottom:20px}
+.md-brand{font-size:12px; font-weight:600; letter-spacing:.3em; color:#fff}
+.md-brand i{font-style:normal; font-weight:300; letter-spacing:.24em; color:var(--muted); margin-left:8px}
+.md-close{width:44px; height:44px; margin-right:-10px; border:0; background:transparent; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer}
+.md-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; border-top:1px solid var(--line-soft)}
+.md-list li{border-bottom:1px solid var(--line-soft)}
+.md-link{width:100%; display:flex; align-items:center; gap:14px; padding:19px 0; border:0; background:transparent; color:var(--ink); font-family:inherit; font-size:23px; font-weight:300; letter-spacing:.05em; line-height:1.2; text-align:left; cursor:pointer}
+.md-link .md-num{flex:none; width:20px; font-size:10px; letter-spacing:.12em; color:var(--faint); font-variant-numeric:tabular-nums; font-weight:400}
+.md-link .md-label{flex:1; min-width:0}
+.md-link .md-go{flex:none; font-size:18px; font-weight:300; color:var(--faint); line-height:1}
+.md-cta{margin-top:30px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:18px 20px; border:1px solid rgba(255,255,255,.2); background:#111112; color:var(--ink); cursor:pointer; text-align:left}
+.md-cta strong{font-size:12px; font-weight:600; letter-spacing:.26em}
+.md-cta .md-cta-ko{font-size:13px; color:var(--muted); letter-spacing:.05em}
+.md-foot{margin:auto 0 0; padding-top:28px; font-size:11px; line-height:1.75; color:var(--faint); letter-spacing:.02em}
+.sv-short{display:none}
+
+/* ---------------------------------------------------------------- phone portrait ≤760px : home */
+@media (max-width:760px){
+  :root{--header-h:52px}
+  #models, #journey, #lineup, #heritage{scroll-margin-top:calc(var(--header-h) + var(--safe-t))}
+
+  /* slim fixed header : GMS mark left · 메뉴 toggle right */
+  .header-inner{display:flex; align-items:center; justify-content:space-between; gap:10px; height:52px; padding:0 calc(16px + var(--safe-r)) 0 calc(18px + var(--safe-l))}
+  .brand{gap:0; justify-self:auto}
+  .brand-lockup{height:21px}
+  .brand-text{display:none}
+  .gnb{display:none}
+  .header-note{display:none}
+  .menu-toggle{display:inline-flex}
+
+  /* full-bleed hero : unobstructed studio photo above, editorial copy below */
+  .hero{--hero-media-h:clamp(236px, 66vw, 340px); height:auto; min-height:0; display:flex; flex-direction:column; background:#0b0b0c}
+  .hero-media{position:relative; inset:auto; flex:none; width:100%; height:var(--hero-media-h); overflow:hidden; background:#000}
+  .hero-img{object-fit:cover; object-position:50% 58%}
+  .hero-shade{inset:0 0 auto 0; height:var(--hero-media-h); background:linear-gradient(180deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.12) 15%, rgba(0,0,0,0) 30%), linear-gradient(0deg, #0b0b0c 0%, rgba(11,11,12,.82) 7%, rgba(11,11,12,0) 36%)}
+  .hero-copy{position:relative; left:auto; bottom:auto; max-width:none; padding:16px 20px 2px; background:#0b0b0c}
+  .hero-eyebrow{font-size:10px; letter-spacing:.3em}
+  .hero-name{margin:9px 0 7px; font-size:clamp(38px, 11.5vw, 52px); line-height:1}
+  .hero-sub{margin:0 0 12px; font-size:14px; line-height:1.55}
+  .hero-meta{margin:0 0 12px; font-size:12px; gap:8px}
+  .hero-cta{min-height:44px; padding:0 0 8px; font-size:14.5px}
+  .hero-pager{position:relative; left:auto; bottom:auto; transform:none; width:100%; justify-content:center; gap:10px; padding:10px 16px calc(16px + var(--safe-b)); background:#0b0b0c}
+  .hero-arrow, .hero-pause{width:40px; height:40px}
+  .hero-lines{gap:6px}
+  .hero-line{width:18px; height:2px}
+  .hero-line.on{width:36px}
+  .hero-count{font-size:10px; margin-left:2px}
+
+  /* brand line + section rhythm */
+  .brand-line{padding:34px 0}
+  .brand-slogan{font-size:13px; letter-spacing:.05em; padding:0 20px}
+  .models{padding:56px 0 64px}
+  .sec-title{font-size:31px; letter-spacing:.04em}
+  .sec-lead{margin-top:14px; font-size:13px; line-height:1.78}
+
+  /* OUR MODELS : single-line snap tab bar + full-width architectural cards */
+  .filter-bar{margin-top:22px; height:48px; gap:0}
+  .filters{gap:0; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch}
+  .filter-btn{min-height:48px; padding:0 15px; font-size:13.5px; letter-spacing:.02em; scroll-snap-align:start}
+  .filter-btn:first-child{padding-left:0}
+  .filter-btn + .filter-btn::before{content:'·'; position:absolute; left:-6px; top:50%; transform:translateY(-50%); color:rgba(255,255,255,.28); font-size:12px; line-height:1; pointer-events:none}
+  .filter-btn .f-en, .filter-btn small{display:none}
+  .grid{grid-template-columns:1fr; gap:26px; padding-top:28px}
+  .card-head{padding:18px 18px 12px}
+  .car-name{font-size:24px}
+  .card-sub{margin-top:7px; font-size:11.5px}
+  .card-body{padding:16px 18px 18px; gap:14px}
+  .car-quote{font-size:13px; line-height:1.65}
+  .price-row{padding-top:14px}
+  .price-from b{font-size:19px}
+  .card-cta{gap:8px; margin-top:4px}
+  .link-btn{min-height:50px; font-size:12.5px; letter-spacing:.08em}
+
+  /* journey / discover / heritage */
+  .journey{padding:56px 0 64px}
+  .journey-grid{margin-top:24px; gap:10px}
+  .journey-btn{min-height:104px; font-size:12.5px; gap:12px}
+  .discover{padding:56px 0 64px}
+  .discover-grid{margin-top:26px; gap:22px}
+  .d-body{padding:18px 18px 18px}
+  .d-cta{min-height:50px; font-size:12.5px}
+  .heritage{padding:8px 0 64px}
+  .heritage-grid{margin-top:26px; gap:26px}
+  .h-body{padding:18px 18px 18px}
+  .h-name{font-size:23px}
+  .h-desc{font-size:12.5px}
+  .h-cta{min-height:50px; margin-top:16px; font-size:12.5px; letter-spacing:.08em}
+  .site-footer{padding:44px 0 calc(36px + var(--safe-b))}
+  .footer-links{gap:12px 18px}
+
+  /* showcase portrait grid : sc-top lives inside sc-main · auto stage+strip · scrollable options */
+  .showcase{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); grid-template-areas:"main" "side"}
+}
+
+/* ---------------------------------------------------------------- phone shared (portrait + landscape) : showcase flow, modals */
+@media (max-width:760px), (orientation:landscape) and (max-height:520px) and (max-width:950px){
+  /* top bar : brand mark · 1-line scrollable 5-step breadcrumb · 44px × close */
+  .sc-top{height:calc(48px + var(--safe-t)); padding:var(--safe-t) calc(4px + var(--safe-r)) 0 calc(14px + var(--safe-l)); gap:6px}
+  .sc-top-left{gap:8px}
+  .sc-top .v-brand .v-word{display:none}
+  .v-brand .v-mark{height:14px}
+  .sc-index{display:none}
+  .bto-nav{justify-content:flex-start; gap:0; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch}
+  .bto-nav button{height:100%; min-height:44px; padding:0 7px; font-size:11.5px; gap:4px; scroll-snap-align:start}
+  .bto-nav button i{font-size:9px}
+  .bto-nav button::after{left:5px; right:5px}
+  .bto-sep{width:8px; display:inline-flex; align-items:center; justify-content:center; font-size:0; line-height:0}
+  .bto-sep::after{content:'·'; font-size:11px; line-height:1; color:rgba(255,255,255,.3)}
+  .sc-nav{gap:2px}
+  .circle-btn{width:44px; height:44px}
+  #scPrev, #scNext{display:none}
+
+  /* car stage in flow : 16/9 unobstructed photo + utility strip BELOW (nothing on top of the car) */
+  .sc-main{position:relative; display:flex; flex-direction:column; overflow:visible; background:#0a0a0b; min-height:0}
+  .photo-wrap{position:relative; inset:auto; flex:none; width:100%; display:flex; flex-wrap:wrap; align-items:center; overflow:hidden; background:#0a0a0b; touch-action:pan-y}  .photo-bg{display:none}
+  .photo-fit{position:relative; inset:auto; order:1; flex:0 0 100%; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border-bottom:1px solid rgba(255,255,255,.08)}
+  .photo-fg{object-fit:contain}
+  .sc-bottom{display:contents}
+  #scViewSeg{order:2; margin-right:auto; padding-left:16px; gap:14px}
+  .seg-btn{min-height:46px; padding:0 2px; font-size:12px; letter-spacing:.06em}
+  .zoom-btn{position:static; order:3; margin:0; min-height:44px; padding:0 8px; border:0; background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; color:var(--ink-dim); font-size:10.5px; font-weight:500; letter-spacing:.03em; gap:5px}
+  .zoom-btn svg{width:14px; height:14px}
+  .sc-save{order:4; gap:0; padding-right:10px}
+  .text-link{min-height:44px; padding:0 8px; font-size:10.5px; letter-spacing:.02em; gap:5px; color:var(--ink-dim)}
+  .sv-long{display:none}
+  .sv-short{display:inline}
+  .sc-swipe-hint{display:none}
+  .stage-pill{position:static; order:5; flex:0 0 100%; width:100%; max-width:none; height:32px; padding:0 16px; border:0; border-top:1px solid rgba(255,255,255,.07); background:#070709; -webkit-backdrop-filter:none; backdrop-filter:none; font-size:10px; gap:7px}
+  .stage-pill .sp-trim{font-size:9px}
+  .stage-pill .sp-paint{font-size:10px}
+  .photo-note{position:static; order:6; flex:0 0 100%; width:100%; max-width:none; height:30px; padding:0 14px; border:0; border-top:1px solid rgba(255,255,255,.07); border-left:2px solid var(--copper); background:#070709; -webkit-backdrop-filter:none; backdrop-filter:none; font-size:10px}
+
+  /* option rows : generous 48px+ touch targets, right-aligned tabular pricing, 5-col square swatches */
+  .sc-side{border-left:0; border-top:0}
+  .side-scroll{padding:20px 18px 28px; gap:26px}
+  .side-head{padding-bottom:20px}
+  .v-name{font-size:30px}
+  .side-tags{gap:6px; margin-top:12px}
+  .side-head-row{margin-top:16px; padding-top:14px}
+  .from-price{font-size:13px}
+  #cfgWrap{gap:32px}
+  .cfg-sec{gap:14px}
+  .cfg-sec h3{font-size:15px}
+  .cfg-sec h3 small{font-size:10.5px}
+  .sub-h{margin-top:16px; font-size:12.5px}
+  .trim-card{min-height:58px; padding:15px 0 15px 14px; gap:5px}
+  .trim-name{font-size:15px}
+  .trim-price{font-size:14px}
+  .trim-desc{font-size:11.5px}
+  .opt-item{min-height:54px; padding:13px 0 13px 14px; gap:12px}
+  .opt-name{font-size:13.5px}
+  .opt-desc{font-size:11px}
+  .opt-price{font-size:12.5px}
+  .opt-radio{width:16px; height:16px}
+  .upgrade-btn{min-height:36px; padding:0 11px}
+  .paint-grid{grid-template-columns:repeat(5, minmax(0,1fr)); gap:20px 10px; padding:16px 2px 10px}
+  .paint-item{gap:8px; min-height:48px}
+  .paint-item .p-swatch{width:46px; height:46px}
+  .paint-item.on .p-swatch{outline:1px solid #fff; outline-offset:5px}
+  .paint-item .p-lock{font-size:9px}
+  .paint-current{padding-top:14px; font-size:12px}
+  .paint-current .paint-price{font-size:10.5px}
+  .int-list{gap:10px}
+  .int-item{min-height:84px; padding:14px 6px 12px}
+  .int-swatch{width:32px; height:32px}
+  .int-name{font-size:11px}
+  .spec-grid dd b{font-size:19px}
+  .car-details summary{min-height:52px}
+  /* compact bottom quote bar (safe-area-inset-bottom) */
+  .est-bar{padding:12px 16px calc(12px + var(--safe-b)); gap:12px}
+  .est-label{font-size:10px; letter-spacing:.06em}
+  .est-total{font-size:24px}
+  .est-delta{font-size:10px}
+  .est-cta{min-height:48px; padding:0 18px; font-size:12px; letter-spacing:.02em; gap:6px}
+  .est-cta .chev{font-size:15px}
+
+  /* heritage modal : full-bleed flow sheet, photo on top, copy + controls below */
+  .hm-top{height:calc(52px + var(--safe-t)); padding:var(--safe-t) calc(6px + var(--safe-r)) 0 calc(16px + var(--safe-l)); gap:8px}
+  .hm-top .v-brand .v-word{display:none}
+  .hm-top .circle-btn{width:44px; height:44px}
+  .hm-kicker{font-size:9px; letter-spacing:.14em}
+  .hm-stage{display:flex; flex-wrap:wrap; align-content:flex-start; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#0b0b0c}
+  .hm-stage .photo-bg{display:none}
+  .hm-photo{position:relative; left:auto; top:auto; transform:none; order:1; flex:0 0 100%; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#000; display:block}
+  .hm-copy{position:static; order:2; flex:0 0 100%; max-width:none; padding:18px 20px 8px; pointer-events:auto; color:#fff}
+  .hm-date{font-size:10px; letter-spacing:.24em}
+  .hm-name{font-size:34px; margin:8px 0 6px}
+  .hm-tag{font-size:13px; margin-bottom:8px}
+  .hm-desc{font-size:12px; line-height:1.7}
+  .hm-bottom{display:contents}
+  #herViewSeg{order:3; padding-left:20px; margin-right:auto; gap:14px}
+  #herViewSeg .seg-btn{min-height:44px; font-size:12px}
+  .heritage-modal .zoom-btn{position:static; order:4; min-height:44px; padding:0 8px; border:0; background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; color:var(--ink-dim); font-size:10.5px; letter-spacing:.03em; gap:5px}
+  #herSave{order:5; min-height:44px; padding:0 14px 0 4px; font-size:10.5px; letter-spacing:.02em; color:var(--ink-dim)}
+  .hm-lines{order:6; flex:0 0 100%; justify-content:center; padding:2px 0 calc(18px + var(--safe-b)); gap:8px}
+  .hm-line{width:18px; height:2px}
+  .hm-line.on{width:36px}
+
+  /* estimate modal : full-bleed sheet, 44px × close, safe-area padding */
+  .quote-modal{padding:0; align-items:stretch; background:rgba(4,4,5,.92)}
+  .qm-card{width:100%; max-width:none; height:100%; max-height:none; border:0}
+  .qm-head{gap:8px; padding:calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) 14px calc(18px + var(--safe-l)); align-items:center}
+  .qm-head h3{font-size:17px; letter-spacing:.03em; margin-top:5px}
+  .icon-btn{width:44px; height:44px}
+  .qm-body{padding:18px calc(18px + var(--safe-r)) 12px calc(18px + var(--safe-l)); gap:20px}
+  .qm-foot{padding:12px calc(16px + var(--safe-r)) calc(14px + var(--safe-b)) calc(16px + var(--safe-l))}
+  .qm-foot .pill{min-height:48px}
+  .chips button{min-height:44px; padding:0 14px}
+  .qm-monthly{padding:14px 14px 14px 16px}
+
+  /* lightbox : compact bar + 44px close */
+  .lb-bar{padding:calc(10px + var(--safe-t)) calc(10px + var(--safe-r)) 10px calc(12px + var(--safe-l)); gap:8px}
+  .lb-title{font-size:10px; letter-spacing:.06em}
+  .lb-actions{gap:6px}
+  .lb-actions .pill{min-height:44px; padding:0 10px; font-size:9.5px}
+  .lb-actions .icon-btn{width:44px; height:44px}
+  .lb-view{padding:8px}
+
+  /* hidden admin modal : safe-area centred card, 48px actions */
+  .admin-modal{padding:calc(18px + var(--safe-t)) calc(16px + var(--safe-r)) calc(18px + var(--safe-b)) calc(16px + var(--safe-l))}
+  .am-card{padding:26px 20px 20px}
+  .am-card h3{font-size:20px}
+  .am-input{height:52px}
+  .am-actions .pill{min-height:48px}
+}
+
+/* ---------------------------------------------------------------- phone landscape : split BTO workspace */
+@media (orientation:landscape) and (max-height:520px) and (max-width:950px){
+  .showcase{grid-template-columns:minmax(0,1fr) min(44vw, 370px); grid-template-rows:minmax(0,1fr); grid-template-areas:"main side"}
+  .sc-top{height:calc(44px + var(--safe-t)); padding:var(--safe-t) calc(4px + var(--safe-r)) 0 calc(12px + var(--safe-l))}
+  .circle-btn{width:42px; height:42px}
+  #scPrev, #scNext{display:inline-flex}
+  .sc-side{border-left:1px solid rgba(255,255,255,.1)}
+  .side-scroll{padding:14px 16px 20px; gap:20px}
+  .side-head{padding-bottom:14px}
+  .v-name{font-size:23px; margin-top:6px}
+  .side-tags{margin-top:10px}
+  .side-head-row{margin-top:12px; padding-top:12px}
+  #cfgWrap{gap:24px}
+  .paint-grid{gap:16px 8px}
+  .paint-item .p-swatch{width:40px; height:40px}
+  .seg-btn, .text-link, .zoom-btn{min-height:42px}
+  .stage-pill{height:28px}
+  .est-bar{padding:10px 14px calc(10px + var(--safe-b)); gap:10px}
+  .est-label{font-size:9px}
+  .est-total{font-size:20px}
+  .est-delta{font-size:9px}
+  .est-cta{min-height:42px; padding:0 14px; font-size:11px}
+}
