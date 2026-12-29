@@ -22,8 +22,8 @@
  },
  "cars": {
   "safte": {
-   "segment": "퍼포먼스 대형 전동 SUV",
-   "fuelType": "ELECTRIC",
+   "segment": "퍼포먼스 대형 SUV",
+   "fuelType": "GASOLINE",
    "fromPrice": 4190,
    "trimCount": 4,
    "trims": [
@@ -130,35 +130,35 @@
    ],
    "powertrains": [
     {
-     "id": "ev_std",
-     "name": "EV 스탠다드 2WD",
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
      "price": 0,
      "power": 218,
      "zero": 7.6,
-     "eff": "1회 충전 458km",
+     "eff": "복합 11.8km/L",
      "drive": "후륜 (2WD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_long",
-     "name": "롱레인지 AWD",
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
      "price": 320,
      "power": 315,
      "zero": 6.0,
-     "eff": "1회 충전 532km",
+     "eff": "복합 10.2km/L",
      "drive": "사륜 (AWD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_dual",
-     "name": "듀얼 모터 퍼포먼스",
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
      "price": 680,
      "power": 438,
      "zero": 4.4,
-     "eff": "1회 충전 498km",
+     "eff": "복합 9.4km/L",
      "drive": "사륜 (AWD)",
      "minTrim": 2,
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     }
    ],
    "wheels": [
@@ -2882,8 +2882,8 @@
    }
   },
   "smoote": {
-   "segment": "도시형 전동 SUV",
-   "fuelType": "ELECTRIC",
+   "segment": "도시형 SUV",
+   "fuelType": "GASOLINE",
    "fromPrice": 4350,
    "trimCount": 4,
    "trims": [
@@ -2990,35 +2990,35 @@
    ],
    "powertrains": [
     {
-     "id": "ev_std",
-     "name": "EV 스탠다드 2WD",
+     "id": "t16_2wd",
+     "name": "1.6 터보 가솔린 2WD",
      "price": 0,
      "power": 218,
      "zero": 7.6,
-     "eff": "1회 충전 458km",
+     "eff": "복합 13.2km/L",
      "drive": "후륜 (2WD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_long",
-     "name": "롱레인지 AWD",
+     "id": "t20_awd",
+     "name": "2.0 터보 가솔린 AWD",
      "price": 320,
      "power": 315,
      "zero": 6.0,
-     "eff": "1회 충전 532km",
+     "eff": "복합 11.6km/L",
      "drive": "사륜 (AWD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_dual",
-     "name": "듀얼 모터 퍼포먼스",
+     "id": "t25_awd",
+     "name": "2.5 터보 퍼포먼스 AWD",
      "price": 680,
      "power": 438,
      "zero": 4.4,
-     "eff": "1회 충전 498km",
+     "eff": "복합 10.4km/L",
      "drive": "사륜 (AWD)",
      "minTrim": 2,
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     }
    ],
    "wheels": [
@@ -3452,8 +3452,8 @@
    }
   },
   "g6": {
-   "segment": "중대형 럭셔리 전동 세단",
-   "fuelType": "ELECTRIC",
+   "segment": "중대형 럭셔리 세단",
+   "fuelType": "GASOLINE",
    "fromPrice": 5590,
    "trimCount": 4,
    "trims": [
@@ -3560,35 +3560,35 @@
    ],
    "powertrains": [
     {
-     "id": "ev_std",
-     "name": "EV 스탠다드 2WD",
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
      "price": 0,
      "power": 218,
      "zero": 7.6,
-     "eff": "1회 충전 458km",
+     "eff": "복합 12.6km/L",
      "drive": "후륜 (2WD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_long",
-     "name": "롱레인지 AWD",
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
      "price": 320,
      "power": 315,
      "zero": 6.0,
-     "eff": "1회 충전 532km",
+     "eff": "복합 11.0km/L",
      "drive": "사륜 (AWD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_dual",
-     "name": "듀얼 모터 퍼포먼스",
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
      "price": 680,
      "power": 438,
      "zero": 4.4,
-     "eff": "1회 충전 498km",
+     "eff": "복합 10.0km/L",
      "drive": "사륜 (AWD)",
      "minTrim": 2,
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     }
    ],
    "wheels": [
@@ -4270,7 +4270,7 @@
   },
   "safteneo": {
    "segment": "SAFTE 스페셜 에디션",
-   "fuelType": "ELECTRIC",
+   "fuelType": "GASOLINE",
    "fromPrice": 7690,
    "trimCount": 3,
    "trims": [
@@ -4368,35 +4368,35 @@
    ],
    "powertrains": [
     {
-     "id": "ev_std",
-     "name": "EV 스탠다드 2WD",
+     "id": "t25_2wd",
+     "name": "2.5 터보 가솔린 2WD",
      "price": 0,
      "power": 218,
      "zero": 7.6,
-     "eff": "1회 충전 458km",
+     "eff": "복합 11.8km/L",
      "drive": "후륜 (2WD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_long",
-     "name": "롱레인지 AWD",
+     "id": "t30_awd",
+     "name": "3.0 터보 가솔린 AWD",
      "price": 320,
      "power": 315,
      "zero": 6.0,
-     "eff": "1회 충전 532km",
+     "eff": "복합 10.2km/L",
      "drive": "사륜 (AWD)",
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     },
     {
-     "id": "ev_dual",
-     "name": "듀얼 모터 퍼포먼스",
+     "id": "t35_awd",
+     "name": "3.5 터보 퍼포먼스 AWD",
      "price": 680,
      "power": 438,
      "zero": 4.4,
-     "eff": "1회 충전 498km",
+     "eff": "복합 9.4km/L",
      "drive": "사륜 (AWD)",
      "minTrim": 2,
-     "fuel": "ELECTRIC"
+     "fuel": "GASOLINE"
     }
    ],
    "wheels": [

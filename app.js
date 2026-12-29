@@ -545,7 +545,7 @@ function showHero(i, opts = {}) {
   });
   const cfg = cfgFor(car.slug);
   const eyebrow = $('#heroEyebrow'), name = $('#heroName'), sub = $('#heroSub'), price = $('#heroPrice'), cat = $('#heroCat'), cta = $('#heroCta');
-  if (eyebrow) eyebrow.textContent = isElectric(car) ? 'GMS GLOBAL · ELECTRIC' : 'GMS GLOBAL';
+  if (eyebrow) eyebrow.textContent = isElectric(car) ? 'GMS GLOBAL · ELECTRIC' : `GMS GLOBAL · ${CAT_EN[car.category] || car.category}`;
   if (name) { name.dataset.ek = `car.${car.slug}.name`; name.textContent = car.name; }
   if (sub) { sub.dataset.ek = `car.${car.slug}.quote`; sub.textContent = car.quote; }
   if (price) price.textContent = cfg ? `${wonFull(cfg.fromPrice)}부터` : '';

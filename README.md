@@ -14,8 +14,8 @@
 | --- | --- |
 | **고정 헤더** | 좌측 벡터 `GMS` 로고(A안) + 중앙 메뉴 `모델 · 견적/구매 · 라인업 · 헤리티지` · 히어로 위 투명 → 스크롤 시 `#111` 고정 |
 | **풀블리드 히어로 슬라이더** | `100vw` 스튜디오 화보 위 좌하단 얇은 타이포(모델명 · 한 줄 카피 · 가격 · `내 차 만들기 ›`) · 4대 플래그십(`SAFTE`, `TARAK`, `#1 No.1`, `SPEAKA`) 자동 전환(6.8초) · 이전/다음 · 인디케이터 라인 · 일시정지 · 스와이프 |
-| **OUR MODELS** | 제네시스식 분류 탭 **`전체 ALL 19` · `세단 SEDAN 3` · `SUV SUV 9` · `전기 ELECTRIC 8` · `컴팩트 COMPACT 2` · `오프로더 OFF-ROAD 1` · `스페셜 SPECIAL 4`** · 카드 상단에 모델명 + 연식/분류, 사진 위 배지 없음, 하단 `자세히 보기`(화보 라이트박스) + `내 차 만들기`(컨피규레이터) |
-| **전기 분류** | `configurator.json`의 `fuelType === "ELECTRIC"` 기준 — `SAFTE · ELACTRO 5 · EVC · ELACTRO 7 · SMOOTE · ELACTRO 1 · G6 · SAFTE neo` 8대 |
+| **OUR MODELS** | 제네시스식 분류 탭 **`전체 ALL 19` · `세단 SEDAN 3` · `SUV SUV 9` · `전기 ELECTRIC 4` · `컴팩트 COMPACT 2` · `오프로더 OFF-ROAD 1` · `스페셜 SPECIAL 4`** · 카드 상단에 모델명 + 연식/분류, 사진 위 배지 없음, 하단 `자세히 보기`(화보 라이트박스) + `내 차 만들기`(컨피규레이터) |
+| **전기 분류** | `configurator.json`의 `fuelType === "ELECTRIC"` 기준 — `ELACTRO 1 · ELACTRO 5 · ELACTRO 7 · EVC` 4대 (`SAFTE · SAFTE neo · G6 · SMOOTE`는 가솔린 모델) |
 | **START YOUR JOURNEY** | 제네시스식 4분할 진입 버튼 — `견적 내기` · `라인업 보기` · `전기 라인업` · `스페셜 모델` |
 | **DISCOVER GMS MORE** | 추천 3대(`SPEAKA`, `TARAK`, `ELACTRO 7`) 스펙 카드(시작 가격 · 파워트레인 · 최고 출력 · 구동) + `견적 내기` |
 | **헤리티지 (2024) 아카이브** | 2024년 5월 첫 스케치 3대 — **`COMPOTE` (The first car. · 2024.05.08)**, **`SAFTIY` (7인 SUV · 2024.05.08)**, **`SMALTER` (초기형 · 2024.05.10)**. 트림·견적·가격 없이 **앞 3/4 ↔ 뒤 3/4 스튜디오 화보 전용 쇼케이스**(`photos/heritage/`) |
