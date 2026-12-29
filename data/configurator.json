@@ -5553,10 +5553,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "18인치 멀티스포크 에어로 휠",
+     "name": "18인치 플랫 디시 에어로 터빈 휠",
      "price": 0,
      "size": 18,
-     "desc": "다크 투톤 멀티스포크 공력 휠"
+     "desc": "사틴 건메탈 플랫 디시 · 방사형 8슬롯 EV 휠"
     },
     {
      "id": "w2",
@@ -5788,10 +5788,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "19인치 트윈-Y 멀티스포크 휠",
+     "name": "19인치 6-스포크 스퀘어 컷아웃 휠",
      "price": 0,
      "size": 19,
-     "desc": "투톤 트윈-Y 스포크 SUV 휠"
+     "desc": "머신드 실버 6스포크 스퀘어 컷아웃 + 글로스 블랙 포켓"
     },
     {
      "id": "w2",
@@ -5945,13 +5945,6 @@
      "finish": "metallic"
     },
     {
-     "id": "deep_navy",
-     "name": "딥 네이비",
-     "hex": "#1d3052",
-     "price": 70,
-     "finish": "metallic"
-    },
-    {
      "id": "crimson_red",
      "name": "크림슨 레드",
      "hex": "#96182a",
@@ -5964,6 +5957,16 @@
      "hex": "#6c92bb",
      "price": 70,
      "finish": "metallic"
+    },
+    {
+     "id": "sunset_copper",
+     "name": "선셋 코퍼",
+     "hex": "#8a4b2e",
+     "price": 110,
+     "finish": "metallic",
+     "minTrim": 2,
+     "badge": "전용 컬러",
+     "desc": "상위 트림 전용 익스테리어 컬러"
     },
     {
      "id": "desert_sand",
@@ -6020,16 +6023,16 @@
     },
     {
      "id": "w2",
-     "name": "17인치 다이아몬드 커팅 휠",
+     "name": "16인치 실버 10-스포크 멀티라인 휠",
      "price": 70,
-     "size": 17,
+     "size": 16,
      "minTrim": 1
     },
     {
      "id": "w3",
-     "name": "18인치 퍼포먼스 휠",
+     "name": "17인치 매트 건메탈 5-스포크 스포트 휠",
      "price": 140,
-     "size": 18,
+     "size": 17,
      "minTrim": 2
     }
    ],
@@ -6096,13 +6099,59 @@
     }
    ],
    "photoVariants": {
-    "paints": {},
-    "wheels": {},
+    "paints": {
+     "obsidian": "photos/variants/g01_paint_obsidian.webp",
+     "titanium_silver": "photos/variants/g01_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/g01_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/g01_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/g01_paint_sunset_copper.webp",
+     "desert_sand": "photos/variants/g01_paint_desert_sand.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/g01_wheel_w2.webp",
+     "w3": "photos/variants/g01_wheel_w3.webp"
+    },
     "trims": {},
-    "combos": {},
-    "rearPaints": {},
-    "rearWheels": {},
-    "rearCombos": {}
+    "combos": {
+     "obsidian__w2": "photos/variants/c/g01__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/c/g01__obsidian__w3.webp",
+     "titanium_silver__w2": "photos/variants/c/g01__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/c/g01__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/c/g01__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/c/g01__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/c/g01__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/c/g01__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/c/g01__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/c/g01__sunset_copper__w3.webp",
+     "desert_sand__w2": "photos/variants/c/g01__desert_sand__w2.webp",
+     "desert_sand__w3": "photos/variants/c/g01__desert_sand__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/g01_paint_obsidian.webp",
+     "titanium_silver": "photos/variants/r/g01_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/g01_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/g01_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/g01_paint_sunset_copper.webp",
+     "desert_sand": "photos/variants/r/g01_paint_desert_sand.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/g01_wheel_w2.webp",
+     "w3": "photos/variants/r/g01_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/g01__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/g01__obsidian__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/g01__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/g01__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/g01__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/g01__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/g01__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/g01__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/g01__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/g01__sunset_copper__w3.webp",
+     "desert_sand__w2": "photos/variants/rc/g01__desert_sand__w2.webp",
+     "desert_sand__w3": "photos/variants/rc/g01__desert_sand__w3.webp"
+    }
    }
   },
   "granix": {
@@ -6248,10 +6297,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "19인치 트윈-Y 투톤 휠",
+     "name": "19인치 Y-트라이앵글 5-스포크 휠",
      "price": 0,
      "size": 19,
-     "desc": "투톤 트윈-Y 멀티스포크 휠"
+     "desc": "다크 티타늄 3D Y-트라이앵글 오프로드풍 휠"
     },
     {
      "id": "w2",
@@ -6474,10 +6523,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "20인치 멀티스포크 투톤 휠",
+     "name": "20인치 클로즈드 디시 에어로 휠",
      "price": 0,
      "size": 20,
-     "desc": "대형 MPV 전용 투톤 멀티스포크 휠"
+     "desc": "헤비듀티 모노블록 클로즈드 디시 · GMS S 센터캡"
     },
     {
      "id": "w2",
@@ -6649,18 +6698,18 @@
      "finish": "metallic"
     },
     {
-     "id": "deep_navy",
-     "name": "딥 네이비",
-     "hex": "#1d3052",
-     "price": 70,
-     "finish": "metallic"
-    },
-    {
      "id": "crimson_red",
      "name": "크림슨 레드",
      "hex": "#96182a",
      "price": 70,
      "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
     },
     {
      "id": "sunset_copper",
@@ -6716,14 +6765,14 @@
     },
     {
      "id": "w2",
-     "name": "19인치 다이아몬드 커팅 휠",
+     "name": "19인치 다크 슬레이트 8-윈도우 에어로 디스크 휠",
      "price": 70,
      "size": 19,
      "minTrim": 1
     },
     {
      "id": "w3",
-     "name": "20인치 퍼포먼스 휠",
+     "name": "20인치 글로스 블랙 5-트윈 다이아몬드 컷 휠",
      "price": 140,
      "size": 20,
      "minTrim": 2
@@ -6792,13 +6841,59 @@
     }
    ],
    "photoVariants": {
-    "paints": {},
-    "wheels": {},
+    "paints": {
+     "obsidian": "photos/variants/elactro4_paint_obsidian.webp",
+     "pearl_white": "photos/variants/elactro4_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/elactro4_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/elactro4_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/elactro4_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/elactro4_paint_sunset_copper.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/elactro4_wheel_w2.webp",
+     "w3": "photos/variants/elactro4_wheel_w3.webp"
+    },
     "trims": {},
-    "combos": {},
-    "rearPaints": {},
-    "rearWheels": {},
-    "rearCombos": {}
+    "combos": {
+     "obsidian__w2": "photos/variants/c/elactro4__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/c/elactro4__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/c/elactro4__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/c/elactro4__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/c/elactro4__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/c/elactro4__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/c/elactro4__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/c/elactro4__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/c/elactro4__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/c/elactro4__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/c/elactro4__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/c/elactro4__sunset_copper__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/elactro4_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/elactro4_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/elactro4_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/elactro4_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/elactro4_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/elactro4_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/elactro4_wheel_w2.webp",
+     "w3": "photos/variants/r/elactro4_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/elactro4__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/elactro4__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/elactro4__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/elactro4__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/elactro4__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/elactro4__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/elactro4__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/elactro4__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/elactro4__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/elactro4__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/elactro4__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/elactro4__sunset_copper__w3.webp"
+    }
    }
   },
   "elactro2": {
@@ -6944,10 +7039,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "18인치 블레이드 에어로 휠",
+     "name": "18인치 블레이드 에어로 스플릿 휠",
      "price": 0,
      "size": 18,
-     "desc": "날렵한 블레이드형 EV 세단 휠"
+     "desc": "유광 블랙 + 다이아몬드 컷 스플릿 5스포크 터빈"
     },
     {
      "id": "w2",
@@ -7179,10 +7274,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "19인치 다이아몬드 컷 5트윈 스포크 휠",
+     "name": "19인치 5-트윈 스플릿 브리지 휠",
      "price": 0,
      "size": 19,
-     "desc": "입체적 5트윈 스포크 SUV 휠"
+     "desc": "투톤 5-트윈 스플릿 + 대각 브리지 SUV 휠"
     },
     {
      "id": "w2",
@@ -7414,10 +7509,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "20인치 5트윈스포크 머신드 휠",
+     "name": "20인치 X-스포크 매트 블랙 휠",
      "price": 0,
      "size": 20,
-     "desc": "다크 건메탈 10스포크 머신드 엣지 휠"
+     "desc": "무광 블랙 X-아키텍처 교차 스포크 · X 센터캡"
     },
     {
      "id": "w2",
@@ -7649,10 +7744,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "20인치 Y스포크 매트 브론즈 휠",
+     "name": "20인치 6-리브 샴페인 브론즈 휠",
      "price": 0,
      "size": 20,
-     "desc": "Y스포크 5조 매트 브론즈/건메탈 투톤 휠"
+     "desc": "샴페인 브론즈 6-리브 로터 + 건메탈 이너링"
     },
     {
      "id": "w2",
@@ -7824,18 +7919,18 @@
      "finish": "metallic"
     },
     {
-     "id": "deep_navy",
-     "name": "딥 네이비",
-     "hex": "#1d3052",
-     "price": 70,
-     "finish": "metallic"
-    },
-    {
      "id": "crimson_red",
      "name": "크림슨 레드",
      "hex": "#96182a",
      "price": 70,
      "finish": "gloss"
+    },
+    {
+     "id": "glacier_blue",
+     "name": "글레이셔 블루",
+     "hex": "#6c92bb",
+     "price": 70,
+     "finish": "metallic"
     },
     {
      "id": "sunset_copper",
@@ -7892,16 +7987,16 @@
     },
     {
      "id": "w2",
-     "name": "19인치 다이아몬드 커팅 휠",
+     "name": "18인치 사틴 브론즈 6-스포크 어반 휠",
      "price": 70,
-     "size": 19,
+     "size": 18,
      "minTrim": 1
     },
     {
      "id": "w3",
-     "name": "20인치 퍼포먼스 휠",
+     "name": "18인치 매트 블랙 터보 링 오프로드 휠",
      "price": 140,
-     "size": 20,
+     "size": 18,
      "minTrim": 2
     }
    ],
@@ -7968,13 +8063,59 @@
     }
    ],
    "photoVariants": {
-    "paints": {},
-    "wheels": {},
+    "paints": {
+     "obsidian": "photos/variants/neverke_paint_obsidian.webp",
+     "pearl_white": "photos/variants/neverke_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/neverke_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/neverke_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/neverke_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/neverke_paint_sunset_copper.webp"
+    },
+    "wheels": {
+     "w2": "photos/variants/neverke_wheel_w2.webp",
+     "w3": "photos/variants/neverke_wheel_w3.webp"
+    },
     "trims": {},
-    "combos": {},
-    "rearPaints": {},
-    "rearWheels": {},
-    "rearCombos": {}
+    "combos": {
+     "obsidian__w2": "photos/variants/c/neverke__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/c/neverke__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/c/neverke__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/c/neverke__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/c/neverke__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/c/neverke__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/c/neverke__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/c/neverke__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/c/neverke__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/c/neverke__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/c/neverke__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/c/neverke__sunset_copper__w3.webp"
+    },
+    "rearPaints": {
+     "obsidian": "photos/variants/r/neverke_paint_obsidian.webp",
+     "pearl_white": "photos/variants/r/neverke_paint_pearl_white.webp",
+     "titanium_silver": "photos/variants/r/neverke_paint_titanium_silver.webp",
+     "crimson_red": "photos/variants/r/neverke_paint_crimson_red.webp",
+     "glacier_blue": "photos/variants/r/neverke_paint_glacier_blue.webp",
+     "sunset_copper": "photos/variants/r/neverke_paint_sunset_copper.webp"
+    },
+    "rearWheels": {
+     "w2": "photos/variants/r/neverke_wheel_w2.webp",
+     "w3": "photos/variants/r/neverke_wheel_w3.webp"
+    },
+    "rearCombos": {
+     "obsidian__w2": "photos/variants/rc/neverke__obsidian__w2.webp",
+     "obsidian__w3": "photos/variants/rc/neverke__obsidian__w3.webp",
+     "pearl_white__w2": "photos/variants/rc/neverke__pearl_white__w2.webp",
+     "pearl_white__w3": "photos/variants/rc/neverke__pearl_white__w3.webp",
+     "titanium_silver__w2": "photos/variants/rc/neverke__titanium_silver__w2.webp",
+     "titanium_silver__w3": "photos/variants/rc/neverke__titanium_silver__w3.webp",
+     "crimson_red__w2": "photos/variants/rc/neverke__crimson_red__w2.webp",
+     "crimson_red__w3": "photos/variants/rc/neverke__crimson_red__w3.webp",
+     "glacier_blue__w2": "photos/variants/rc/neverke__glacier_blue__w2.webp",
+     "glacier_blue__w3": "photos/variants/rc/neverke__glacier_blue__w3.webp",
+     "sunset_copper__w2": "photos/variants/rc/neverke__sunset_copper__w2.webp",
+     "sunset_copper__w3": "photos/variants/rc/neverke__sunset_copper__w3.webp"
+    }
    }
   },
   "speaka_s": {
@@ -8112,10 +8253,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "22인치 14스포크 럭셔리 휠",
+     "name": "22인치 플래티넘 풀-디시 럭셔리 휠",
      "price": 0,
      "size": 22,
-     "desc": "머신드 실버 + 글로스 블랙 투톤 럭셔리 휠"
+     "desc": "플래티넘 풀-디시 + 미세 방사 슬롯 플래그십 휠"
     },
     {
      "id": "w2",
@@ -8348,10 +8489,10 @@
    "wheels": [
     {
      "id": "w1",
-     "name": "18인치 터빈 블레이드 10스포크 휠",
+     "name": "18인치 트라이포드 터빈 휠",
      "price": 0,
      "size": 18,
-     "desc": "다크 그래파이트 터빈 스포티 휠"
+     "desc": "다크 그래파이트 화살촉 트라이포드 + 글로스 블랙 포켓"
     },
     {
      "id": "w2",

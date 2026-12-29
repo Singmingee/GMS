@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 15; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 16; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -2071,8 +2071,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json', { cache: 'no-store' }),
-      fetch('data/configurator.json', { cache: 'no-store' }),
+      fetch('data/cars.json?v=16', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=16', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);

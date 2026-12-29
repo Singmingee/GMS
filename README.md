@@ -2,7 +2,7 @@
 
 **Live:** https://singmingee.github.io/GMS/
 
-**GMS GLOBAL 32대**의 실사 스튜디오 화보 **877장**(공장 64[기존 19대 38 + 신규 13대 26] · 변형 205 · 앞 3/4 컬러×휠 조합 228 · 뒤 3/4 단일 축 152 · 뒤 3/4 컬러×휠 조합 228)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
+**GMS GLOBAL 32대**의 실사 스튜디오 화보 **997장**(공장 64[기존 19대 38 + 신규 13대 26] · 변형 229 · 앞 3/4 컬러×휠 조합 264 · 뒤 3/4 단일 축 176 · 뒤 3/4 컬러×휠 조합 264)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
 제네시스 공식 사이트(홈 · OUR MODELS · Build To Order)의 레이아웃 문법을 참고해 **전면 리디자인(v8)** 했으며, 입체 뷰어와 외부 런타임·모델 파일은 저장소에서 완전히 제거했습니다.
 외부 CDN 의존 0 — 모든 화보·데이터가 저장소 안에서 로컬로 로드됩니다.
 
@@ -30,24 +30,24 @@
 
 ## 🎨 컨피규레이터 데이터 · 실사 화보 변형
 
-- `data/configurator.json` — 32대 트림·컬러·파워트레인·휠·내장·옵션 패키지, 금융 예시(연 4.9%), 취등록세 기준 (신규 13대는 공장 기본 화보 + Stage 2 변형 매트릭스 예정)
+- `data/configurator.json` — 32대 트림·컬러·파워트레인·휠·내장·옵션 패키지, 금융 예시(연 4.9%), 취등록세 기준 (신규 13대 중 G1 · ELACTRO 4 · NEVERKE 3대는 Stage 2 120장 매트릭스(앞·뒤 21/21) 완성, 나머지 10대는 공장 기본 화보 + 안내 한 줄 폴백)
 - 차량마다 `photoVariants` 맵:
-  - `paints`: `photos/variants/{slug}_paint_{paint_id}.webp` — 공장 기본 컬러 제외 6종
-  - `wheels`: `photos/variants/{slug}_wheel_{wheel_id}.webp` — 기본 `w1` 제외 2종
+  - `paints`: `photos/variants/{slug}_paint_{paint_id}.webp` — 공장 기본 컬러 제외 6종 (기존 19대 + Stage 2 신규 3대)
+  - `wheels`: `photos/variants/{slug}_wheel_{wheel_id}.webp` — 기본 `w1` 제외 2종 (기존 19대 + Stage 2 신규 3대)
   - `trims`: `photos/variants/{slug}_trim_{trim_id}.webp` — 상위 트림
-  - `combos`: `photos/variants/c/{slug}__{paint}__{wheel}.webp` — **앞 3/4 컬러 × 휠 399/399 조합**
-  - `rearPaints`: `photos/variants/r/{slug}_paint_{paint_id}.webp` — **뒤 3/4** 공장 기본 컬러 제외 6종 (기존 19대 · 신규 13대는 Stage 2 예정)
-  - `rearWheels`: `photos/variants/r/{slug}_wheel_{wheel_id}.webp` — **뒤 3/4** 기본 `w1` 제외 2종 (기존 19대)
-  - `rearCombos`: `photos/variants/rc/{slug}__{paint}__{wheel}.webp` — **뒤 3/4 컬러 × 휠 조합 228장** (기존 19대 × 12조합 · **뒤 3/4 399/399 완성** · 신규 13대는 공장 기본 화보만 연결, 미생성 조합 선택 시 기본 화보 + 한 줄 안내 폴백)
+  - `combos`: `photos/variants/c/{slug}__{paint}__{wheel}.webp` — **앞 3/4 컬러 × 휠 조합 264장** (기존 19대 399/399 + 신규 3대 63/63 = 22대 462/462 완성)
+  - `rearPaints`: `photos/variants/r/{slug}_paint_{paint_id}.webp` — **뒤 3/4** 공장 기본 컬러 제외 6종 (기존 19대 + Stage 2 신규 3대)
+  - `rearWheels`: `photos/variants/r/{slug}_wheel_{wheel_id}.webp` — **뒤 3/4** 기본 `w1` 제외 2종 (기존 19대 + Stage 2 신규 3대)
+  - `rearCombos`: `photos/variants/rc/{slug}__{paint}__{wheel}.webp` — **뒤 3/4 컬러 × 휠 조합 264장** (기존 19대 × 12조합 + 신규 3대 × 12조합 · **22대 462/462 완성** · 나머지 신규 10대는 공장 기본 화보만 연결, 미생성 조합 선택 시 기본 화보 + 한 줄 안내 폴백)
 - **화보 우선순위 (앞 3/4 — 클릭 순서와 무관한 결정적 매트릭스)**:
   1. `paint × wheel × trim` 조합 화보 (`combos["{paint}__{wheel}__{trim}"]`)
-  2. `paint × wheel` 조합 화보 (`combos["{paint}__{wheel}"]`, 399/399)
+  2. `paint × wheel` 조합 화보 (`combos["{paint}__{wheel}"]`, 22대 462/462)
   3. 단일 축 화보 — 트림 (`paint=factory`·기본 휠일 때만) / 휠 (`paint=factory`) / 컬러 (기본 휠)
   4. 공장 기본 화보
 - **화보 우선순위 (뒤 3/4 — 동기화된 뒷모습 화보)**:
-  1. `rearCombos["{paint}__{wheel}"]` — 정확한 컬러 × 휠 뒤 3/4 조합 화보 (기존 19대, 228조합 = 399/399)
+  1. `rearCombos["{paint}__{wheel}"]` — 정확한 컬러 × 휠 뒤 3/4 조합 화보 (기존 19대 399/399 + 신규 3대 63/63 = 22대 462/462)
   2. 단일 축 — 기본 휠(`w1`)이면 `rearPaints[paint]`, 공장 컬러(`factory`)이면 `rearWheels[wheel]`
-  3. 방어용 폴백 — 조합 화보가 없는 경우에만 `rearPaints[paint]` + `뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨` 안내 (기존 19대는 전부 조합 화보 보유로 미사용 · 신규 13대는 조합 화보 준비 중 폴백으로 사용)
+  3. 방어용 폴백 — 조합 화보가 없는 경우에만 `rearPaints[paint]` + `뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨` 안내 (기존 19대 + 신규 3대는 전부 조합 화보 보유로 미사용 · 나머지 신규 10대는 조합 화보 준비 중 폴백으로 사용)
   4. 공장 기본 뒤 3/4 화보 (`{slug}_rear.webp`) — 트림만 바뀐 경우에만 `뒤 3/4 화보는 기본 외관 기준입니다` 안내
 - 모든 가격·견적·월 납입금은 예시입니다.
 
@@ -56,7 +56,7 @@
 ## 🖼 화보 · 데이터 소스
 
 - `photos/{slug}_front.webp` · `photos/{slug}_rear.webp` — 공장 화보 64장 (1344×756 WebP · 기존 19대 38 + 신규 13대 26)
-- `photos/variants/*.webp` — 변형 화보 205장 · `photos/variants/c/*.webp` — 앞 3/4 컬러 × 휠 조합 228장 · `photos/variants/r/*.webp` — 뒤 3/4 단일 축 152장 · `photos/variants/rc/*.webp` — 뒤 3/4 컬러 × 휠 조합 228장
+- `photos/variants/*.webp` — 변형 화보 229장 · `photos/variants/c/*.webp` — 앞 3/4 컬러 × 휠 조합 264장 · `photos/variants/r/*.webp` — 뒤 3/4 단일 축 176장 · `photos/variants/rc/*.webp` — 뒤 3/4 컬러 × 휠 조합 264장
 - `photos/heritage/{compote_2024|saftiy_2024|smalter_2024}_{front|rear}.webp` — 헤리티지 2024 화보 6장 (1344×756 WebP)
 - `photos/*.jpg` — 저장용 공장 JPEG (1344×756)
 - `thumbs/{slug}.jpg` — 갤러리 썸네일 640×360 (사용 안 함 · 보존)
@@ -83,7 +83,7 @@ GMS/
 ├── app.js                히어로 슬라이더 · 필터 · 컨피규레이터 · 견적 · 헤리티지 · 숨김 관리자/편집
 ├── data/cars.json        차량 32대 + 브랜드 + categories + heritage
 ├── data/configurator.json 컨피규레이터 데이터 (트림·컬러·휠·옵션·photoVariants)
-├── photos/               공장 화보 64 · JPEG 저장본 · variants/ 205 · variants/c/ 228 · variants/r/ 152 · variants/rc/ 228 · heritage/ 6
+├── photos/               공장 화보 64 · JPEG 저장본 · variants/ 229 · variants/c/ 264 · variants/r/ 176 · variants/rc/ 264 · heritage/ 6
 ├── thumbs/               썸네일 32 (보존)
 ├── CREDITS.md            화보·브랜딩·라이선스
 └── README.md
