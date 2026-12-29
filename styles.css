@@ -68,6 +68,8 @@ button{font-family:inherit}
 .pill.danger{border-color:rgba(201,111,94,.55); color:#e6a99d}
 .pill.danger:hover{border-color:var(--danger); color:#fff}
 .pill.danger.armed{background:var(--danger); color:#0b0b0c; border-color:var(--danger)}
+.pill:disabled{opacity:.55; cursor:progress}
+.pill.busy{opacity:.7; cursor:progress}
 
 /* ------------------------------------------------------------------ header (fixed, transparent over hero → solid #111) */
 .site-header{

@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 17; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 18; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -1247,15 +1247,382 @@ function showCopySheet(text) {
   sheet.hidden = false;
   $('#copySheetText').textContent = text;
 }
-function saveQuoteJson() {
-  const car = currentCar(); if (!car) return;
-  const blob = new Blob([JSON.stringify(quoteJson(), null, 2) + '\n'], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = `GMS-견적서-${car.slug}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-  showToast('견적서 JSON이 저장되었습니다');
+/* ------------------------------------------------------------------ quote image (PNG · pure HTML5 canvas · 0 external libs) */
+// GMS GLOBAL estimate sheet — obsidian #0b0b0c · ivory #f2f1ed · champagne bronze #c39f6b · square / 1px hairlines.
+// Logical width 1080px, height follows the option-row count. Rendered at devicePixelRatio (capped 2×) for sharp text.
+const QI_COLOR = {
+  bg: '#0b0b0c', ink: '#f2f1ed', bronze: '#c39f6b', box: '#0f0f11',
+  hair: 'rgba(242,241,237,0.14)', hairSoft: 'rgba(242,241,237,0.085)',
+  muted: 'rgba(242,241,237,0.64)', faint: 'rgba(242,241,237,0.42)',
+  bronzeLine: 'rgba(195,159,107,0.62)',
+};
+const QI_FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+const qiFont = (size, weight = 400) => `${weight} ${size}px ${QI_FONT}`;
+const QI_GEO = {
+  W: 1080, PAD: 64, HEADER_H: 148, PHOTO_H: 607.5,
+  LABEL_W: 200, LABEL_GAP: 16, PRICE_GAP: 24,
+  ROW_PAD: 19, ROW_LINE: 33, SWATCH: 24, SWATCH_GAP: 12,
+  BOX_GAP: 40, BOX_H: 178, BOX_PAD: 34, BOX_DIV_W: 292,
+  NOTE_GAP: 30, NOTE_LINE: 24, FOOT_GAP: 44, FOOT_PAD: 48,
+};
+// Official GMS A안 vector lockup (mark 952×900 + GMS wordmark 506.5×96.4 → 785.86 × 186.3), same paths as the site header.
+const QI_LOGO = {
+  mark: ['M0 0h952v100H100v200h852v100H0z', 'M0 500h952v400H0V800h852V600H0z'],
+  word: [
+    { t: [0, 0], d: 'M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z' },
+    { t: [174.8, 0], d: 'M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z' },
+    { t: [375.7, 0], d: 'M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z' },
+  ],
+};
+let qiLogoPaths = null;
+function qiLogo() {
+  if (!qiLogoPaths) {
+    qiLogoPaths = {
+      mark: QI_LOGO.mark.map((d) => new Path2D(d)),
+      word: QI_LOGO.word.map((p) => ({ t: p.t, path: new Path2D(p.d) })),
+    };
+  }
+  return qiLogoPaths;
+}
+function qiDrawLogo(ctx, x, y, height, color) {
+  const k = height / 186.3;
+  const lp = qiLogo();
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = color;
+  ctx.save(); ctx.scale(0.207, 0.207); lp.mark.forEach((p) => ctx.fill(p)); ctx.restore();
+  ctx.translate(279.36, 44.95);
+  lp.word.forEach((p) => { ctx.save(); ctx.translate(p.t[0], p.t[1]); ctx.fill(p.path); ctx.restore(); });
+  ctx.restore();
+  return 785.86 * k;
+}
+// per-character tracking (works on every canvas implementation, no ctx.letterSpacing dependency)
+function qiTrackedWidth(ctx, text, tracking) {
+  const chars = [...String(text)];
+  let w = 0;
+  chars.forEach((ch, i) => { w += ctx.measureText(ch).width + (i < chars.length - 1 ? tracking : 0); });
+  return w;
+}
+function qiTracked(ctx, text, x, y, tracking, align = 'left') {
+  const total = qiTrackedWidth(ctx, text, tracking);
+  let cx = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+  const prev = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (const ch of [...String(text)]) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + tracking; }
+  ctx.textAlign = prev;
+  return total;
+}
+function qiMid(ctx, sample, centerY) {
+  const m = ctx.measureText(sample || '가');
+  const asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
+  if (typeof asc === 'number' && typeof desc === 'number' && (asc + desc) > 0) return centerY + (asc - desc) / 2;
+  const size = parseFloat((String(ctx.font).match(/([\d.]+)px/) || [0, 16])[1]) || 16;
+  return centerY + size * 0.35;
+}
+function qiWrap(ctx, text, maxW) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const out = [];
+  let cur = '';
+  const charBreak = (word) => {
+    let chunk = '';
+    for (const ch of [...word]) {
+      if (!chunk || ctx.measureText(chunk + ch).width <= maxW) chunk += ch;
+      else { out.push(chunk); chunk = ch; }
+    }
+    return chunk;
+  };
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+    if (cur) { out.push(cur); cur = ''; }
+    if (ctx.measureText(w).width <= maxW) cur = w;
+    else cur = charBreak(w);
+  }
+  if (cur) out.push(cur);
+  return out.length ? out : [''];
+}
+function qiDateStr(d) { return `${d.getFullYear()}. ${pad2(d.getMonth() + 1)}. ${pad2(d.getDate())}`; }
+
+async function qiLoadPhoto(car) {
+  const urls = [];
+  try { urls.push(withPhotoV(resolvePhoto(car, 'front').url)); } catch (e) {}
+  try { urls.push(photoUrl(car, 'front')); } catch (e) {}
+  const seen = new Set();
+  for (const u of urls) {
+    if (!u || seen.has(u)) continue;
+    seen.add(u);
+    try { return await loadImage(u); } catch (e) { console.warn(e); }
+  }
+  return null; // → drawn placeholder, never a broken frame
+}
+
+function buildQuoteImagePlan(p) {
+  const { car, cfg, q, tax } = p;
+  const G = QI_GEO, W = G.W;
+  const mc = document.createElement('canvas').getContext('2d');
+  const F = {
+    label: qiFont(18, 500), value: qiFont(23, 500),
+    trim: qiFont(23, 600), paid: qiFont(21, 500), zero: qiFont(18, 400), free: qiFont(17, 600),
+  };
+  const priceFont = (t) => (t === 'trim' ? F.trim : t === 'zero' ? F.zero : t === 'free' ? F.free : F.paid);
+
+  const rows = [];
+  rows.push({ label: '트림', value: q.trim.name, price: wonFull(q.trim.price), tone: 'trim' });
+  rows.push({ label: '외장 컬러', value: q.paint.name, swatch: q.paint.hex || '#888888', price: q.paint.price ? `+${num(q.paint.price)}만 원` : '기본', tone: q.paint.price ? 'paid' : 'zero' });
+  rows.push({ label: '파워트레인', value: q.pt.name, price: q.pt.price ? `+${num(q.pt.price)}만 원` : '기본', tone: q.pt.price ? 'paid' : 'zero' });
+  rows.push({ label: '휠', value: q.wh.name, price: q.wh.price ? `+${num(q.wh.price)}만 원` : '기본', tone: q.wh.price ? 'paid' : 'zero' });
+  rows.push({ label: '내장', value: q.it.name, price: q.it.price ? `+${num(q.it.price)}만 원` : '기본', tone: q.it.price ? 'paid' : 'zero' });
+  let pkgFirst = true;
+  for (const r of q.rows) {
+    if (r.group !== '옵션') continue;
+    rows.push({
+      label: pkgFirst ? '옵션 패키지' : '',
+      value: r.name,
+      price: r.free ? (r.note || '기본 포함') : `+${num(r.price)}만 원`,
+      tone: r.free ? 'free' : 'paid',
+    });
+    pkgFirst = false;
+  }
+
+  let priceW = 0;
+  for (const r of rows) {
+    mc.font = priceFont(r.tone);
+    const w = r.tone === 'free' ? qiTrackedWidth(mc, r.price, 1) : mc.measureText(r.price).width;
+    priceW = Math.max(priceW, w);
+  }
+  priceW = Math.ceil(priceW);
+  const valueX = G.PAD + G.LABEL_W + G.LABEL_GAP;
+  const priceX = W - G.PAD;
+  const valueMaxW = Math.floor(priceX - priceW - G.PRICE_GAP - valueX);
+  mc.font = F.value;
+  for (const r of rows) {
+    const avail = valueMaxW - (r.swatch ? G.SWATCH + G.SWATCH_GAP : 0);
+    r.lines = qiWrap(mc, r.value, avail);
+    r.h = G.ROW_PAD * 2 + r.lines.length * G.ROW_LINE;
+  }
+
+  const photoY = G.HEADER_H, photoH = G.PHOTO_H, photoBottom = photoY + photoH;
+  const secTitleBase = photoBottom + 58;
+  const secRuleY = photoBottom + 82;
+  let y = secRuleY;
+  for (const r of rows) { r.top = y; y += r.h; }
+  const tableBottom = y;
+
+  const boxX = G.PAD, boxW = W - G.PAD * 2;
+  const boxTop = tableBottom + G.BOX_GAP, boxBottom = boxTop + G.BOX_H;
+  const boxInnerX = boxX + G.BOX_PAD;
+  const dividerX = priceX - G.BOX_PAD - G.BOX_DIV_W;
+  const leftInnerW = dividerX - 28 - boxInnerX;
+
+  const totalText = wonFull(q.total);
+  let totalSize = 64;
+  while (totalSize > 34) { mc.font = qiFont(totalSize, 600); if (mc.measureText(totalText).width <= leftInnerW) break; totalSize -= 2; }
+
+  const rightX = dividerX + 30;
+  const rightW = priceX - G.BOX_PAD - rightX;
+  const taxLabel = `예상 ${tax.label}`;
+  let taxLabelSize = 16;
+  while (taxLabelSize > 11) { mc.font = qiFont(taxLabelSize, 500); if (mc.measureText(taxLabel).width <= rightW) break; taxLabelSize -= 1; }
+  const taxValue = wonFull(tax.tax);
+  let taxValueSize = 34;
+  while (taxValueSize > 20) { mc.font = qiFont(taxValueSize, 500); if (mc.measureText(taxValue).width <= rightW) break; taxValueSize -= 1; }
+  const reliefText = tax.relief ? `전기차 감면 −${num(tax.relief)}만 원 적용` : '';
+
+  const noteText = '※ 모든 금액은 예시이며 실제 판매 견적이 아닙니다. 취득세는 지자체·차종·감면 여부에 따라 달라질 수 있습니다.';
+  mc.font = qiFont(14.5, 400);
+  const noteLines = qiWrap(mc, noteText, W - G.PAD * 2);
+  const noteBase0 = boxBottom + G.NOTE_GAP;
+  const noteLastBase = noteBase0 + (noteLines.length - 1) * G.NOTE_LINE;
+  const footRuleY = noteLastBase + G.FOOT_GAP;
+  const footBase = footRuleY + 42;
+  const H = Math.ceil(footBase + G.FOOT_PAD);
+
+  const catEn = CAT_EN[car.category] || car.category;
+  const badgeText = [catEn, cfg.segment].filter(Boolean).join(' · ');
+  return {
+    W, H, rows, valueX, priceX, priceW, photoY, photoH, photoBottom, secTitleBase, secRuleY, tableBottom,
+    boxX, boxW, boxTop, boxBottom, boxInnerX, dividerX, rightX, rightW,
+    totalText, totalSize, taxLabel, taxLabelSize, taxValue, taxValueSize, reliefText,
+    noteLines, noteBase0, footRuleY, footBase,
+    carName: car.name, trimName: q.trim.name, badgeText, date: qiDateStr(new Date()),
+  };
+}
+
+function drawQuoteImage(plan, img) {
+  const G = QI_GEO, C = QI_COLOR, W = plan.W, H = plan.H;
+  const scale = clamp(window.devicePixelRatio || 1, 1, 2); // 1080px logical · 1080/2160px pixels (crisp on iPhone/iPad Retina)
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+  // background
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+
+  // ── header: GMS A안 logo + GLOBAL/wordmark block · ESTIMATE SUMMARY · issue date
+  const logoH = 44;
+  const logoW = qiDrawLogo(ctx, G.PAD, (G.HEADER_H - logoH) / 2, logoH, C.ink);
+  const divX = G.PAD + logoW + 22;
+  ctx.fillStyle = C.hair; ctx.fillRect(divX, 49, 1, 50);
+  ctx.fillStyle = C.ink; ctx.font = qiFont(19, 600);
+  qiTracked(ctx, 'GLOBAL', divX + 22, 72, 3.2, 'left');
+  ctx.fillStyle = C.bronze; ctx.font = qiFont(11.5, 600);
+  qiTracked(ctx, 'BUILD & PRICE', divX + 22, 94, 2.4, 'left');
+  ctx.fillStyle = C.bronze; ctx.font = qiFont(14, 600);
+  qiTracked(ctx, 'ESTIMATE SUMMARY', W - G.PAD, 70, 4, 'right');
+  ctx.fillStyle = C.muted; ctx.font = qiFont(13, 400);
+  qiTracked(ctx, plan.date, W - G.PAD, 94, 2, 'right');
+  ctx.fillStyle = C.hair; ctx.fillRect(0, G.HEADER_H - 1, W, 1);
+
+  // ── main visual: exact front 3/4 studio photo, 16:9 full width
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, plan.photoY, W, plan.photoH); ctx.clip();
+  if (img && img.naturalWidth) {
+    const ia = img.naturalWidth / img.naturalHeight, ta = W / plan.photoH;
+    let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+    if (ia > ta) { sw = sh * ta; sx = (img.naturalWidth - sw) / 2; }
+    else if (ia < ta) { sh = sw / ta; sy = (img.naturalHeight - sh) / 2; }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, sx, sy, sw, sh, 0, plan.photoY, W, plan.photoH);
+  } else {
+    const pg = ctx.createLinearGradient(0, plan.photoY, 0, plan.photoBottom);
+    pg.addColorStop(0, '#17181c'); pg.addColorStop(1, '#0c0c0e');
+    ctx.fillStyle = pg; ctx.fillRect(0, plan.photoY, W, plan.photoH);
+    ctx.fillStyle = C.bronze; ctx.font = qiFont(12, 600);
+    qiTracked(ctx, 'STUDIO PHOTO', W / 2, plan.photoY + plan.photoH / 2 - 6, 4, 'center');
+    ctx.fillStyle = C.muted; ctx.font = qiFont(20, 500);
+    ctx.textAlign = 'center'; ctx.fillText('화보를 불러오지 못했습니다', W / 2, plan.photoY + plan.photoH / 2 + 30); ctx.textAlign = 'left';
+  }
+  const sg = ctx.createLinearGradient(0, plan.photoBottom - 300, 0, plan.photoBottom);
+  sg.addColorStop(0, 'rgba(11,11,12,0)');
+  sg.addColorStop(0.55, 'rgba(11,11,12,0.72)');
+  sg.addColorStop(1, 'rgba(11,11,12,0.96)');
+  ctx.fillStyle = sg; ctx.fillRect(0, plan.photoBottom - 300, W, 300);
+  ctx.restore();
+  ctx.fillStyle = C.hair; ctx.fillRect(0, plan.photoBottom - 1, W, 1);
+
+  // photo caption — left: car name · trim / right: segment badge
+  let nameSize = 62;
+  while (nameSize > 38) { ctx.font = qiFont(nameSize, 600); if (ctx.measureText(plan.carName).width <= 560) break; nameSize -= 2; }
+  ctx.fillStyle = C.ink; ctx.font = qiFont(nameSize, 600);
+  ctx.fillText(plan.carName, G.PAD, plan.photoBottom - 48);
+  ctx.fillStyle = C.bronze; ctx.font = qiFont(19, 600);
+  qiTracked(ctx, plan.trimName, G.PAD, plan.photoBottom - 18, 4, 'left');
+
+  ctx.font = qiFont(15, 500);
+  const bw = qiTrackedWidth(ctx, plan.badgeText, 1.6) + 34;
+  const bh = 38, bx = W - G.PAD - bw, by = plan.photoBottom - 16 - bh;
+  ctx.fillStyle = 'rgba(11,11,12,0.55)'; ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = C.bronzeLine; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+  ctx.fillStyle = C.bronze;
+  qiTracked(ctx, plan.badgeText, bx + bw / 2, qiMid(ctx, plan.badgeText, by + bh / 2), 1.6, 'center');
+
+  // ── selected specification table
+  ctx.fillStyle = C.ink; ctx.font = qiFont(26, 600);
+  ctx.fillText('선택 사양', G.PAD, plan.secTitleBase);
+  const tw = ctx.measureText('선택 사양').width;
+  ctx.fillStyle = C.bronze; ctx.font = qiFont(11, 600);
+  qiTracked(ctx, 'SELECTED SPECIFICATION', G.PAD + tw + 16, plan.secTitleBase - 2, 2.6, 'left');
+  ctx.fillStyle = C.hair; ctx.fillRect(G.PAD, plan.secRuleY, W - G.PAD * 2, 1);
+
+  const F = { label: qiFont(18, 500), value: qiFont(23, 500), trim: qiFont(23, 600), paid: qiFont(21, 500), zero: qiFont(18, 400), free: qiFont(17, 600) };
+  const priceFont = (t) => (t === 'trim' ? F.trim : t === 'zero' ? F.zero : t === 'free' ? F.free : F.paid);
+  const priceColor = (t) => (t === 'trim' ? C.ink : t === 'zero' ? C.faint : t === 'free' ? C.bronze : 'rgba(242,241,237,0.92)');
+  for (const r of plan.rows) {
+    const firstCenter = r.top + G.ROW_PAD + G.ROW_LINE / 2;
+    if (r.label) {
+      ctx.fillStyle = C.bronze; ctx.font = F.label;
+      qiTracked(ctx, r.label, G.PAD, qiMid(ctx, r.label, firstCenter), 1.6, 'left');
+    }
+    let vx = plan.valueX;
+    if (r.swatch) {
+      const sy = firstCenter - G.SWATCH / 2;
+      ctx.fillStyle = r.swatch; ctx.fillRect(vx, sy, G.SWATCH, G.SWATCH);
+      ctx.strokeStyle = 'rgba(242,241,237,0.5)'; ctx.lineWidth = 1; ctx.strokeRect(vx + 0.5, sy + 0.5, G.SWATCH - 1, G.SWATCH - 1);
+      vx += G.SWATCH + G.SWATCH_GAP;
+    }
+    ctx.fillStyle = C.ink; ctx.font = F.value;
+    r.lines.forEach((ln, i) => {
+      const cy = r.top + G.ROW_PAD + i * G.ROW_LINE + G.ROW_LINE / 2;
+      ctx.fillText(ln, vx, qiMid(ctx, ln, cy));
+    });
+    ctx.font = priceFont(r.tone); ctx.fillStyle = priceColor(r.tone);
+    if (r.tone === 'free') qiTracked(ctx, r.price, plan.priceX, qiMid(ctx, r.price, firstCenter), 1, 'right');
+    else { ctx.textAlign = 'right'; ctx.fillText(r.price, plan.priceX, qiMid(ctx, r.price, firstCenter)); ctx.textAlign = 'left'; }
+    ctx.fillStyle = C.hairSoft; ctx.fillRect(G.PAD, r.top + r.h - 1, W - G.PAD * 2, 1);
+  }
+
+  // ── total box: vehicle price (big) + estimated acquisition tax
+  ctx.fillStyle = C.box; ctx.fillRect(plan.boxX, plan.boxTop, plan.boxW, G.BOX_H);
+  ctx.strokeStyle = 'rgba(195,159,107,0.4)'; ctx.lineWidth = 1;
+  ctx.strokeRect(plan.boxX + 0.5, plan.boxTop + 0.5, plan.boxW - 1, G.BOX_H - 1);
+  ctx.fillStyle = C.bronze; ctx.fillRect(plan.boxX, plan.boxTop, plan.boxW, 2);
+
+  ctx.fillStyle = 'rgba(242,241,237,0.88)'; ctx.font = qiFont(19, 500);
+  ctx.fillText('차량가 합계', plan.boxInnerX, plan.boxTop + 48);
+  const lw = ctx.measureText('차량가 합계').width;
+  ctx.fillStyle = C.bronze; ctx.font = qiFont(10.5, 600);
+  qiTracked(ctx, 'VEHICLE PRICE', plan.boxInnerX + lw + 14, plan.boxTop + 47, 2, 'left');
+  ctx.fillStyle = C.ink; ctx.font = qiFont(plan.totalSize, 600);
+  ctx.fillText(plan.totalText, plan.boxInnerX, plan.boxTop + 132);
+
+  ctx.fillStyle = C.hair; ctx.fillRect(plan.dividerX, plan.boxTop + 30, 1, G.BOX_H - 60);
+
+  ctx.fillStyle = 'rgba(242,241,237,0.72)'; ctx.font = qiFont(plan.taxLabelSize, 500);
+  ctx.fillText(plan.taxLabel, plan.rightX, plan.boxTop + 48);
+  ctx.fillStyle = C.ink; ctx.font = qiFont(plan.taxValueSize, 500);
+  ctx.fillText(plan.taxValue, plan.rightX, plan.boxTop + 104);
+  if (plan.reliefText) {
+    ctx.fillStyle = C.bronze; ctx.font = qiFont(13, 500);
+    ctx.fillText(plan.reliefText, plan.rightX, plan.boxTop + 134);
+  }
+
+  // ── reference note
+  ctx.fillStyle = 'rgba(242,241,237,0.56)'; ctx.font = qiFont(14.5, 400);
+  plan.noteLines.forEach((ln, i) => ctx.fillText(ln, G.PAD, plan.noteBase0 + i * G.NOTE_LINE));
+
+  // ── footer
+  ctx.fillStyle = C.hair; ctx.fillRect(G.PAD, plan.footRuleY, W - G.PAD * 2, 1);
+  ctx.fillStyle = 'rgba(242,241,237,0.86)'; ctx.font = qiFont(13, 600);
+  qiTracked(ctx, 'GMS GLOBAL · Build & Price', G.PAD, plan.footBase, 2.2, 'left');
+  ctx.fillStyle = C.faint; ctx.font = qiFont(11, 400);
+  qiTracked(ctx, 'singmingee.github.io/GMS', W - G.PAD, plan.footBase, 1.6, 'right');
+
+  return cv;
+}
+
+let quoteImgBusy = false;
+async function saveQuoteImage() {
+  const car = currentCar(); if (!car || quoteImgBusy) return;
+  const btn = $('#qmSave'); if (!btn) return;
+  quoteImgBusy = true;
+  const t0 = performance.now();
+  btn.disabled = true; btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
+  btn.textContent = '저장 중…';
+  try {
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+    const p = quotePayload();
+    const img = await qiLoadPhoto(car);
+    const plan = buildQuoteImagePlan(p);
+    const canvas = drawQuoteImage(plan, img);
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+    if (!blob) throw new Error('PNG blob failed');
+    const wait = Math.max(0, 220 - (performance.now() - t0));
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `GMS-${car.slug}-${p.q.trim.id}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+    showToast('견적서 이미지를 저장했습니다');
+  } catch (e) {
+    console.warn(e);
+    showToast('견적서 이미지 저장에 실패했어요');
+  } finally {
+    quoteImgBusy = false;
+    btn.disabled = false; btn.classList.remove('busy'); btn.removeAttribute('aria-busy');
+    btn.textContent = '견적서 이미지 저장';
+  }
 }
 
 /* ================================================================== SHOWCASE */
@@ -1929,7 +2296,7 @@ function bindEvents() {
     if (m) { setQuoteOpt('months', m.dataset.months); return; }
   });
   $('#qmCopy').addEventListener('click', copyQuote);
-  $('#qmSave').addEventListener('click', saveQuoteJson);
+  $('#qmSave').addEventListener('click', saveQuoteImage);
 
   // lightbox
   $('#lbClose').addEventListener('click', closeLightbox);
@@ -2071,8 +2438,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=17', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=17', { cache: 'no-store' }),
+      fetch('data/cars.json?v=18', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=18', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
