@@ -1,9 +1,9 @@
-# GMS GLOBAL — 내 차 만들기 · Build & Price (19 Cars · 스튜디오 화보 243장)
+# GMS GLOBAL — 내 차 만들기 · Build & Price (19 Cars · 스튜디오 화보 471장)
 
 **Live:** https://singmingee.github.io/GMS/
 
 **GMS GLOBAL 19대**의 실사 스튜디오 화보 **38장(앞 3/4 · 뒤 3/4)**과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
-트림·외장 컬러·파워트레인·휠·내장·옵션 패키지를 고르면 **스튜디오 화보가 실제 화보로 바뀌고**(19대 전 컬러·전 휠·전 트림 100% — 변형 화보 205장) 견적·취등록세·월 납입금이 바로 계산됩니다. 필요할 때만 **3D 베이스 뷰어**(Three.js r160)를 불러옵니다.
+트림·외장 컬러·파워트레인·휠·내장·옵션 패키지를 고르면 **스튜디오 화보가 실제 화보로 바뀌고**(19대 전 컬러·전 휠·전 트림 100% — 변형 화보 205장 + **컬러 × 휠 조합 화보 228장 = 399/399 조합** ) 견적·취등록세·월 납입금이 바로 계산됩니다. 필요할 때만 **3D 베이스 뷰어**(Three.js r160)를 불러옵니다.
 컬러 합성용 마스크·캔버스 틴팅은 완전히 제거했습니다 — 유리·스튜디오 배경이 얼룩지는 인공 합성은 더 이상 쓰지 않습니다.
 외부 CDN 의존 0 — 모든 화보·썸네일·`.glb`·Three.js가 저장소 안에서 로컬로 로드됩니다.
 
@@ -15,7 +15,8 @@
 | --- | --- |
 | **19대 스튜디오 화보 갤러리** | 각 카드에 실제 GMS 컨셉의 앞 3/4 스튜디오 화보(640×360) · 배지 · 연식 · 이름 · 한마디 · 컬러 도트 · `스튜디오 화보 · 3D` 태그 |
 | **내 차 만들기 (Build & Price)** | 차량마다 3~4 트림 · 6~7 외장 컬러(트림 전용 컬러 포함) · 2~3 파워트레인 · 2~3 휠 · 3 내장 테마 · 5 옵션 패키지 (`data/configurator.json`) |
-| **전 옵션 100% 스튜디오 변형 화보** | 19대 전 차량의 **컬러 6종 · 휠 2종 · 상위 트림 2~3종** 모두 전용 스튜디오 화보 보유 — 누르는 즉시 앞 3/4 화보가 부드럽게 크로스페이드 전환 (`photos/variants/`, 205장) |
+| **전 옵션 100% 스튜디오 변형 화보** | 19대 전 차량의 **컬러 6종 · 휠 2종 · 상위 트림 2~3종** 전용 스튜디오 화보 205장(`photos/variants/`) + **컬러 × 휠 조합 화보 228장**(`photos/variants/c/`) — 19대 × 7 컬러 × 3 휠 = **399/399 조합**이 모두 정확한 실제 화보로 전환 |
+| **컬러 × 휠 조합 유지** | `crimson_red` 같은 컬러를 고른 뒤 `w1 → w2 → w3` 로 휠을 바꿔도 **컬러가 공장색으로 되돌아가지 않고** 휠·캘리퍼만 바뀐 조합 화보를 표시 |
 | **뒤 3/4 안내** | 뒤 3/4는 공장 화보 1장만 있어 외관 옵션이 선택된 상태에서는 `뒤 3/4 화보는 기본 외관 기준입니다` 안내를 표시. 앞 3/4로 돌아오면 선택된 변형 화보가 그대로 복원 |
 | **앞/뒤 한 쌍 휠 통일** | 앞·뒤 3/4 휠 디자인이 달랐던 5대(`gx`, `tarak`, `g6`, `smalter`, `safteneo`)의 뒤 3/4 화보를 앞 화보 휠에 맞춰 재생성 → 19대 모두 앞·뒤 휠 일치 |
 | **트림 연동 옵션 상태** | 트림을 바꾸면 옵션이 `기본 포함`(잠금 체크) ↔ `선택 가능 +N만 원` ↔ `상위 트림 전용`(원클릭 업그레이드)으로 자동 동기화·가격 재계산 |
@@ -40,7 +41,14 @@
   - `paints`: `{ [paint_id]: "photos/variants/{slug}_paint_{paint_id}.webp" }` — 공장 기본 컬러를 제외한 컬러 6종 전량
   - `wheels`: `{ [wheel_id]: "photos/variants/{slug}_wheel_{wheel_id}.webp" }` — 기본 `w1`을 제외한 휠 2종 전량
   - `trims`: `{ [trim_id]: "photos/variants/{slug}_trim_{trim_id}.webp" }` — STANDARD를 제외한 상위 트림 전량 (`prestige`·`exclusive`·`signature`, 3트림 차량은 `black_edition`·`signature`)
-- **화보 우선순위 (앞 3/4)**: 방금 클릭한 항목(`lastChanged`: `paint` / `wheel` / `trim`)의 스튜디오 화보를 표시. 선택이 모두 공장 기본(`paint=factory`, `wheel=w1`, `trim=STANDARD`)이면 공장 화보.
+  - `combos`: `{ ["{paint}__{wheel}"]: "photos/variants/c/{slug}__{paint}__{wheel}.webp" }` — Wave 1 컬러 6종 × 휠 2종(`w2`·`w3`) = 차량당 12장, 19대 **228장** (2026-12-29)
+  - 향후 Wave 2~4에서 트림별 조합을 추가할 때는 키를 `"{paint}__{wheel}__{trim_id}"`로 넣으면 자동으로 최우선 적용됩니다
+- **화보 우선순위 (앞 3/4 — 클릭 순서와 무관한 결정적 매트릭스)**:
+  1. `paint × wheel × trim` 조합 화보 (`combos["{paint}__{wheel}__{trim}"]`, Wave 2~4 예정)
+  2. `paint × wheel` 조합 화보 (`combos["{paint}__{wheel}"]`, Wave 1 — 399/399)
+  3. 단일 축 화보 — 트림 (`paint=factory`·기본 휠일 때만) / 휠 (`paint=factory`) / 컬러 (기본 휠)
+  4. 공장 기본 화보
+- 상위 트림에서 조합·단일 축 화보를 표시할 때는 `{트림명} 트림 전용 외관은 기본 컬러·기본 휠 화보 기준입니다` 안내가 한 줄 표시됩니다 (STANDARD 트림에서는 안내 없음).
 - **뒤 3/4**는 공장 뒤 화보(앞 휠과 일치시킨 5대 포함)만 있으며, 다른 외관 옵션이 섞여 있으면 `뒤 3/4 화보는 기본 외관 기준입니다` 안내가 표시됩니다.
 - 컬러·휠·트림의 모든 조합은 3D 베이스 뷰어 탭에서 실시간으로 확인할 수 있습니다.
 - 모든 가격·견적·월 납입금은 예시입니다.
@@ -52,7 +60,8 @@
 - 38장의 실사 화보는 GMS GLOBAL 19대를 스튜디오에서 새로 렌더한 화보입니다.
 - `photos/{slug}_front.webp` · `photos/{slug}_rear.webp` — 표시용 공장 화보 WebP (1344×756). 뒤 화보 5대(`gx`, `tarak`, `g6`, `smalter`, `safteneo`)는 앞 3/4 휠 디자인에 맞춰 재생성
 - `photos/{slug}_front.jpg` · `photos/{slug}_rear.jpg` — 저장용 JPEG (1344×756, 뒤 5대는 q90)
-- `photos/variants/{slug}_{paint|wheel|trim}_{id}.webp` — 변형 화보 205장 (1344×756, WebP q85, 합계 ~19 MB). `앞 화보 저장`·라이트박스는 이 WebP를 캔버스로 내보내 JPEG q92로 저장하므로 별도 JPEG를 두지 않습니다
+- `photos/variants/{slug}_{paint|wheel|trim}_{id}.webp` — 변형 화보 205장 (1344×756, WebP q85, 합계 ~19 MB)
+- `photos/variants/c/{slug}__{paint}__{wheel}.webp` — 컬러 × 휠 조합 화보 228장 (1344×756, WebP q82, 합계 ~14 MB). `앞 화보 저장`·라이트박스는 이 WebP를 캔버스로 내보내 JPEG q92로 저장하므로 별도 JPEG를 두지 않습니다
 - `thumbs/{slug}.jpg` — 갤러리 썸네일 640×360 (앞 3/4 화보에서 추출)
 - `photos/masks/` — 삭제됨 (캔버스 컬러 합성용 마스크 38장 제거, 인공 틴팅 없음)
 
@@ -82,6 +91,7 @@ gms-showroom/
 ├── data/configurator.json 컨피규레이터 데이터 (트림·컬러·휠·옵션·photoVariants)
 ├── photos/*.webp|*.jpg   실사 공장 화보 38장 (앞/뒤 3/4, 1344×756)
 ├── photos/variants/*.webp 스튜디오 컬러·휠·트림 변형 화보 205장 (1344×756)
+├── photos/variants/c/*.webp 컬러 × 휠 조합 화보 228장 (1344×756, WebP q82)
 ├── thumbs/*.jpg          갤러리 썸네일 19장 (640×360, 실사 화보에서 추출)
 ├── models/base/*.glb     실사 차량 베이스 13종 (Draco, 라이선스·크레딧은 CREDITS.md)
 ├── stages/*.glb          실사 쇼룸 스테이지 2종 (시네마틱 가라지 · 스튜디오 터널)
@@ -128,7 +138,7 @@ python3 -m http.server 8000
 
 1. 화보 2장을 `photos/{slug}_front.jpg|webp`, `photos/{slug}_rear.jpg|webp`로, 썸네일을 `thumbs/{slug}.jpg`(640×360)로 넣습니다. (앞·뒤 휠 디자인이 같은지 확인)
 2. `data/cars.json`의 `cars` 배열에 항목 추가 (`slug`, `name`, `badge`, `category`, `year`, `defaultColorHex`, `paintFinish`, `baseModel`, `dims`, `description`, `quote`, `modelPath`, `thumbPath`, `photoFront`, `photoRear`, `photoFrontJpg`, `photoRearJpg`).
-3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims }`를 추가하면 변형 화보 전환이 자동으로 붙습니다 (없으면 공장 화보로 표시).
+3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims, combos }`를 추가하면 변형 화보 전환이 자동으로 붙습니다 (없으면 공장 화보로 표시).
 4. 필요하면 `.glb`을 `models/base/`에 넣고 `viewer.js`의 `BASE_MODELS`에 파일명·yaw·길이·paint/accent 머티리얼명·크레딧 추가.
 5. `CREDITS.md`에 원본 모델의 라이선스·크레딧 기재.
 

@@ -386,7 +386,7 @@ function currentPaint(car) {
 function photoVariantsFor(car) {
   const cfg = cfgFor(car.slug);
   const pv = cfg && cfg.photoVariants;
-  return { paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {} };
+  return { paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {}, combos: (pv && pv.combos) || {} };
 }
 
 // Which exterior picks differ from the untouched factory studio photo? (paint, wheel, SIGNATURE trim)
@@ -404,17 +404,13 @@ function exteriorChanges(car) {
   if (trim && (trim.id === 'signature' || pv.trims[trim.id])) changed.push({ type: 'trim', id: trim.id, name: trim.name });
   return changed;
 }
-function variantUrl(pv, pick) {
-  if (!pick) return '';
-  if (pick.type === 'paint') return pv.paints[pick.id] || '';
-  if (pick.type === 'wheel') return pv.wheels[pick.id] || '';
-  if (pick.type === 'trim') return pv.trims[pick.id] || '';
-  return '';
-}
-
 // Resolve which genuine studio photo belongs on stage for the current selection + view.
 // { url, exact, shown, changed, note, noteText }
-// Front 3/4: every exterior option has its own studio photo — the most recently clicked one is shown, no note.
+// Front 3/4 — exact photo priority matrix (deterministic, never depends on click order):
+//   1) exact paint × wheel × trim combo photo (future Waves 2–4: combos key `{paint}__{wheel}__{trim}`)
+//   2) exact paint × wheel combo photo (Wave 1: every paint×wheel pair, 399/399 — combos key `{paint}__{wheel}`, standard trim)
+//   3) single-axis photo: trim (only when paint=factory and default wheel) / wheel (factory paint) / paint (default wheel)
+//   4) base factory photo
 // Rear 3/4: only the factory rear studio photo exists → subtle honest note while exterior options differ.
 function resolvePhoto(car, view) {
   const changed = exteriorChanges(car);
@@ -424,15 +420,45 @@ function resolvePhoto(car, view) {
     return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
   }
   if (!changed.length) return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
+  const cfg = cfgFor(car.slug);
+  const sel = selFor(car.slug);
   const pv = photoVariantsFor(car);
-  // most recently clicked option wins when it has its own studio photo
-  const order = [];
-  const recent = changed.find((c) => c.type === state.lastChanged);
-  if (recent) order.push(recent);
-  changed.forEach((c) => { if (c !== recent) order.push(c); });
-  for (const c of order) {
-    const u = variantUrl(pv, c);
-    if (u) return { url: u, exact: true, shown: c, changed, note: false, noteText: '' };
+  const defaultPaint = cfg.paints.find((p) => p.default) || cfg.paints[0];
+  const defaultWheel = cfg.wheels[0];
+  const ti = clamp(sel.trim, 0, cfg.trims.length - 1);
+  const trim = cfg.trims[ti];
+  const paintChanged = sel.paint !== defaultPaint.id;
+  const wheelChanged = sel.wheel !== defaultWheel.id;
+  const trimPhoto = (trim && pv.trims[trim.id]) || '';
+  // Combo / single-axis photos show the standard-trim exterior; when a higher trim has its own
+  // trim-specific exterior shot that is being passed over, say so in the subtle note line.
+  const trimNote = (trimPhoto && trim.id !== 'standard')
+    ? { note: true, noteText: `${trim.name} 트림 전용 외관은 기본 컬러·기본 휠 화보 기준입니다` }
+    : { note: false, noteText: '' };
+
+  // 1) exact paint × wheel × trim combo (future Waves 2–4)
+  const exactTriple = trim ? pv.combos[`${sel.paint}__${sel.wheel}__${trim.id}`] : '';
+  if (exactTriple) {
+    return { url: exactTriple, exact: true, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel, trim: trim.id }, changed, note: false, noteText: '' };
+  }
+  // 2) exact paint × wheel combo (Wave 1 — all 399/399 combinations)
+  const exactCombo = pv.combos[`${sel.paint}__${sel.wheel}`];
+  if (exactCombo) {
+    return { url: exactCombo, exact: !trimNote.note, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel }, changed, ...trimNote };
+  }
+  // 3) single-axis exact photos
+  if (!paintChanged && !wheelChanged) {
+    // trim-only change (factory paint + default wheel) → exact trim studio photo
+    if (trimPhoto) return { url: trimPhoto, exact: true, shown: { type: 'trim', id: trim.id, name: trim.name }, changed, note: false, noteText: '' };
+    return { url: baseUrl, exact: false, shown: null, changed, note: false, noteText: '' };
+  }
+  if (paintChanged && !wheelChanged) {
+    const u = pv.paints[sel.paint];
+    if (u) return { url: u, exact: !trimNote.note, shown: { type: 'paint', id: sel.paint }, changed, ...trimNote };
+  }
+  if (!paintChanged && wheelChanged) {
+    const u = pv.wheels[sel.wheel];
+    if (u) return { url: u, exact: !trimNote.note, shown: { type: 'wheel', id: sel.wheel }, changed, ...trimNote };
   }
   // defensive fallback (missing asset): clean untouched factory studio photo
   return { url: baseUrl, exact: false, shown: null, changed, note: false, noteText: '' };
@@ -519,8 +545,10 @@ function refreshPhotoPaint() {
 
 function photoFileTag(res) {
   // the saved file name always describes the genuine photo actually on stage
-  if (res.shown) return res.shown.type === 'paint' ? res.shown.id : `${res.shown.type}_${res.shown.id}`;
-  return 'factory';
+  if (!res.shown) return 'factory';
+  if (res.shown.type === 'combo') return `${res.shown.paint}_${res.shown.wheel}`;
+  if (res.shown.type === 'paint') return res.shown.id;
+  return `${res.shown.type}_${res.shown.id}`;
 }
 
 // Draw the genuine studio photo currently on stage into a full-res canvas (for save / lightbox)
@@ -1229,7 +1257,7 @@ async function openLightbox() {
   $('#lbZoom').textContent = '1× 확대';
   const paint = currentPaint(car);
   const res = resolvePhoto(car, state.view);
-  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.note ? ' · 기본 외관 기준' : ''}`;
+  $('#lbTitle').textContent = `GMS · ${car.name} ${paint.name} (${state.view === 'rear' ? '뒤 3/4' : '앞 3/4'})${res.note && state.view === 'rear' ? ' · 기본 외관 기준' : ''}`;
   lb.hidden = false;
   try {
     const oc = await renderPhotoCanvas(car, state.view);
