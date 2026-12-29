@@ -1,40 +1,53 @@
-// GMS GLOBAL — 내 차 만들기 (Build & Price): gallery, configurator modal (live paint canvas + lazy 3D), estimate, inline edit mode
-// The Three.js 3D engine (viewer.js) is imported on demand ONLY when the 3D 베이스 뷰어 tab is opened.
+// GMS GLOBAL — Genesis 1:1 editorial showroom + 내 차 만들기 (Build & Price)
+// Full-bleed hero slider · OUR MODELS category tabs · studio photos · estimate · inline edit mode
 
 const STORAGE_KEY = 'gms-showroom-edits-v1';
 const CFG_STORE_KEY = 'gms-cfg-selection-v1';
+const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
+const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+// Hero flagship slides + OUR MODELS tab labels (Korean + Genesis-style English caps)
+const HERO_SLUGS = ['safte', 'tarak', 'no1', 'speaka'];
+const HERO_INTERVAL = 6800;
+const CAT_EN = { '전체': 'ALL', '세단': 'SEDAN', 'SUV': 'SUV', '전기': 'ELECTRIC', '컴팩트': 'COMPACT', '오프로더': 'OFF-ROAD', '스페셜': 'SPECIAL' };
+const DISCOVER_SLUGS = ['speaka', 'tarak', 'elactro7'];
 
 const state = {
   loaded: false,
   data: null,
   cfg: null,          // configurator.json
   brand: {},
+  cats: {},            // category tab labels (editable)
+  heritage: [],        // 2024 archive cars (photos only, no configurator)
   cars: [],
-  overrides: { brand: {}, cars: {} },
+  overrides: { brand: {}, cars: {}, cats: {}, her: {} },
+  brandDefaults: {},  // default text of static [data-ek^="brand."] elements (for reset)
   filter: '전체',
   editMode: false,
   idx: -1,             // showcase current car index
   view: 'front',       // 'front' | 'rear' photo
-  tab: 'photo',        // 'photo' | '3d'
-  lightbox: null,
+  lightbox: null,      // null | 'photo' | 'heritage'
   selByCar: {},        // slug -> { trim, paint, powertrain, wheel, interior, packages: [] }
   lastChanged: 'paint', // 'paint' | 'wheel' | 'trim' — most recently clicked exterior option (real-photo precedence)
   quoteOpen: false,
   quote: { down: 0, months: 36 },
+  heroIdx: 0,
+  heroPaused: false,
+  heroHover: false,
+  herIdx: 0,
+  herView: 'front',
 };
 
-let viewer = null;       // 3D viewer instance (lazy)
-let viewerMod = null;    // dynamically imported ./viewer.js module
-let viewerInitPromise = null;
+let heroTimer = 0;
+let heroSwipe = null;
 let photoToken = 0;
 let lastToast = '';
 let toastTimer = 0;
 let saveTimer = 0;
 let gridRerenderTimer = 0;
-let hintTimer = 0;
 let swipeHintTimer = 0;
 let resetArmed = false;
 let resetTimer = 0;
@@ -123,6 +136,12 @@ function loadCfgStore() {
 function effectiveCar(slug) { return state.cars.find((c) => c.slug === slug); }
 function currentCar() { return state.cars[state.idx] || null; }
 function cfgFor(slug) { return state.cfg && state.cfg.cars ? state.cfg.cars[slug] : null; }
+function isElectric(car) { const cfg = cfgFor(car.slug); return !!cfg && cfg.fuelType === 'ELECTRIC'; }
+function filteredCars(cat = state.filter) {
+  if (cat === '전체') return state.cars;
+  if (cat === '전기') return state.cars.filter(isElectric);
+  return state.cars.filter((c) => c.category === cat);
+}
 
 /* ------------------------------------------------------------------ configurator selection model */
 function defaultSel(cfg) {
@@ -227,6 +246,15 @@ function setEffective(key, val) {
   if (parts[0] === 'brand' && parts[1]) {
     state.brand[parts[1]] = val;
     state.overrides.brand[parts[1]] = val;
+  } else if (parts[0] === 'cat' && parts[1]) {
+    state.cats[parts[1]] = val;
+    state.overrides.cats[parts[1]] = val;
+  } else if (parts[0] === 'her' && parts[1] && parts[2]) {
+    const slug = parts[1], field = parts[2];
+    const item = state.heritage.find((h) => h.slug === slug);
+    if (item) item[field] = val;
+    if (!state.overrides.her[slug]) state.overrides.her[slug] = {};
+    state.overrides.her[slug][field] = val;
   } else if (parts[0] === 'car' && parts[1] && parts[2]) {
     const slug = parts[1], field = parts[2];
     const car = effectiveCar(slug);
@@ -264,35 +292,110 @@ function applyEditable() {
 function setEditMode(on) {
   state.editMode = !!on;
   document.body.classList.toggle('editing', state.editMode);
-  const label = state.editMode ? '편집 모드 ON' : '편집 모드';
-  [$('#btnEdit'), $('#btnEditViewer')].forEach((b) => {
-    if (!b) return;
-    b.classList.toggle('on', state.editMode);
-    b.setAttribute('aria-pressed', String(state.editMode));
-    b.textContent = label;
-  });
   const bar = $('#editBar');
   if (bar) bar.hidden = !state.editMode;
   applyEditable();
-  if (!state.editMode) {
-    resetArmed = false; clearTimeout(resetTimer);
-    const rb = $('#btnResetEdits'); if (rb) { rb.textContent = '초기화'; rb.classList.remove('armed'); }
+  if (state.editMode) { clearInterval(heroTimer); heroTimer = 0; }
+  else { restartHeroAuto(); resetArmed = false; clearTimeout(resetTimer); const rb = $('#btnResetEdits'); if (rb) { rb.textContent = '초기화'; rb.classList.remove('armed'); } }
+}
+
+/* ------------------------------------------------------------------ admin code lock (SHA-256 only) */
+async function sha256Hex(text) {
+  try {
+    if (typeof crypto === 'undefined' || !crypto.subtle || typeof crypto.subtle.digest !== 'function') return null;
+    const data = new TextEncoder().encode(String(text == null ? '' : text));
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    const bytes = new Uint8Array(buf);
+    let out = '';
+    for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, '0');
+    return out;
+  } catch (e) {
+    return null;
   }
+}
+async function verifyAdminCode(input) {
+  const h = await sha256Hex(String(input == null ? '' : input).trim());
+  if (!h || h.length !== ADMIN_CODE_SHA256.length) return false;
+  let diff = 0;
+  for (let i = 0; i < h.length; i++) diff |= h.charCodeAt(i) ^ ADMIN_CODE_SHA256.charCodeAt(i);
+  return diff === 0;
+}
+function openAdminModal() {
+  const m = $('#adminModal');
+  if (!m || state.editMode) return;
+  m.hidden = false;
+  const inp = $('#adminCode');
+  inp.value = '';
+  $('#adminError').hidden = true;
+  setTimeout(() => inp.focus({ preventScroll: true }), 30);
+}
+function closeAdminModal() {
+  const m = $('#adminModal');
+  if (m) m.hidden = true;
+  const inp = $('#adminCode');
+  if (inp) inp.value = '';
+  const err = $('#adminError');
+  if (err) err.hidden = true;
+}
+async function submitAdminCode() {
+  const inp = $('#adminCode');
+  const err = $('#adminError');
+  const btn = $('#adminSubmit');
+  if (!inp) return;
+  if (btn) btn.disabled = true;
+  const ok = await verifyAdminCode(inp.value);
+  if (btn) btn.disabled = false;
+  if (!ok) {
+    if (err) err.hidden = false;
+    inp.select();
+    return;
+  }
+  try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
+  closeAdminModal();
+  setEditMode(true);
+  showToast('관리자 편집 모드');
+}
+function lockAdmin() {
+  try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+  setEditMode(false);
+  showToast('편집 모드를 잠갔습니다');
 }
 
 /* ------------------------------------------------------------------ rendering: brand / filters / grid */
+function captureBrandDefaults() {
+  state.brandDefaults = {};
+  $$('[data-ek^="brand."]').forEach((el) => {
+    const f = el.dataset.ek.split('.')[1];
+    if (f && state.brandDefaults[f] == null) state.brandDefaults[f] = el.textContent;
+  });
+}
 function renderBrand() {
   $$('[data-ek^="brand."]').forEach((el) => {
     const f = el.dataset.ek.split('.')[1];
-    if (f && state.brand[f] != null) el.textContent = state.brand[f];
+    if (!f) return;
+    const val = state.brand[f] != null ? state.brand[f] : state.brandDefaults[f];
+    if (val != null && el.textContent !== String(val)) el.textContent = val;
+  });
+  $$('[data-ek^="cat."]').forEach((el) => {
+    const c = el.dataset.ek.slice(4);
+    if (state.cats[c] != null && el.textContent !== state.cats[c]) el.textContent = state.cats[c];
+  });
+  $$('[data-ek^="her."]').forEach((el) => {
+    const parts = el.dataset.ek.split('.');
+    const item = state.heritage.find((h) => h.slug === parts[1]);
+    if (item && parts[2] && item[parts[2]] != null && el.textContent !== String(item[parts[2]])) el.textContent = item[parts[2]];
   });
   document.title = `${state.brand.name || 'GMS GLOBAL'} · 내 차 만들기 — Build & Price`;
 }
+
+const catLabel = (c) => state.cats[c] || c;
+const brandText = (key, fallback) => (state.brand[key] != null && state.brand[key] !== '' ? state.brand[key] : fallback);
 
 function categoryCounts() {
   const counts = { 전체: state.cars.length };
   (state.data.categories || []).forEach((c) => { if (c !== '전체') counts[c] = 0; });
   state.cars.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
+  if ('전기' in counts) counts['전기'] = state.cars.filter(isElectric).length;
   return counts;
 }
 function renderFilters() {
@@ -300,10 +403,11 @@ function renderFilters() {
   const counts = categoryCounts();
   const cats = state.data.categories || ['전체'];
   nav.innerHTML = cats.map((c) =>
-    `<button class="filter-btn${state.filter === c ? ' on' : ''}" type="button" role="tab" aria-selected="${state.filter === c}" data-cat="${esc(c)}">${esc(c)}<small>${counts[c] || 0}</small></button>`
+    `<button class="filter-btn${state.filter === c ? ' on' : ''}" type="button" role="tab" aria-selected="${state.filter === c}" data-cat="${esc(c)}"><span class="f-ko" data-ek="cat.${esc(c)}">${esc(catLabel(c))}</span><span class="f-en">${esc(CAT_EN[c] || '')}</span><small>${counts[c] || 0}</small></button>`
   ).join('');
-  const filtered = state.filter === '전체' ? state.cars : state.cars.filter((c) => c.category === state.filter);
-  $('#filterCount').textContent = `${filtered.length}대 표시 중`;
+  const list = filteredCars();
+  $('#filterCount').textContent = `${list.length}대 표시 중`;
+  applyEditable();
 }
 function setFilter(cat) {
   state.filter = cat;
@@ -313,48 +417,164 @@ function setFilter(cat) {
 
 function cardHTML(car) {
   const color = car.defaultColorHex || '#888';
-  const thumb = car.thumbPath || `thumbs/${car.slug}.jpg`;
+  const photo = car.photoFront || car.thumbPath || `thumbs/${car.slug}.jpg`;
   const cfg = cfgFor(car.slug);
   const from = cfg ? cfg.fromPrice : 0;
-  const trimCount = cfg ? cfg.trims.length : 0;
   const dots = (cfg ? cfg.paints.slice(0, 5) : []).map((p) => `<i style="background:${esc(p.hex)}"></i>`).join('');
   return `
   <article class="card" data-slug="${esc(car.slug)}">
-    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-      <img src="${esc(thumb)}" alt="${esc(car.name)} 스튜디오 화보" width="640" height="360" loading="lazy" decoding="async">
-      <span class="chip-photo">스튜디오 화보</span>
-      <span class="chip-trims">${trimCount}개 트림</span>
-    </button>
-    <div class="card-body">
-      <div class="card-top">
-        <span class="badge" data-ek="car.${esc(car.slug)}.badge">${esc(car.badge)}</span>
+    <div class="card-head">
+      <div class="card-title-row">
+        <h3 class="car-name" data-ek="car.${esc(car.slug)}.name">${esc(car.name)}</h3>
         <span class="year" data-ek="car.${esc(car.slug)}.year">${esc(car.year)}</span>
       </div>
-      <h3 class="car-name" data-ek="car.${esc(car.slug)}.name">${esc(car.name)}</h3>
-      <p class="car-quote" data-ek="car.${esc(car.slug)}.quote">${esc(car.quote)}</p>
-      <div class="card-meta">
-        <span class="dot" style="background:${esc(color)}"></span>
+      <div class="card-sub">
         <span class="cat" data-ek="car.${esc(car.slug)}.category">${esc(car.category)}</span>
         <span class="sep">·</span>
-        <span class="cname">${esc(car.colorName)}</span>
+        <span class="badge" data-ek="car.${esc(car.slug)}.badge">${esc(car.badge)}</span>
       </div>
+    </div>
+    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
+      <img src="${esc(photo)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+    </button>
+    <div class="card-body">
+      <p class="car-quote" data-ek="car.${esc(car.slug)}.quote">${esc(car.quote)}</p>
       <div class="price-row">
         <div class="price-from"><small>시작 가격 · ${esc(cfg ? cfg.segment : '')}</small><b>${esc(wonFull(from))}~</b></div>
-        <div class="swatch-dots" aria-hidden="true">${dots}</div>
+        <div class="swatch-dots" aria-hidden="true" data-color="${esc(color)}">${dots}</div>
       </div>
-      <button class="open-btn cta" type="button" data-open="${esc(car.slug)}">내 차 만들기 <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <div class="card-cta">
+        <button class="link-btn" type="button" data-lightbox="${esc(car.slug)}"><span data-ek="brand.ctaMore">${esc(brandText('ctaMore', '자세히 보기'))}</span></button>
+        <button class="link-btn primary" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaBuild">${esc(brandText('ctaBuild', '내 차 만들기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </article>`;
 }
 function renderGrid() {
   const grid = $('#grid');
-  const list = state.filter === '전체' ? state.cars : state.cars.filter((c) => c.category === state.filter);
+  const list = filteredCars();
   grid.innerHTML = list.map(cardHTML).join('');
   applyEditable();
   $('#filterCount').textContent = `${list.length}대 표시 중`;
 }
-function reRenderAll() {
-  renderBrand(); renderFilters(); renderGrid();
+
+/* ------------------------------------------------------------------ DISCOVER GMS MORE */
+function discoverHTML(car) {
+  const cfg = cfgFor(car.slug);
+  if (!cfg) return '';
+  const pt = cfg.powertrains[0];
+  return `
+  <article class="d-card" data-slug="${esc(car.slug)}">
+    <button class="d-photo" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
+      <img src="${esc(car.photoFront || car.thumbPath)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+    </button>
+    <div class="d-body">
+      <p class="d-seg">${esc(cfg.segment)}</p>
+      <h3 class="d-name">${esc(car.name)}</h3>
+      <p class="d-quote">${esc(car.quote)}</p>
+      <dl class="d-specs">
+        <div><dt>시작 가격</dt><dd>${esc(wonFull(cfg.fromPrice))}부터</dd></div>
+        <div><dt>파워트레인</dt><dd>${esc(pt.name)}</dd></div>
+        <div><dt>최고 출력</dt><dd>${esc(String(pt.power))} ps</dd></div>
+        <div><dt>구동 방식</dt><dd>${esc(pt.drive)}</dd></div>
+      </dl>
+      <button class="d-cta" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaQuote">${esc(brandText('ctaQuote', '견적 내기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </article>`;
+}
+function renderDiscover() {
+  const wrap = $('#discoverGrid');
+  if (!wrap) return;
+  const cars = DISCOVER_SLUGS.map(effectiveCar).filter(Boolean);
+  wrap.innerHTML = cars.map(discoverHTML).join('');
+  applyEditable();
+}
+
+/* ------------------------------------------------------------------ HERITAGE · 2024 ARCHIVE (photos only) */
+function heritageCars() { return state.heritage; }
+function heritageHTML(car) {
+  return `
+  <article class="h-card" data-her="${esc(car.slug)}">
+    <button class="h-photo" type="button" data-her-open="${esc(car.slug)}" aria-label="${esc(car.name)} 헤리티지 화보 보기">
+      <img src="${esc(car.photoFront)}" alt="${esc(car.name)} 2024 헤리티지 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+    </button>
+    <div class="h-body">
+      <p class="h-date" data-ek="her.${esc(car.slug)}.date">${esc(car.date)}</p>
+      <h3 class="h-name" data-ek="her.${esc(car.slug)}.name">${esc(car.name)}</h3>
+      <p class="h-tag" data-ek="her.${esc(car.slug)}.tag">${esc(car.tag)}</p>
+      <p class="h-desc" data-ek="her.${esc(car.slug)}.desc">${esc(car.desc)}</p>
+      <button class="h-cta" type="button" data-her-open="${esc(car.slug)}"><span data-ek="brand.ctaHeritage">${esc(brandText('ctaHeritage', '자세히 보기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </article>`;
+}
+function renderHeritage() {
+  const wrap = $('#heritageGrid');
+  if (!wrap) return;
+  wrap.innerHTML = state.heritage.map(heritageHTML).join('');
+  applyEditable();
+}
+
+/* ================================================================== FULL-BLEED HERO SLIDER */
+function heroCars() {
+  const picked = HERO_SLUGS.map(effectiveCar).filter(Boolean);
+  return picked.length ? picked : state.cars.slice(0, 4);
+}
+function initHero() {
+  const media = $('#heroMedia');
+  const lines = $('#heroLines');
+  const cars = heroCars();
+  if (!media || !lines || !cars.length) return;
+  media.innerHTML = cars.map((c, i) =>
+    `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(c.photoFront || c.thumbPath)}" alt="${esc(c.name)} 스튜디오 화보" width="1344" height="756" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`
+  ).join('');
+  lines.innerHTML = cars.map((c, i) =>
+    `<button type="button" class="hero-line${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${esc(c.name)} 슬라이드" data-hero="${i}"></button>`
+  ).join('');
+  showHero(0, { keepAuto: true });
+}
+function showHero(i, opts = {}) {
+  const cars = heroCars();
+  if (!cars.length) return;
+  const n = cars.length;
+  state.heroIdx = ((i % n) + n) % n;
+  const car = cars[state.heroIdx];
+  $$('#heroMedia .hero-img').forEach((im, k) => im.classList.toggle('on', k === state.heroIdx));
+  $$('#heroLines .hero-line').forEach((b, k) => {
+    b.classList.toggle('on', k === state.heroIdx);
+    b.setAttribute('aria-selected', String(k === state.heroIdx));
+  });
+  const cfg = cfgFor(car.slug);
+  const eyebrow = $('#heroEyebrow'), name = $('#heroName'), sub = $('#heroSub'), price = $('#heroPrice'), cat = $('#heroCat'), cta = $('#heroCta');
+  if (eyebrow) eyebrow.textContent = isElectric(car) ? 'GMS GLOBAL · ELECTRIC' : 'GMS GLOBAL';
+  if (name) { name.dataset.ek = `car.${car.slug}.name`; name.textContent = car.name; }
+  if (sub) { sub.dataset.ek = `car.${car.slug}.quote`; sub.textContent = car.quote; }
+  if (price) price.textContent = cfg ? `${wonFull(cfg.fromPrice)}부터` : '';
+  if (cat) cat.textContent = `${car.category}${isElectric(car) ? ' · ELECTRIC' : ''}`;
+  if (cta) cta.dataset.open = car.slug;
+  const cnt = $('#heroCount');
+  if (cnt) cnt.textContent = `${pad2(state.heroIdx + 1)} / ${pad2(n)}`;
+  applyEditable();
+  if (!opts.keepAuto) restartHeroAuto();
+}
+function restartHeroAuto() {
+  clearInterval(heroTimer);
+  heroTimer = 0;
+  if (state.heroPaused || state.heroHover) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  heroTimer = setInterval(() => {
+    if (document.hidden || !$('#showcase').hidden) return;
+    showHero(state.heroIdx + 1, { keepAuto: true });
+  }, HERO_INTERVAL);
+}
+function setHeroPaused(paused) {
+  state.heroPaused = !!paused;
+  const btn = $('#heroPause');
+  if (btn) {
+    btn.classList.toggle('paused', state.heroPaused);
+    btn.setAttribute('aria-pressed', String(state.heroPaused));
+    btn.setAttribute('aria-label', state.heroPaused ? '자동 재생 시작' : '자동 재생 일시정지');
+  }
+  restartHeroAuto();
 }
 
 /* ================================================================== REAL STUDIO PHOTOS · PAINT / WHEEL / TRIM VARIANTS */
@@ -539,7 +759,7 @@ async function showPhoto(car, view) {
 
 function refreshPhotoPaint() {
   const car = currentCar();
-  if (!car || state.tab !== 'photo') return;
+  if (!car) return;
   showPhoto(car, state.view);
 }
 
@@ -613,12 +833,6 @@ function updateInfoUI(car) {
   $('#dW').textContent = fmtMm(d.W || 0);
   $('#dH').textContent = fmtMm(d.H || 0);
   $('#dB').textContent = fmtMm(d.wheelbase || 0);
-
-  // 3D tab bits that are safe without the module
-  $('#stagePoster').src = car.photoFront || car.thumbPath || '';
-  const dl = $('#btnDownload');
-  dl.href = car.modelPath || '#';
-  dl.setAttribute('download', `GMS-${car.slug}.glb`);
   applyEditable();
 }
 
@@ -639,12 +853,11 @@ function renderPaints(car, cfg, sel) {
     const locked = isLocked(p, ti);
     const on = p.id === sel.paint && !locked;
     const priceTxt = p.default ? '기본' : wonPlus(p.price);
+    const lockName = trimNameAt(cfg, p.minTrim);
     return `
-    <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}">
-      ${locked ? `<span class="p-lock">${esc(trimNameAt(cfg, p.minTrim))}</span>` : ''}
+    <button class="paint-item${on ? ' on' : ''}${locked ? ' locked' : ''}" type="button" data-paint="${esc(p.id)}" role="radio" aria-checked="${on}" aria-disabled="${locked}" aria-label="${esc(p.name)} ${locked ? '(' + esc(lockName) + ' 전용)' : esc(priceTxt)}" title="${esc(p.name)} · ${locked ? esc(lockName) + ' 전용' : esc(priceTxt)}">
       <span class="p-swatch" style="background:${esc(p.hex)}"></span>
-      <span class="p-name">${esc(p.name)}</span>
-      <span class="p-price${p.price ? '' : ' free'}">${esc(priceTxt)}</span>
+      ${locked ? `<span class="p-lock">전용</span>` : ''}
     </button>`;
   }).join('');
   const paint = cfg.paints.find((p) => p.id === sel.paint) || cfg.paints[0];
@@ -774,7 +987,6 @@ function renderCfg(car) {
   const q = calcQuote(car, cfg, sel);
   renderEstBar(car, cfg, sel, q);
   updateQuoteModalLive();
-  sync3DPaint(car);
 }
 
 /* ------------------------------------------------------------------ selection actions */
@@ -806,6 +1018,7 @@ function selectPaint(id) {
   persistCfg();
   renderCfg(car);
   refreshPhotoPaint();
+  showToast(`${p.name} 컬러로 변경`);
   return true;
 }
 function selectPowertrain(id) {
@@ -986,16 +1199,8 @@ function saveQuoteJson() {
 }
 
 /* ================================================================== SHOWCASE */
-function updateViewer3DUI(car) {
-  if (!car || !viewerMod) return;
-  const base = viewerMod.BASE_MODELS ? viewerMod.BASE_MODELS[car.baseModel] : null;
-  $('#vCredit').textContent = base ? base.credit : '';
-  if (viewerMod.STAGE_INFO) {
-    const mode = viewer ? viewer.getStage() : 'studio';
-    $('#vStageCredit').textContent = viewerMod.STAGE_INFO[mode].credit;
-  }
-  if (viewerMod.SWATCHES) renderSwatches(car);
-  markPreset('q_front');
+function setActiveStep(stepId) {
+  $$('[data-step]').forEach((b) => b.classList.toggle('on', b.dataset.step === stepId));
 }
 
 function updateShowcaseUI(opts = {}) {
@@ -1011,11 +1216,6 @@ function updateShowcaseUI(opts = {}) {
   });
   if (!opts.keepPhoto) showPhoto(car, state.view);
   fitCanvas();
-  // 3D
-  updateViewer3DUI(car);
-  if (state.tab === '3d' && viewer) {
-    openViewerForCurrent(car);
-  }
 }
 
 function setPhotoView(view) {
@@ -1043,10 +1243,10 @@ function openShowcase(slug) {
   sc.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
   updateShowcaseUI();
-  if (state.tab === 'photo') applyTabUI();
   flashSwipeHint();
   fitCanvas();
-  window.scrollTo(0, 0);
+  setActiveStep('secTrim');
+  const ss = $('#sideScroll'); if (ss) ss.scrollTop = 0;
 }
 function closeShowcase() {
   closeLightbox();
@@ -1055,10 +1255,9 @@ function closeShowcase() {
   sc.hidden = true;
   sc.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
-  if (viewer) { try { viewer.close(); } catch (e) {} }
-  window.__VIEWER_READY__ = false;
-  // reflect any edits made inside the showcase back into the gallery
-  renderBrand(); renderFilters(); renderGrid();
+  // reflect any edits made inside the showcase back into the page
+  renderBrand(); renderFilters(); renderGrid(); renderDiscover();
+  showHero(state.heroIdx, { keepAuto: true });
 }
 function stepCar(delta) {
   if (state.idx < 0 || !state.cars.length) return;
@@ -1067,181 +1266,15 @@ function stepCar(delta) {
   state.view = 'front';
   updateShowcaseUI();
   flashSwipeHint();
-  $('#sideScroll').scrollTop = 0;
+  const ss = $('#sideScroll'); if (ss) ss.scrollTop = 0;
+  setActiveStep('secTrim');
 }
 function flashSwipeHint() {
   const el = $('#scSwipeHint');
-  if (!el || state.tab !== 'photo') return;
+  if (!el) return;
   el.classList.add('show');
   clearTimeout(swipeHintTimer);
   swipeHintTimer = setTimeout(() => el.classList.remove('show'), 2800);
-}
-
-/* ---------------- tabs: 스튜디오 화보 ↔ 3D 베이스 뷰어 ---------------- */
-function applyTabUI() {
-  const isPhoto = state.tab === 'photo';
-  $$('.sc-tab').forEach((b) => {
-    const on = b.dataset.tab === state.tab;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-selected', String(on));
-  });
-  $('#photoWrap').hidden = !isPhoto;
-  $('#stage').hidden = isPhoto;
-  $('#cfgWrap').hidden = !isPhoto;
-  $('#threePanel').hidden = isPhoto;
-  $('#carDetails').hidden = !isPhoto;
-  if (!isPhoto) $('#scSwipeHint').classList.remove('show');
-  if (isPhoto) { fitCanvas(); refreshPhotoPaint(); }
-}
-function effectiveViewerCar(car) {
-  const paint = currentPaint(car);
-  return { ...car, defaultColorHex: paint.hex, paintFinish: paint.finish || car.paintFinish };
-}
-function openViewerForCurrent(car) {
-  if (!viewer) return;
-  window.__VIEWER_READY__ = false;
-  showLoading(car);
-  setLightUI();
-  const spin = $('#btnSpin'); spin.classList.remove('on'); spin.setAttribute('aria-pressed', 'false');
-  viewer.setAutoRotate(false);
-  try { viewer.open(effectiveViewerCar(car)); } catch (e) { showViewerError(e); }
-}
-function sync3DPaint(car) {
-  if (!viewer || !car || state.tab !== '3d') return;
-  const paint = currentPaint(car);
-  try { viewer.applyPaint(paint.hex, paint.finish); } catch (e) {}
-  $('#swatchName').textContent = paint.name;
-  markSwatch(paint.hex);
-}
-
-async function setTab(tab) {
-  if (tab !== 'photo' && tab !== '3d') return;
-  if (state.tab === tab && (tab === 'photo' || viewer)) { applyTabUI(); return; }
-  state.tab = tab;
-  applyTabUI();
-  const car = currentCar();
-  if (tab === '3d') {
-    await ensureViewer3D();
-    if (!car || !viewer) return;
-    viewer.resize();
-    updateViewer3DUI(car);
-    openViewerForCurrent(car);
-  } else {
-    if (viewer) { try { viewer.close(); } catch (e) {} }
-    window.__VIEWER_READY__ = false;
-    const c = currentCar();
-    if (c) showPhoto(c, state.view);
-  }
-}
-
-/* ---------------- lazy 3D viewer ---------------- */
-function ensureViewer3D() {
-  if (viewer) return Promise.resolve(viewer);
-  if (viewerInitPromise) return viewerInitPromise;
-  const car = currentCar();
-  $('#vError').hidden = true;
-  if (car) showLoading(car);
-  viewerInitPromise = (async () => {
-    try {
-      const mod = await import('./viewer.js');
-      viewerMod = mod;
-      viewer = mod.createViewer({
-        canvas: $('#gl'),
-        container: $('#stage'),
-        onLoading: (p) => setLoadingProgress(p),
-        onProgress: (p) => setLoadingProgress(p),
-        onReady: () => onViewerReady(),
-        onError: (err) => showViewerError(err),
-        onStageCredit: (txt) => { const el = $('#vStageCredit'); if (el) el.textContent = txt; },
-      });
-      const c = currentCar();
-      if (c) updateViewer3DUI(c);
-      window.__3D_READY__ = true;
-      return viewer;
-    } catch (err) {
-      viewerInitPromise = null;
-      window.__3D_ERROR__ = String((err && err.message) || err);
-      showViewerError(err);
-      return null;
-    }
-  })();
-  return viewerInitPromise;
-}
-function setLoadingProgress(p) {
-  const pct = Math.max(0, Math.min(100, Math.round((p || 0) * 100)));
-  const bar = $('#vLoadBar'); const msg = $('#vLoadMsg');
-  if (bar) bar.style.width = pct + '%';
-  if (msg) msg.textContent = pct >= 100 ? '3D 모델 준비 중…' : `3D 모델 불러오는 중… ${pct}%`;
-}
-function showLoading(car) {
-  const ld = $('#vLoading');
-  ld.hidden = false; ld.classList.remove('hide');
-  $('#vLoadBar').style.width = '0%';
-  $('#vLoadMsg').textContent = '3D 모델 불러오는 중…';
-  $('#vLoadingName').textContent = `GMS · ${car ? car.name : ''}`;
-  $('#vError').hidden = true;
-  setLoadingProgress(0);
-}
-function hideLoading() {
-  const ld = $('#vLoading');
-  ld.classList.add('hide');
-  setTimeout(() => { if (ld.classList.contains('hide')) ld.hidden = true; }, 500);
-}
-function showViewerError(err) {
-  $('#vLoading').hidden = true;
-  const e = $('#vError');
-  e.hidden = false;
-  $('#vErrMsg').textContent = '네트워크 상태를 확인하고 다시 시도해 주세요. (' + String((err && err.message) || err || '').slice(0, 140) + ')';
-}
-function onViewerReady() {
-  setLoadingProgress(1);
-  hideLoading();
-  const hint = $('#vHint');
-  hint.classList.add('show');
-  clearTimeout(hintTimer);
-  hintTimer = setTimeout(() => hint.classList.remove('show'), 4200);
-  const car = currentCar();
-  if (car) {
-    const paint = currentPaint(car);
-    $('#swatchName').textContent = paint.name;
-    markSwatch(paint.hex);
-  }
-}
-
-function renderSwatches(car) {
-  const wrap = $('#swatches');
-  const cfg = cfgFor(car.slug);
-  if (!wrap || !cfg) return;
-  const ti = selFor(car.slug).trim;
-  wrap.innerHTML = cfg.paints.map((p) => {
-    const locked = isLocked(p, ti);
-    return `<button class="swatch${locked ? ' locked' : ''}" type="button" data-pid="${esc(p.id)}" data-hex="${esc(p.hex)}" data-name="${esc(p.name)}" title="${esc(p.name)}${locked ? ' · ' + esc(trimNameAt(cfg, p.minTrim)) + ' 전용' : ''}" aria-label="${esc(p.name)}" aria-pressed="false" style="--c:${esc(p.hex)}"><span></span></button>`;
-  }).join('');
-}
-function markSwatch(hex) {
-  const h = String(hex || '').toLowerCase();
-  $$('#swatches .swatch').forEach((b) => {
-    const on = b.dataset.hex.toLowerCase() === h && !b.classList.contains('locked');
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
-}
-function markPreset(view) {
-  $$('#presets .pill').forEach((b) => {
-    const on = b.dataset.view === view;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
-}
-function setLightUI() {
-  if (!viewer || !viewerMod) return;
-  const mode = viewer.getStage();
-  const btn = $('#btnLight');
-  const on = mode === 'mood';
-  btn.classList.toggle('on', on);
-  btn.setAttribute('aria-pressed', String(on));
-  $('#btnLightLabel').textContent = viewerMod.STAGE_INFO[mode].label;
-  $('#vStageCredit').textContent = viewerMod.STAGE_INFO[mode].credit;
 }
 
 /* ---------------- lightbox (tap-to-zoom) ---------------- */
@@ -1272,6 +1305,139 @@ async function openLightbox() {
     $('#lbImg').src = res.url;
   }
 }
+// "자세히 보기" on a model card → fullscreen studio photo of that model (front 3/4)
+function openLightboxFor(slug) {
+  const idx = state.cars.findIndex((c) => c.slug === slug);
+  if (idx < 0) return;
+  state.idx = idx;
+  state.view = 'front';
+  showPhoto(currentCar(), 'front');
+  openLightbox();
+}
+
+/* ---------------- HERITAGE 2024 showcase (studio photos only — no trims, no configurator, no pricing) ---------------- */
+function currentHeritage() { return state.heritage[state.herIdx] || null; }
+function heritagePhotoUrl(car, view) { return view === 'rear' ? car.photoRear : car.photoFront; }
+function openHeritage(slug) {
+  const idx = state.heritage.findIndex((h) => h.slug === slug);
+  if (idx < 0) return;
+  state.herIdx = idx;
+  state.herView = 'front';
+  const m = $('#heritageModal');
+  m.hidden = false;
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  showHeritage();
+}
+function closeHeritage() {
+  closeLightbox();
+  const m = $('#heritageModal');
+  if (!m) return;
+  m.hidden = true;
+  m.setAttribute('aria-hidden', 'true');
+  if ($('#showcase').hidden) document.body.classList.remove('modal-open');
+}
+function showHeritage() {
+  const car = currentHeritage();
+  if (!car) return;
+  const n = state.heritage.length;
+  const idxEl = $('#herIndex');
+  if (idxEl) idxEl.textContent = `${pad2(state.herIdx + 1)} / ${pad2(n)}`;
+  const setEk = (el, field, val) => { if (!el) return; el.dataset.ek = `her.${car.slug}.${field}`; el.textContent = val; };
+  setEk($('#herDate'), 'date', car.date);
+  setEk($('#herName'), 'name', car.name);
+  setEk($('#herTag'), 'tag', car.tag);
+  setEk($('#herDesc'), 'desc', car.desc);
+  $$('#herViewSeg .seg-btn').forEach((b) => {
+    const on = b.dataset.herView === state.herView;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const lines = $('#herLines');
+  if (lines) {
+    lines.innerHTML = state.heritage.map((h, i) => `<button type="button" class="hm-line${i === state.herIdx ? ' on' : ''}" role="tab" aria-selected="${i === state.herIdx}" aria-label="${esc(h.name)} 헤리티지 화보" data-her-jump="${i}"></button>`).join('');
+  }
+  const url = heritagePhotoUrl(car, state.herView);
+  const fg = $('#herPhoto');
+  const bg = $('#herPhotoBg');
+  if (fg) {
+    fg.classList.remove('show');
+    const im = new Image();
+    im.onload = () => {
+      if (!currentHeritage() || currentHeritage().slug !== car.slug) return;
+      fg.src = url;
+      fg.alt = `${car.name} 2024 헤리티지 ${state.herView === 'rear' ? '뒤 3/4' : '앞 3/4'} 스튜디오 화보`;
+      if (bg) bg.src = url;
+      requestAnimationFrame(() => fg.classList.add('show'));
+    };
+    im.src = url;
+  }
+  applyEditable();
+}
+function setHerView(view) {
+  if (view !== 'front' && view !== 'rear') return;
+  if (state.herView === view) return;
+  state.herView = view;
+  showHeritage();
+}
+function stepHeritage(delta) {
+  if (!state.heritage.length) return;
+  const n = state.heritage.length;
+  state.herIdx = ((state.herIdx + delta) % n + n) % n;
+  state.herView = 'front';
+  showHeritage();
+}
+async function heritageCanvas(car, view) {
+  const img = await loadImage(heritagePhotoUrl(car, view));
+  const oc = document.createElement('canvas'); oc.width = PHOTO_W; oc.height = PHOTO_H;
+  oc.getContext('2d').drawImage(img, 0, 0, PHOTO_W, PHOTO_H);
+  return oc;
+}
+async function saveHeritagePhoto() {
+  const car = currentHeritage();
+  if (!car) return;
+  showToast('화보 저장 준비 중…');
+  try {
+    const oc = await heritageCanvas(car, state.herView);
+    oc.toBlob((blob) => {
+      if (!blob) { showToast('화보 저장에 실패했어요'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `GMS-HERITAGE-${car.slug}_${state.herView}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('화보 저장됨');
+    }, 'image/jpeg', 0.92);
+  } catch (e) {
+    showToast('화보 저장에 실패했어요');
+  }
+}
+async function openHeritageLightbox() {
+  const car = currentHeritage();
+  if (!car) return;
+  state.lightbox = 'heritage';
+  const lb = $('#lightbox');
+  const view = $('#lbView');
+  view.classList.remove('zoomed');
+  $('#lbZoom').classList.remove('on');
+  $('#lbZoom').setAttribute('aria-pressed', 'false');
+  $('#lbZoom').textContent = '1× 확대';
+  const viewName = state.herView === 'rear' ? '뒤 3/4' : '앞 3/4';
+  $('#lbTitle').textContent = `GMS HERITAGE · ${car.name} (${car.date}) ${viewName}`;
+  lb.hidden = false;
+  try {
+    const oc = await heritageCanvas(car, state.herView);
+    const blob = await new Promise((res2) => oc.toBlob(res2, 'image/jpeg', 0.92));
+    if (lbBlobUrl) URL.revokeObjectURL(lbBlobUrl);
+    lbBlobUrl = blob ? URL.createObjectURL(blob) : oc.toDataURL('image/jpeg', 0.92);
+    $('#lbImg').src = lbBlobUrl;
+    $('#lbImg').alt = `${car.name} 헤리티지 스튜디오 화보`;
+    $('#lbDownload').href = lbBlobUrl;
+    $('#lbDownload').setAttribute('download', `GMS-HERITAGE-${car.slug}_${state.herView}.jpg`);
+  } catch (e) {
+    $('#lbImg').src = heritagePhotoUrl(car, state.herView);
+  }
+}
 function closeLightbox() {
   if (!state.lightbox) { const lb = $('#lightbox'); if (lb) lb.hidden = true; return; }
   state.lightbox = null;
@@ -1296,16 +1462,13 @@ function toggleLightboxZoom(originEvent) {
   btn.textContent = zoomed ? '1× 원래대로' : '1× 확대';
 }
 
-/* ------------------------------------------------------------------ edit exports */
+/* ------------------------------------------------------------------ edit exports / import */
 function exportData() {
   return {
-    brand: {
-      name: state.brand.name,
-      subtitle: state.brand.subtitle,
-      slogan: state.brand.slogan,
-      footerQuote: state.brand.footerQuote,
-    },
+    brand: { ...state.brand, ...state.overrides.brand },
     categories: state.data.categories,
+    categoryLabels: { ...state.cats },
+    heritage: state.heritage.map((h) => ({ slug: h.slug, name: h.name, tag: h.tag, date: h.date, desc: h.desc, photoFront: h.photoFront, photoRear: h.photoRear })),
     cars: state.cars.map((c) => ({
       slug: c.slug,
       name: c.name,
@@ -1318,11 +1481,9 @@ function exportData() {
       accentHex: c.accentHex,
       wheelAccentHex: c.wheelAccentHex,
       plateText: c.plateText,
-      baseModel: c.baseModel,
       dims: c.dims,
       description: c.description,
       quote: c.quote,
-      modelPath: c.modelPath,
       thumbPath: c.thumbPath,
       photoFront: c.photoFront,
       photoRear: c.photoRear,
@@ -1346,14 +1507,81 @@ function downloadJson() {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
   showToast('cars.json 다운로드됨');
 }
+
+// Rebuild live state from the base data + current overrides
+function applyOverridesToState() {
+  const ov = state.overrides;
+  state.brand = { ...state.data.brand, ...(ov.brand || {}) };
+  state.cats = {};
+  (state.data.categories || []).forEach((c) => { state.cats[c] = (ov.cats && ov.cats[c] != null) ? ov.cats[c] : c; });
+  state.heritage = (state.data.heritage || []).map((h) => ({ ...h, ...((ov.her && ov.her[h.slug]) || {}) }));
+  state.cars = state.data.cars.map((c) => ({ ...c, ...((ov.cars && ov.cars[c.slug]) || {}) }));
+}
+
+function importData(obj) {
+  if (!obj || typeof obj !== 'object') throw new Error('invalid JSON');
+  const ov = { brand: {}, cars: {}, cats: {}, her: {} };
+  if (obj.brand && typeof obj.brand === 'object') ov.brand = { ...obj.brand };
+  if (obj.cars && Array.isArray(obj.cars)) {
+    for (const c of obj.cars) {
+      if (!c || typeof c !== 'object' || !c.slug) continue;
+      const base = state.data.cars.find((x) => x.slug === c.slug);
+      if (!base) continue;
+      const patch = {};
+      for (const k of ['name', 'badge', 'category', 'year', 'quote', 'description', 'plateText', 'colorName', 'defaultColorHex', 'paintFinish']) {
+        if (c[k] != null && String(c[k]) !== String(base[k] == null ? '' : base[k])) patch[k] = c[k];
+      }
+      if (Object.keys(patch).length) ov.cars[c.slug] = patch;
+    }
+  }
+  if (obj.categoryLabels && typeof obj.categoryLabels === 'object') {
+    for (const k of Object.keys(obj.categoryLabels)) {
+      if (state.data.categories && state.data.categories.includes(k)) ov.cats[k] = String(obj.categoryLabels[k]);
+    }
+  }
+  if (obj.heritage && Array.isArray(obj.heritage)) {
+    for (const h of obj.heritage) {
+      if (!h || typeof h !== 'object' || !h.slug) continue;
+      const base = (state.data.heritage || []).find((x) => x.slug === h.slug);
+      if (!base) continue;
+      const patch = {};
+      for (const k of ['name', 'tag', 'date', 'desc']) {
+        if (h[k] != null && String(h[k]) !== String(base[k] == null ? '' : base[k])) patch[k] = h[k];
+      }
+      if (Object.keys(patch).length) ov.her[h.slug] = patch;
+    }
+  }
+  state.overrides = ov;
+  persist();
+  applyOverridesToState();
+  reRenderAll();
+  if (!$('#showcase').hidden && currentCar()) updateShowcaseUI({ keepPhoto: false });
+  if (!$('#heritageModal').hidden) showHeritage();
+}
+
+function handleImportFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(String(reader.result || ''));
+      importData(obj);
+      showToast('JSON을 불러왔습니다');
+    } catch (e) {
+      showToast('JSON을 읽지 못했어요');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
 function doReset() {
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  state.overrides = { brand: {}, cars: {} };
-  state.brand = { ...state.data.brand };
-  state.cars = state.data.cars.map((c) => ({ ...c }));
+  state.overrides = { brand: {}, cars: {}, cats: {}, her: {} };
+  applyOverridesToState();
   clearTimeout(saveTimer);
   reRenderAll();
   if (!$('#showcase').hidden && currentCar()) updateShowcaseUI({ keepPhoto: false });
+  if (!$('#heritageModal').hidden) showHeritage();
   showToast('초기화됨');
 }
 
@@ -1362,11 +1590,36 @@ function isEditingTarget(t) {
   return !!(t && t.closest && t.closest('[contenteditable="true"], [contenteditable="plaintext-only"], input, textarea'));
 }
 
+function attachHeritageGestures() {
+  const wrap = $('#herPhotoWrap');
+  if (!wrap) return;
+  let sx = 0, sy = 0, moved = false, tracking = false;
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, a, .hm-bottom, .hm-copy')) return;
+    tracking = true; moved = false; sx = e.clientX; sy = e.clientY;
+  });
+  wrap.addEventListener('pointermove', (e) => {
+    if (!tracking) return;
+    if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) moved = true;
+  });
+  wrap.addEventListener('pointerup', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    if (e.target.closest('button, a, .hm-bottom, .hm-copy')) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      setHerView(dx < 0 ? 'rear' : 'front');
+    } else if (!moved) {
+      openHeritageLightbox();
+    }
+  });
+  wrap.addEventListener('pointercancel', () => { tracking = false; });
+}
+
 function attachPhotoGestures() {
   const wrap = $('#photoWrap');
   let sx = 0, sy = 0, moved = false, tracking = false;
   wrap.addEventListener('pointerdown', (e) => {
-    if (state.tab !== 'photo') return;
     if (e.target.closest('button, a, .sc-bottom, .stage-pill')) return;
     tracking = true; moved = false; sx = e.clientX; sy = e.clientY;
   });
@@ -1389,25 +1642,123 @@ function attachPhotoGestures() {
   wrap.addEventListener('pointercancel', () => { tracking = false; });
 }
 
+function attachHeroGestures() {
+  const hero = $('#hero');
+  if (!hero) return;
+  hero.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, a')) return;
+    heroSwipe = { x: e.clientX, y: e.clientY };
+  });
+  hero.addEventListener('pointerup', (e) => {
+    if (!heroSwipe) return;
+    const dx = e.clientX - heroSwipe.x, dy = e.clientY - heroSwipe.y;
+    heroSwipe = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      showHero(state.heroIdx + (dx < 0 ? 1 : -1));
+    }
+  });
+  hero.addEventListener('pointercancel', () => { heroSwipe = null; });
+  hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { state.heroHover = true; clearInterval(heroTimer); } });
+  hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { state.heroHover = false; restartHeroAuto(); } });
+}
+
+function updateHeaderOnScroll() {
+  const h = $('#siteHeader');
+  if (!h) return;
+  h.classList.toggle('solid', window.scrollY > 24);
+}
+
 function bindEvents() {
-  // header edit toggles
-  $('#btnEdit').addEventListener('click', () => setEditMode(!state.editMode));
-  $('#btnEditViewer').addEventListener('click', () => setEditMode(!state.editMode));
-  $('#brandHome').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // header — logo: single click scrolls to top, triple-click quietly opens the admin code modal
+  let logoClicks = 0, logoTimer = 0;
+  $('#brandHome').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    logoClicks += 1;
+    clearTimeout(logoTimer);
+    if (logoClicks >= 3) {
+      logoClicks = 0;
+      openAdminModal();
+      return;
+    }
+    logoTimer = setTimeout(() => { logoClicks = 0; }, 750);
+  });
+  window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+  updateHeaderOnScroll();
+
+  // admin code modal
+  $('#adminForm').addEventListener('submit', (e) => { e.preventDefault(); submitAdminCode(); });
+  $('#adminCancel').addEventListener('click', closeAdminModal);
+  $('#adminModal').addEventListener('click', (e) => { if (e.target === $('#adminModal')) closeAdminModal(); });
+  $('#adminCode').addEventListener('input', () => { const err = $('#adminError'); if (err) err.hidden = true; });
+
+  // hero slider
+  $('#heroPrev').addEventListener('click', () => showHero(state.heroIdx - 1));
+  $('#heroNext').addEventListener('click', () => showHero(state.heroIdx + 1));
+  $('#heroLines').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-hero]');
+    if (b) showHero(Number(b.dataset.hero));
+  });
+  $('#heroPause').addEventListener('click', () => setHeroPaused(!state.heroPaused));
+  attachHeroGestures();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) restartHeroAuto(); });
 
   // filters
   $('#filters').addEventListener('click', (e) => {
+    if (state.editMode && e.target.closest('[data-ek]')) return;
     const b = e.target.closest('.filter-btn');
     if (b) setFilter(b.dataset.cat);
   });
 
-  // open showcase from gallery cards / hero feature / hero CTA (editable text keeps its own click in edit mode)
+  // "START YOUR JOURNEY" jump buttons
   document.addEventListener('click', (e) => {
     if (state.editMode && e.target.closest('[data-ek]')) return;
+    const j = e.target.closest('[data-jump]');
+    if (!j) return;
+    if (j.dataset.filter) setFilter(j.dataset.filter);
+    const target = document.querySelector(j.dataset.jump);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // open showcase from gallery cards / hero CTA / journey / discover (editable text keeps its own click in edit mode)
+  document.addEventListener('click', (e) => {
+    if (state.editMode && e.target.closest('[data-ek]')) return;
+    const herOpen = e.target.closest('[data-her-open]');
+    if (herOpen) { e.preventDefault(); openHeritage(herOpen.dataset.herOpen); return; }
+    const lb = e.target.closest('[data-lightbox]');
+    if (lb) { e.preventDefault(); openLightboxFor(lb.dataset.lightbox); return; }
     const open = e.target.closest('[data-open]');
     if (!open) return;
     e.preventDefault();
     openShowcase(open.dataset.open);
+  });
+
+  // heritage 2024 showcase modal
+  $('#herClose').addEventListener('click', closeHeritage);
+  $('#herPrev').addEventListener('click', () => stepHeritage(-1));
+  $('#herNext').addEventListener('click', () => stepHeritage(1));
+  $('#herViewSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-her-view]');
+    if (b) setHerView(b.dataset.herView);
+  });
+  $('#herLines').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-her-jump]');
+    if (!b) return;
+    state.herIdx = Number(b.dataset.herJump);
+    state.herView = 'front';
+    showHeritage();
+  });
+  $('#herZoom').addEventListener('click', () => openHeritageLightbox());
+  $('#herSave').addEventListener('click', () => saveHeritagePhoto());
+  attachHeritageGestures();
+
+  // BTO step breadcrumb ("01 트림 … 05 패키지")
+  document.addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]');
+    if (!step) return;
+    const target = document.getElementById(step.dataset.step);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveStep(step.dataset.step);
   });
 
   // showcase top bar
@@ -1425,9 +1776,6 @@ function bindEvents() {
   // save buttons
   $('#scSaveFront').addEventListener('click', () => savePhoto('front'));
   $('#scSaveRear').addEventListener('click', () => savePhoto('rear'));
-
-  // tabs
-  $$('.sc-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
   // configurator delegated clicks
   const side = $('#scSide');
@@ -1451,20 +1799,6 @@ function bindEvents() {
     }
     const pk = e.target.closest('[data-pkg]');
     if (pk) { togglePackage(pk.dataset.pkg); return; }
-    const step = e.target.closest('#cfgSteps [data-step]');
-    if (step) {
-      const target = document.getElementById(step.dataset.step);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      $$('#cfgSteps button').forEach((b) => b.classList.toggle('on', b === step));
-      return;
-    }
-    const sw = e.target.closest('#swatches .swatch');
-    if (sw) {
-      const cfg = cfgFor(currentCar().slug); const p = cfg && cfg.paints.find((x) => x.id === sw.dataset.pid);
-      if (p && isLocked(p, selFor(currentCar().slug).trim)) { showToast(`${trimNameAt(cfg, p.minTrim)} 전용 컬러입니다`); return; }
-      selectPaint(sw.dataset.pid);
-      return;
-    }
   });
 
   $('#btnQuote').addEventListener('click', openQuote);
@@ -1480,34 +1814,6 @@ function bindEvents() {
   $('#qmCopy').addEventListener('click', copyQuote);
   $('#qmSave').addEventListener('click', saveQuoteJson);
 
-  // 3D controls (work once the viewer is loaded)
-  $('#btnRetry').addEventListener('click', () => {
-    const c = currentCar();
-    if (!c) return;
-    if (viewer) { showLoading(c); window.__VIEWER_READY__ = false; viewer.open(effectiveViewerCar(c)); }
-    else ensureViewer3D().then((v) => { if (v) { v.resize(); showLoading(c); v.open(effectiveViewerCar(c)); } });
-  });
-  $('#presets').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-view]');
-    if (!b || !viewer) return;
-    viewer.setView(b.dataset.view);
-    markPreset(b.dataset.view);
-    $('#vHint').classList.remove('show');
-  });
-  $('#btnSpin').addEventListener('click', () => {
-    if (!viewer) return;
-    const on = !viewer.isAutoRotate();
-    viewer.setAutoRotate(on);
-    $('#btnSpin').classList.toggle('on', on);
-    $('#btnSpin').setAttribute('aria-pressed', String(on));
-  });
-  $('#btnLight').addEventListener('click', () => {
-    if (!viewer) return;
-    const next = viewer.getStage() === 'studio' ? 'mood' : 'studio';
-    viewer.setStage(next);
-    setLightUI();
-  });
-
   // lightbox
   $('#lbClose').addEventListener('click', closeLightbox);
   $('#lbZoom').addEventListener('click', () => toggleLightboxZoom(null));
@@ -1518,9 +1824,15 @@ function bindEvents() {
     else if (e.target === view) { closeLightbox(); }
   });
 
-  // edit toolbar
+  // edit toolbar (visible only while admin edit mode is unlocked)
   $('#btnCopyJson').addEventListener('click', copyJson);
   $('#btnDownloadJson').addEventListener('click', downloadJson);
+  $('#btnLockAdmin').addEventListener('click', lockAdmin);
+  $('#editImportFile').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) handleImportFile(f);
+    e.target.value = '';
+  });
   $('#btnResetEdits').addEventListener('click', () => {
     const btn = $('#btnResetEdits');
     if (!resetArmed) {
@@ -1557,6 +1869,11 @@ function bindEvents() {
       if (e.key === 'Escape') { el.blur(); return; }
     }
     if (e.defaultPrevented) return;
+    // admin code modal takes priority
+    if (!$('#adminModal').hidden) {
+      if (e.key === 'Escape') closeAdminModal();
+      return;
+    }
     const sheet = $('#copySheet');
     if (sheet && !sheet.hidden) {
       if (e.key === 'Escape') sheet.hidden = true;
@@ -1571,6 +1888,13 @@ function bindEvents() {
         if ($('#lbView').classList.contains('zoomed')) toggleLightboxZoom(null);
         else closeLightbox();
       }
+      return;
+    }
+    // heritage 2024 showcase modal
+    if (!$('#heritageModal').hidden) {
+      if (e.key === 'Escape') closeHeritage();
+      else if (e.key === 'ArrowLeft' && !isEditingTarget(e.target)) stepHeritage(-1);
+      else if (e.key === 'ArrowRight' && !isEditingTarget(e.target)) stepHeritage(1);
       return;
     }
     if ($('#showcase').hidden) return;
@@ -1593,22 +1917,19 @@ function bindEvents() {
     if (el.closest('#grid')) {
       clearTimeout(gridRerenderTimer);
       gridRerenderTimer = setTimeout(() => { renderFilters(); renderGrid(); }, 260);
+    } else if (el.closest('#heritageGrid')) {
+      clearTimeout(gridRerenderTimer);
+      gridRerenderTimer = setTimeout(() => { renderHeritage(); }, 260);
+    } else if (el.closest('#filters')) {
+      clearTimeout(gridRerenderTimer);
+      gridRerenderTimer = setTimeout(() => { renderFilters(); }, 260);
+    } else if (el.closest('#discoverGrid')) {
+      clearTimeout(gridRerenderTimer);
+      gridRerenderTimer = setTimeout(() => { renderDiscover(); }, 260);
     }
   });
 
-  // header height → CSS var (sticky filter bar sits right below)
-  const setHeaderVar = () => {
-    const h = $('#siteHeader').offsetHeight || 64;
-    document.documentElement.style.setProperty('--header-h', h + 'px');
-  };
-  setHeaderVar();
-  window.addEventListener('resize', setHeaderVar);
-  window.addEventListener('orientationchange', () => setTimeout(setHeaderVar, 150));
-
-  const onResize = () => {
-    fitCanvas();
-    if (viewer && state.tab === '3d') { try { viewer.resize(); } catch (e) {} }
-  };
+  const onResize = () => { fitCanvas(); };
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', () => setTimeout(onResize, 180));
 
@@ -1616,6 +1937,11 @@ function bindEvents() {
 }
 
 /* ------------------------------------------------------------------ boot */
+function reRenderAll() {
+  renderBrand(); renderFilters(); renderGrid(); renderDiscover(); renderHeritage();
+  initHero();
+}
+
 async function boot() {
   bindEvents();
   try {
@@ -1635,14 +1961,19 @@ async function boot() {
       state.overrides = {
         brand: (ov.brand && typeof ov.brand === 'object') ? ov.brand : {},
         cars: (ov.cars && typeof ov.cars === 'object') ? ov.cars : {},
+        cats: (ov.cats && typeof ov.cats === 'object') ? ov.cats : {},
+        her: (ov.her && typeof ov.her === 'object') ? ov.her : {},
       };
     }
-    state.brand = { ...data.brand, ...state.overrides.brand };
-    state.cars = data.cars.map((c) => ({ ...c, ...(state.overrides.cars[c.slug] || {}) }));
+    applyOverridesToState();
     loadCfgStore();
     state.loaded = true;
+    captureBrandDefaults();
     reRenderAll();
     applyEditable();
+    restartHeroAuto();
+    // restore admin edit mode for the same browser session only
+    try { if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') setEditMode(true); } catch (e) {}
     window.__SHOWROOM_LOADED__ = true;
     window.__CFG_LOADED__ = true;
   } catch (err) {
@@ -1658,17 +1989,28 @@ window.__SHOWROOM__ = {
   close: () => closeShowcase(),
   next: () => stepCar(1),
   prev: () => stepCar(-1),
-  setEdit: (on) => setEditMode(on),
   isEditing: () => state.editMode,
   setFilter: (cat) => setFilter(cat),
+  filterNow: () => state.filter,
   resetEdits: () => doReset(),
   exportData: () => exportData(),
+  importData: (obj) => importData(obj),
   cars: () => state.cars.map((c) => ({ slug: c.slug, name: c.name, category: c.category, year: c.year, thumbPath: c.thumbPath, photoFront: c.photoFront, photoRear: c.photoRear })),
-  viewer: () => viewer,
-  setTab: (tab) => setTab(tab),
   setView: (v) => setPhotoView(v),
   openLightbox: () => openLightbox(),
+  openLightboxFor: (slug) => openLightboxFor(slug),
   closeLightbox: () => closeLightbox(),
+  // hero slider
+  hero: () => ({ idx: state.heroIdx, total: heroCars().length, paused: state.heroPaused, slug: heroCars()[state.heroIdx] ? heroCars()[state.heroIdx].slug : null }),
+  showHero: (i) => showHero(i),
+  pauseHero: (p) => setHeroPaused(p),
+  // heritage 2024 archive (photos only)
+  heritage: () => state.heritage.map((h) => ({ slug: h.slug, name: h.name, tag: h.tag, date: h.date, desc: h.desc, photoFront: h.photoFront, photoRear: h.photoRear })),
+  openHeritage: (slug) => openHeritage(slug),
+  closeHeritage: () => closeHeritage(),
+  heritageState: () => ({ open: !$('#heritageModal').hidden, idx: state.herIdx, view: state.herView, slug: currentHeritage() ? currentHeritage().slug : null }),
+  setHerView: (v) => setHerView(v),
+  stepHeritage: (d) => stepHeritage(d),
   // configurator API
   cfg: (slug) => cfgFor(slug || (currentCar() ? currentCar().slug : '')),
   selection: (slug) => { const c = slug ? effectiveCar(slug) : currentCar(); if (!c) return null; const cfg = cfgFor(c.slug); if (!cfg) return null; const sel = selFor(c.slug); reconcileSel(cfg, sel); const q = calcQuote(c, cfg, sel); return { ...sel, packages: [...sel.packages], quote: q, tax: taxInfo(c, cfg, q.total), finance: financeCalc(q.total, state.quote.down, state.quote.months), quoteOpt: { ...state.quote } }; },
@@ -1700,10 +2042,10 @@ window.__SHOWROOM__ = {
   getState: () => ({
     loaded: state.loaded, filter: state.filter, editMode: state.editMode,
     showcaseOpen: !$('#showcase').hidden, slug: currentCar() ? currentCar().slug : null,
-    index: state.idx, tab: state.tab, view: state.view,
+    index: state.idx, view: state.view, heroIdx: state.heroIdx, heroPaused: state.heroPaused,
+    heritageOpen: !$('#heritageModal').hidden, herIdx: state.herIdx, herView: state.herView,
     lightbox: state.lightbox, toast: lastToast, quoteOpen: state.quoteOpen,
     lastChanged: state.lastChanged, photoUrl: shownPhotoUrl,
-    viewer3d: viewer ? viewer.getState() : null,
   }),
 };
 

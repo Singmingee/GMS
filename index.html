@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="GMS GLOBAL 내 차 만들기 — 19대 스튜디오 화보와 컬러·휠·트림 변형 화보, 3D 베이스 뷰어로 트림·컬러·옵션을 고르고 실시간 견적까지 확인하는 컨피규레이터.">
+<meta name="description" content="GMS GLOBAL 공식 쇼룸 — 19대 스튜디오 화보 라인업과 내 차 만들기(Build &amp; Price). 트림·외장 컬러·파워트레인·휠·내장·패키지를 고르면 실사 화보가 바뀌고 견적이 바로 계산됩니다.">
 <title>GMS GLOBAL · 내 차 만들기 — Build &amp; Price</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Cg fill='%23f2f1ed' transform='translate(12.96 14) scale(0.04)'%3E%3Cpath d='M0 0h952v100H100v200h852v100H0z'/%3E%3Cpath d='M0 500h952v400H0V800h852V600H0z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Cg fill='%23f2f1ed' transform='translate(12.96 14) scale(0.04)'%3E%3Cpath d='M0 0h952v100H100v200h852v100H0z'/%3E%3Cpath d='M0 500h952v400H0V800h852V600H0z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
 
 <header class="site-header" id="siteHeader">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a class="brand" href="#" id="brandHome" aria-label="GMS GLOBAL 홈">
       <svg class="brand-lockup" viewBox="0 0 785.86 186.3" fill="currentColor" aria-hidden="true"><g transform="scale(0.207)"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></g><g transform="translate(279.36 44.95)"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></g></svg>
       <span class="brand-text">
@@ -22,83 +22,199 @@
         <span class="eyebrow" data-ek="brand.subtitle">BUILD &amp; PRICE · 19 CARS</span>
       </span>
     </a>
-    <button id="btnEdit" class="pill edit-toggle" type="button" aria-pressed="false">편집 모드</button>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="#models" class="gnb-link" data-ek="brand.navModel">모델</a>
+      <button type="button" class="gnb-link" data-open="safte" data-ek="brand.navQuote">견적/구매</button>
+      <a href="#lineup" class="gnb-link" data-ek="brand.navLineup">라인업</a>
+      <a href="#heritage" class="gnb-link" data-ek="brand.navHeritage">헤리티지</a>
+    </nav>
+    <span class="header-note" aria-hidden="true">BUILD &amp; PRICE</span>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">GMS GLOBAL · 내 차 만들기 · BUILD &amp; PRICE</p>
-        <h1 class="hero-slogan" data-ek="brand.slogan">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</h1>
-        <p class="hero-sub">트림과 외장 컬러, 파워트레인, 옵션 패키지를 고르면 <b>스튜디오 화보가 바로 바뀌고</b> 견적이 바로 계산됩니다. 필요할 때만 3D 베이스 뷰어를 불러옵니다.</p>
-        <div class="hero-stats" aria-hidden="true">
-          <span><b>19</b>CARS</span>
-          <span><b>4</b>TRIMS</span>
-          <span><b>471</b>STUDIO RENDERS</span>
-          <span><b>0</b>EXTERNAL CDN</span>
-        </div>
-        <div class="hero-cta">
-          <button class="pill primary hero-cta-btn" type="button" data-open="safte">내 차 만들기 <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-          <span class="hero-cta-note">GMS SAFTE · 4,190만 원부터</span>
-        </div>
+  <!-- ================= FULL-BLEED EDITORIAL HERO ================= -->
+  <section class="hero" id="hero" aria-label="주요 모델 쇼케이스">
+    <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow" id="heroEyebrow">GMS GLOBAL</p>
+      <h1 class="hero-name" id="heroName" data-ek="car.safte.name">SAFTE</h1>
+      <p class="hero-sub" id="heroSub" data-ek="car.safte.quote">GMS의 각을 처음 그린 SUV.</p>
+      <div class="hero-meta">
+        <span class="hero-price" id="heroPrice">4,190만 원부터</span>
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span class="hero-cat" id="heroCat">SUV</span>
       </div>
-      <button class="hero-feature" type="button" data-open="safte" aria-label="GMS SAFTE 내 차 만들기 열기">
-        <img src="photos/safte_front.webp" alt="GMS SAFTE 스튜디오 화보" width="1344" height="756" fetchpriority="high" decoding="async">
-        <span class="hero-feature-tag"><i>FEATURED</i> GMS SAFTE</span>
-        <span class="hero-feature-cta">내 차 만들기 <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <button class="hero-cta" id="heroCta" type="button" data-open="safte"><span data-ek="brand.ctaBuild">내 차 만들기</span> <span class="chev" aria-hidden="true">›</span></button>
+    </div>
+    <div class="hero-pager">
+      <button class="hero-arrow" id="heroPrev" type="button" aria-label="이전 모델">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M14.5 5L7.5 12l7 7"/></svg>
       </button>
+      <div class="hero-lines" id="heroLines" role="tablist" aria-label="히어로 슬라이드"></div>
+      <button class="hero-arrow" id="heroNext" type="button" aria-label="다음 모델">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M9.5 5L16.5 12l-7 7"/></svg>
+      </button>
+      <button class="hero-pause" id="heroPause" type="button" aria-label="자동 재생 일시정지" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14"/><rect x="14" y="5" width="3.5" height="14"/></svg>
+      </button>
+      <span class="hero-count" id="heroCount">01 / 04</span>
     </div>
   </section>
 
-  <section class="gallery container" aria-label="차량 갤러리">
-    <div class="filter-bar" id="filterBar">
-      <nav id="filters" class="filters" role="tablist" aria-label="카테고리 필터"></nav>
-      <div class="filter-count" id="filterCount">19대 표시 중</div>
+  <!-- ================= BRAND SLOGAN LINE ================= -->
+  <section class="brand-line" aria-label="브랜드 문구">
+    <div class="container">
+      <p class="brand-slogan" data-ek="brand.slogan">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</p>
     </div>
-    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- ================= OUR MODELS ================= -->
+  <section class="models" id="models" aria-label="GMS GLOBAL 라인업">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="sec-title" data-ek="brand.secModelsTitle">OUR MODELS</h2>
+        <p class="sec-lead" data-ek="brand.secModelsLead">GMS GLOBAL이 제안하는 19대의 컨셉 모델. 세단부터 SUV, 전기, 스페셜 에디션까지 — 당신의 일상에 맞는 모델을 찾아보세요.</p>
+      </header>
+      <div class="filter-bar" id="filterBar">
+        <nav id="filters" class="filters" role="tablist" aria-label="모델 분류"></nav>
+        <div class="filter-count" id="filterCount">19대 표시 중</div>
+      </div>
+      <div id="grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= START YOUR JOURNEY ================= -->
+  <section class="journey" id="journey" aria-label="시작하기">
+    <div class="container">
+      <h2 class="sec-title center" data-ek="brand.journeyTitle">START YOUR JOURNEY</h2>
+      <p class="sec-lead center" data-ek="brand.journeyLead">GMS GLOBAL과 함께하는 럭셔리의 경험을 지금 시작해 보세요.</p>
+      <div class="journey-grid">
+        <button class="journey-btn" type="button" data-open="safte">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 20h16M6 16l4-9 4 6 2-3 2 6z"/></svg>
+          <span data-ek="brand.journey1">견적 내기</span>
+        </button>
+        <button class="journey-btn" type="button" data-jump="#models" data-filter="전체">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11"/><path d="M3.5 12h17M7 20h10"/></svg>
+          <span data-ek="brand.journey2">라인업 보기</span>
+        </button>
+        <button class="journey-btn" type="button" data-jump="#models" data-filter="전기">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M13 3L5 13.5h5.5L9 21l8-10.5h-5.5z"/></svg>
+          <span data-ek="brand.journey3">전기 라인업</span>
+        </button>
+        <button class="journey-btn" type="button" data-jump="#models" data-filter="스페셜">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 17l-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/></svg>
+          <span data-ek="brand.journey4">스페셜 모델</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DISCOVER GMS MORE ================= -->
+  <section class="discover" id="lineup" aria-label="추천 모델">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="sec-title" data-ek="brand.discoverTitle">DISCOVER GMS MORE</h2>
+        <p class="sec-lead" data-ek="brand.discoverLead">라이프스타일에 맞는 다양한 모델을 확인해 보세요.</p>
+      </header>
+      <div class="discover-grid" id="discoverGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= HERITAGE · 2024 ARCHIVE ================= -->
+  <section class="heritage" id="heritage" aria-label="헤리티지 2024 아카이브">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="sec-title" data-ek="brand.herTitle">HERITAGE</h2>
+        <p class="sec-lead" data-ek="brand.herLead">2024년 5월, GMS GLOBAL의 첫 스케치. 현재의 19대 라인업이 시작된 초기 드로잉을 아카이브로 남깁니다.</p>
+      </header>
+      <div class="heritage-grid" id="heritageGrid"></div>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span class="lockup footer-lockup" role="img" aria-label="GMS GLOBAL">
-      <svg class="footer-logo" viewBox="0 0 785.86 186.3" fill="currentColor" aria-hidden="true"><g transform="scale(0.207)"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></g><g transform="translate(279.36 44.95)"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></g></svg>
-    </span>
-    <p class="footer-quote" data-ek="brand.footerQuote">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</p>
-    <p class="footer-note">본 쇼룸과 내 차 만들기는 팬 컨셉 스터디이며 제조사 공식 자료가 아닙니다. 표시된 가격·견적·월 납입금은 모두 예시입니다. 3D 베이스 차량과 스테이지의 라이선스·크레딧은 <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>를 참고하세요.</p>
-    <p class="footer-copy">© GMS GLOBAL BUILD &amp; PRICE · Three.js r160 (local, zero CDN)</p>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="lockup footer-lockup" role="img" aria-label="GMS GLOBAL">
+          <svg class="footer-logo" viewBox="0 0 785.86 186.3" fill="currentColor" aria-hidden="true"><g transform="scale(0.207)"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></g><g transform="translate(279.36 44.95)"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></g></svg>
+        </span>
+        <p class="footer-quote" data-ek="brand.footerQuote">GMS GLOBAL · 앞으로도 GMS와 함께 달려갑시다.</p>
+      </div>
+      <nav class="footer-links" aria-label="푸터 메뉴">
+        <a href="#models" data-ek="brand.navModel">모델</a>
+        <button type="button" data-open="safte" data-ek="brand.navQuote">견적/구매</button>
+        <a href="#lineup" data-ek="brand.navLineup">라인업</a>
+        <a href="#heritage" data-ek="brand.navHeritage">헤리티지</a>
+        <a href="#journey" data-ek="brand.footerJourney">시작하기</a>
+        <a href="./CREDITS.md" target="_blank" rel="noopener" data-ek="brand.footerCredits">크레딧</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-note" data-ek="brand.footerNote">본 쇼룸과 내 차 만들기는 팬 컨셉 스터디이며 제조사 공식 자료가 아닙니다. 표시된 가격·견적·월 납입금은 모두 예시입니다. 화보·에셋 크레딧은 <a href="./CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a>를 참고하세요.</p>
+      <p class="footer-copy" data-ek="brand.footerCopy">© GMS GLOBAL · BUILD &amp; PRICE · 19 MODELS · 471 STUDIO RENDERS</p>
+    </div>
   </div>
 </footer>
 
-<!-- edit toolbar (floating, shown only in edit mode) -->
-<div id="editBar" class="edit-bar" role="toolbar" aria-label="편집 도구" hidden>
-  <span class="edit-hint">점선 항목을 클릭해 바로 수정 · 자동 저장</span>
+<!-- edit toolbar (floating, shown ONLY while admin edit mode is unlocked) -->
+<div id="editBar" class="edit-bar" role="toolbar" aria-label="관리자 편집 도구" hidden>
+  <span class="edit-hint">관리자 편집 모드 · 점선 항목을 클릭해 수정 · 자동 저장</span>
   <div class="edit-actions">
     <button id="btnCopyJson" class="pill" type="button">JSON 복사</button>
-    <button id="btnDownloadJson" class="pill" type="button">cars.json 다운로드</button>
+    <button id="btnDownloadJson" class="pill" type="button">JSON 저장</button>
+    <label class="pill edit-file" for="editImportFile">JSON 불러오기</label>
+    <input id="editImportFile" class="visually-hidden" type="file" accept="application/json,.json">
     <button id="btnResetEdits" class="pill danger" type="button">초기화</button>
+    <button id="btnLockAdmin" class="pill" type="button">잠금</button>
   </div>
+</div>
+
+<!-- admin code modal (triple-click the GMS logo) -->
+<div id="adminModal" class="admin-modal" hidden role="dialog" aria-modal="true" aria-label="관리자 코드">
+  <form class="am-card" id="adminForm" autocomplete="off">
+    <span class="am-kicker">ADMIN ACCESS</span>
+    <h3>관리자 코드</h3>
+    <p class="am-desc">편집 모드를 열려면 관리자 코드를 입력하세요.</p>
+    <input id="adminCode" class="am-input" type="password" autocomplete="off" spellcheck="false" placeholder="관리자 코드" aria-label="관리자 코드">
+    <p id="adminError" class="am-error" role="alert" hidden>코드가 일치하지 않습니다.</p>
+    <div class="am-actions">
+      <button type="button" id="adminCancel" class="pill">취소</button>
+      <button type="submit" id="adminSubmit" class="pill primary">확인</button>
+    </div>
+  </form>
 </div>
 
 <!-- showcase / build & price modal -->
 <section id="showcase" class="showcase" hidden aria-hidden="true" aria-label="내 차 만들기">
   <div class="sc-main" id="scMain">
     <header class="sc-top">
-      <button id="scClose" class="icon-btn" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <div class="sc-top-mid">
+      <div class="sc-top-left">
+        <span class="v-brand" aria-hidden="true"><svg class="v-mark" viewBox="0 0 952 900" fill="currentColor"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></svg><svg class="v-word" viewBox="0 0 506.5 96.4" fill="currentColor"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></svg></span>
         <span class="sc-index" id="scIndex">01 / 19</span>
-        <span class="v-brand"><svg class="v-mark" viewBox="0 0 952 900" fill="currentColor" aria-hidden="true"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></svg><svg class="v-word" viewBox="0 0 506.5 96.4" fill="currentColor" aria-hidden="true"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></svg><span class="v-brand-txt">BUILD &amp; PRICE</span></span>
       </div>
+      <nav class="bto-nav" id="btoNav" aria-label="내 차 만들기 단계">
+        <button type="button" class="on" data-step="secTrim"><i>01</i>트림</button>
+        <span class="bto-sep" aria-hidden="true">›</span>
+        <button type="button" data-step="secPaint"><i>02</i>외장 컬러</button>
+        <span class="bto-sep" aria-hidden="true">›</span>
+        <button type="button" data-step="secSpec"><i>03</i>파워트레인</button>
+        <span class="bto-sep" aria-hidden="true">›</span>
+        <button type="button" data-step="secWheel"><i>04</i>휠 · 내장</button>
+        <span class="bto-sep" aria-hidden="true">›</span>
+        <button type="button" data-step="secOptions"><i>05</i>패키지</button>
+      </nav>
       <div class="sc-nav">
-        <button id="scPrev" class="icon-btn" type="button" aria-label="이전 차량">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        <button id="scPrev" class="circle-btn" type="button" aria-label="이전 차량">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M14.5 5L7.5 12l7 7"/></svg>
         </button>
-        <button id="scNext" class="icon-btn" type="button" aria-label="다음 차량">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+        <button id="scNext" class="circle-btn" type="button" aria-label="다음 차량">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9.5 5L16.5 12l-7 7"/></svg>
+        </button>
+        <button id="scClose" class="circle-btn" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
         </button>
       </div>
     </header>
@@ -121,7 +237,7 @@
       </div>
 
       <button class="zoom-btn" id="scZoom" type="button" aria-label="화보 크게 보기">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
         <span>크게 보기</span>
       </button>
 
@@ -133,38 +249,14 @@
           <button class="seg-btn" type="button" data-photo-view="rear" aria-pressed="false">뒤 3/4</button>
         </div>
         <div class="sc-save">
-          <button id="scSaveFront" class="pill save-btn" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 앞 화보 저장</button>
-          <button id="scSaveRear" class="pill save-btn" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 뒤 화보 저장</button>
+          <button id="scSaveFront" class="text-link" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 앞 화보 저장</button>
+          <button id="scSaveRear" class="text-link" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> 뒤 화보 저장</button>
         </div>
-      </div>
-    </div>
-
-    <!-- lazy 3D base viewer stage -->
-    <div id="stage" class="stage" hidden>
-      <img id="stagePoster" class="stage-poster" alt="" aria-hidden="true">
-      <canvas id="gl" tabindex="0" aria-label="차량 360° 3D 베이스 뷰어"></canvas>
-      <div class="vignette"></div>
-      <div id="vHint" class="v-hint">드래그로 회전 · 핀치/휠로 확대 · 두 번 탭하면 리셋</div>
-      <div id="vLoading" class="v-loading">
-        <svg class="gms-mark" viewBox="0 0 952 900" fill="currentColor" aria-hidden="true"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></svg>
-        <div class="lt" id="vLoadingName">GMS · SAFTE</div>
-        <div class="bar"><i id="vLoadBar"></i></div>
-        <div class="msg" id="vLoadMsg">3D 모델 불러오는 중…</div>
-      </div>
-      <div id="vError" class="v-error" hidden>
-        <b>3D 베이스를 불러오지 못했어요</b>
-        <span id="vErrMsg"></span>
-        <button id="btnRetry" class="pill primary" type="button">다시 시도</button>
       </div>
     </div>
   </div>
 
   <aside class="sc-side" id="scSide" aria-label="내 차 만들기 옵션과 견적">
-    <div class="sc-tabs" role="tablist" aria-label="보기 모드">
-      <button class="sc-tab on" type="button" role="tab" data-tab="photo" aria-selected="true">스튜디오 화보<small>PHOTO</small></button>
-      <button class="sc-tab" type="button" role="tab" data-tab="3d" aria-selected="false">3D 베이스 뷰어<small>GLB</small></button>
-    </div>
-
     <div class="side-scroll" id="sideScroll">
       <div class="side-head">
         <div class="side-kicker" id="vSegment">GMS GLOBAL · BUILD &amp; PRICE</div>
@@ -185,16 +277,8 @@
         </div>
       </div>
 
-      <!-- ============ CONFIGURATOR (photo tab) ============ -->
+      <!-- ============ CONFIGURATOR ============ -->
       <div id="cfgWrap">
-        <nav class="cfg-steps" id="cfgSteps" aria-label="단계 바로가기">
-          <button type="button" data-step="secTrim" class="on">트림</button>
-          <button type="button" data-step="secPaint">컬러</button>
-          <button type="button" data-step="secSpec">파워트레인</button>
-          <button type="button" data-step="secWheel">휠 · 내장</button>
-          <button type="button" data-step="secOptions">옵션</button>
-        </nav>
-
         <section class="cfg-sec" id="secTrim">
           <h3><span class="step-no">01</span> 트림 <small id="trimHint">가격 · 기본 포함 사양</small></h3>
           <div id="trimList" class="trim-list" role="radiogroup" aria-label="트림 선택"></div>
@@ -214,7 +298,7 @@
           <h3><span class="step-no">03</span> 파워트레인 <small>선택에 따라 제원이 바뀝니다</small></h3>
           <div id="powertrainList" class="opt-list"></div>
           <dl class="spec-grid" id="specGrid" aria-live="polite">
-            <div><dt>출력</dt><dd><b id="spPower">—</b><small>ps</small></dd></div>
+            <div><dt>최고 출력</dt><dd><b id="spPower">—</b><small>ps</small></dd></div>
             <div><dt>제로백 0→100</dt><dd><b id="spZero">—</b><small>초</small></dd></div>
             <div><dt>1회 충전 · 연비</dt><dd><b id="spEff">—</b></dd></div>
             <div><dt>구동 방식</dt><dd><b id="spDrive">—</b></dd></div>
@@ -222,14 +306,15 @@
         </section>
 
         <section class="cfg-sec" id="secWheel">
-          <h3><span class="step-no">04</span> 휠</h3>
+          <h3><span class="step-no">04</span> 휠 · 내장</h3>
+          <h4 class="sub-h">휠</h4>
           <div id="wheelList" class="opt-list"></div>
-          <h3 class="sub-h"><span class="step-no">05</span> 내장 테마</h3>
+          <h4 class="sub-h">내장 테마</h4>
           <div id="interiorList" class="int-list"></div>
         </section>
 
         <section class="cfg-sec" id="secOptions">
-          <h3><span class="step-no">06</span> 옵션 패키지 <small>트림에 따라 포함 · 잠금이 바뀝니다</small></h3>
+          <h3><span class="step-no">05</span> 패키지 <small>트림에 따라 포함 · 잠금이 바뀝니다</small></h3>
           <div id="packageList" class="opt-list pkg-list"></div>
         </section>
 
@@ -246,56 +331,16 @@
           <div class="dims-unit">단위 mm</div>
         </details>
       </div>
-
-      <!-- 3D base viewer controls (shown on 3D tab) -->
-      <div id="threePanel" hidden>
-        <section class="side-sec">
-          <h3>바디 컬러 <span class="swatch-name" id="swatchName">컬러</span></h3>
-          <div class="swatches" id="swatches" role="group" aria-label="컬러 스와치"></div>
-          <p class="base-note">컬러를 바꾸면 3D 베이스에도 같은 색이 적용됩니다.</p>
-        </section>
-
-        <section class="side-sec">
-          <h3>카메라</h3>
-          <div class="presets" id="presets" role="group" aria-label="카메라 프리셋">
-            <button class="pill" type="button" data-view="q_front">3/4 앞</button>
-            <button class="pill" type="button" data-view="front">앞</button>
-            <button class="pill" type="button" data-view="rear">뒤</button>
-            <button class="pill" type="button" data-view="side">측면</button>
-            <button class="pill" type="button" data-view="q_rear">3/4 뒤</button>
-            <button class="pill" type="button" data-view="top">하이앵글</button>
-          </div>
-        </section>
-
-        <section class="side-sec">
-          <h3>디스플레이</h3>
-          <div class="toggles">
-            <button class="pill tog" id="btnSpin" type="button" aria-pressed="false"><span class="dot"></span>턴테이블</button>
-            <button class="pill tog" id="btnLight" type="button" aria-pressed="false"><span class="dot"></span><span id="btnLightLabel">조명 · 스튜디오</span></button>
-          </div>
-        </section>
-
-        <p class="base-note">지금 보이는 3D는 임시 <b>베이스 차량</b>이에요. 실제 GMS 전용 <b>.glb</b>를 TRELLIS.2 같은 도구로 만들어 넣으면 이 슬롯에 바로 교체됩니다.</p>
-        <p class="credit-line" id="vCredit"></p>
-        <p class="credit-line" id="vStageCredit"></p>
-        <div class="three-actions">
-          <a id="btnDownload" class="pill primary" href="#" download><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> .glb 다운로드</a>
-        </div>
-      </div>
-
-      <div class="side-actions">
-        <button id="btnEditViewer" class="pill edit-toggle" type="button" aria-pressed="false">편집 모드</button>
-      </div>
     </div>
 
     <!-- sticky live estimate bar -->
     <div class="est-bar" id="estBar">
       <div class="est-info">
-        <span class="est-label">실시간 견적</span>
+        <span class="est-label">예상 견적 금액</span>
         <div class="est-total" id="estTotal">0만 원</div>
         <div class="est-delta" id="estDelta">트림 0</div>
       </div>
-      <button id="btnQuote" class="pill primary est-cta" type="button">견적서 보기 <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button id="btnQuote" class="est-cta" type="button">견적서 보기 <span class="chev" aria-hidden="true">›</span></button>
     </div>
   </aside>
 </section>
@@ -351,6 +396,50 @@
   </div>
 </div>
 
+<!-- heritage 2024 showcase modal (studio photos only — no trims / no configurator / no pricing) -->
+<section id="heritageModal" class="heritage-modal" hidden aria-hidden="true" aria-label="헤리티지 2024 쇼케이스">
+  <header class="hm-top">
+    <div class="hm-top-left">
+      <span class="v-brand" aria-hidden="true"><svg class="v-mark" viewBox="0 0 952 900" fill="currentColor"><path d="M0 0h952v100H100v200h852v100H0z"/><path d="M0 500h952v400H0V800h852V600H0z"/></svg><svg class="v-word" viewBox="0 0 506.5 96.4" fill="currentColor"><path d="M133.9 0H23A23 23 0 0 0 0 23V73.4A23 23 0 0 0 23 96.4H133.9V39.7H63.1V56.7H113.8V79.1H20.1V17.3H133.9Z"/><path transform="translate(174.8 0)" d="M0 0H26.02L80 77.72L133.98 0H160V96.4H139.9V24.85L90.21 96.4H69.79L20.1 24.85V96.4H0Z"/><path transform="translate(375.7 0)" d="M23 0H130.8V17.3H20.1V39.7H107.8A23 23 0 0 1 130.8 62.7V73.4A23 23 0 0 1 107.8 96.4H0V79.1H110.7V56.7H23A23 23 0 0 1 0 33.7V23A23 23 0 0 1 23 0Z"/></svg></span>
+      <span class="hm-kicker">HERITAGE · 2024</span>
+      <span class="sc-index" id="herIndex">01 / 03</span>
+    </div>
+    <div class="sc-nav">
+      <button id="herPrev" class="circle-btn" type="button" aria-label="이전 헤리티지 모델">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M14.5 5L7.5 12l7 7"/></svg>
+      </button>
+      <button id="herNext" class="circle-btn" type="button" aria-label="다음 헤리티지 모델">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9.5 5L16.5 12l-7 7"/></svg>
+      </button>
+      <button id="herClose" class="circle-btn" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="hm-stage" id="herPhotoWrap">
+    <img class="photo-bg" id="herPhotoBg" alt="" aria-hidden="true" draggable="false">
+    <img class="hm-photo" id="herPhoto" alt="헤리티지 스튜디오 화보" width="1344" height="756" draggable="false">
+    <div class="hm-copy">
+      <p class="hm-date" id="herDate" data-ek="her.compote_2024.date">2024.05.08</p>
+      <h2 class="hm-name" id="herName" data-ek="her.compote_2024.name">COMPOTE</h2>
+      <p class="hm-tag" id="herTag" data-ek="her.compote_2024.tag">The first car.</p>
+      <p class="hm-desc" id="herDesc" data-ek="her.compote_2024.desc">2024년 5월 8일, GMS GLOBAL의 첫 번째 스케치. 모든 라인업이 시작된 오리지널 세단.</p>
+    </div>
+    <button class="zoom-btn" id="herZoom" type="button" aria-label="화보 크게 보기">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span>크게 보기</span>
+    </button>
+    <div class="hm-bottom">
+      <div class="seg" role="group" aria-label="화보 방향" id="herViewSeg">
+        <button class="seg-btn on" type="button" data-her-view="front" aria-pressed="true">앞 3/4</button>
+        <button class="seg-btn" type="button" data-her-view="rear" aria-pressed="false">뒤 3/4</button>
+      </div>
+      <button class="text-link" id="herSave" type="button"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> <span>화보 저장</span></button>
+      <div class="hm-lines" id="herLines" role="tablist" aria-label="헤리티지 모델"></div>
+    </div>
+  </div>
+</section>
+
 <!-- fullscreen lightbox -->
 <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="화보 크게 보기">
   <div class="lb-bar">
@@ -368,6 +457,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=7"></script>
+<script type="module" src="./app.js?v=8"></script>
 </body>
 </html>
