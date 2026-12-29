@@ -574,7 +574,10 @@ function updateInfoUI(car) {
   setEk($('#vYear'), 'year', car.year);
   setEk($('#vDesc'), 'description', car.description);
   setEk($('#vQuote'), 'quote', car.quote);
-  $('#vPlate').textContent = car.plateText || `GMS · ${car.name}`;
+  const plateFull = car.plateText || `GMS · ${car.name}`;
+  $('#vPlate').textContent = plateFull.replace(/^GMS\s*·\s*/i, '');
+  const plateChip = document.querySelector('.plate-chip');
+  if (plateChip) plateChip.setAttribute('aria-label', `번호판 ${plateFull}`);
   $('#vSegment').textContent = cfg ? `GMS GLOBAL · ${cfg.segment}` : 'GMS GLOBAL · BUILD & PRICE';
   $('#vFrom').textContent = cfg ? `${wonFull(cfg.fromPrice)}부터` : '';
   const d = car.dims || {};
