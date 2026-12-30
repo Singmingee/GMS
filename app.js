@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 18; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 19; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -593,9 +593,8 @@ function setHeroPaused(paused) {
 
 /* ================================================================== REAL STUDIO PHOTOS · PAINT / WHEEL / TRIM VARIANTS */
 // Zero canvas tinting and zero masks: every exterior pick shows a genuine generative studio photo
-// (original 19 cars: 6 paints + 2 wheels + 2–3 trims per car, 100% covered; new 13 cars: factory front/rear
-// studio photos connected — unpainted paint/wheel/trim combos fall back to the factory photo with a one-line note
-// until the Stage 2 variant matrix fills them in).
+// all 32 cars: 6 paints + 2 wheels + 2–3 trims + 12 paint×wheel combos front & rear — v19 closes the Stage 2
+// matrix so every one of the 32 × 7 × 3 × 2 = 1,344 selections has an exact studio photo (no fallback note).
 
 function loadImage(url) {
   return new Promise((resolve, reject) => {
@@ -647,11 +646,11 @@ function exteriorChanges(car) {
 // { url, exact, shown, changed, note, noteText }
 // Front 3/4 — exact photo priority matrix (deterministic, never depends on click order):
 //   1) exact paint × wheel × trim combo photo (future Waves 2–4: combos key `{paint}__{wheel}__{trim}`)
-//   2) exact paint × wheel combo photo (Wave 1: every paint×wheel pair, 399/399 — combos key `{paint}__{wheel}`, standard trim)
+//   2) exact paint × wheel combo photo (all 32 cars: 6 paints × 2 wheels = 12 combos/car, 384/384 — key `{paint}__{wheel}`)
 //   3) single-axis photo: trim (only when paint=factory and default wheel) / wheel (factory paint) / paint (default wheel)
 //   4) base factory photo
 // Rear 3/4 — synced rear photo priority matrix (deterministic, same selection regardless of click order):
-//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — original 19 cars, 228 combos = 399/399 complete)
+//   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — all 32 cars, 384 combos = 384/384 complete)
 //   2) single-axis rear photo: wheel = default `w1` → `rearPaints[paint]`; paint = `factory` → `rearWheels[wheel]`
 //   3) defensive fallback if a rear combo asset is ever missing: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
 //   4) base factory rear photo (`{slug}_rear.webp`)
@@ -721,7 +720,7 @@ function resolvePhoto(car, view) {
   if (exactTriple) {
     return { url: exactTriple, exact: true, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel, trim: trim.id }, changed, note: false, noteText: '' };
   }
-  // 2) exact paint × wheel combo (Wave 1 — original 19 cars, all 399/399 combinations)
+  // 2) exact paint × wheel combo (all 32 cars, 384/384 combinations)
   const exactCombo = pv.combos[`${sel.paint}__${sel.wheel}`];
   if (exactCombo) {
     return { url: exactCombo, exact: !trimNote.note, shown: { type: 'combo', paint: sel.paint, wheel: sel.wheel }, changed, ...trimNote };
@@ -2438,8 +2437,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=18', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=18', { cache: 'no-store' }),
+      fetch('data/cars.json?v=19', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=19', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
