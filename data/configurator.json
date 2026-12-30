@@ -5650,7 +5650,12 @@
      "w2": "photos/variants/compote_ev_wheel_w2.webp",
      "w3": "photos/variants/compote_ev_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/compote_ev_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/compote_ev_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/compote_ev__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/compote_ev__obsidian__w3.webp",
@@ -5933,7 +5938,12 @@
      "w2": "photos/variants/new10_wheel_w2.webp",
      "w3": "photos/variants/new10_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/new10_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/new10_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/new10__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/new10__obsidian__w3.webp",
@@ -6207,7 +6217,12 @@
      "w2": "photos/variants/g01_wheel_w2.webp",
      "w3": "photos/variants/g01_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/g01_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/g01_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/g01__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/g01__obsidian__w3.webp",
@@ -6490,7 +6505,12 @@
      "w2": "photos/variants/granix_wheel_w2.webp",
      "w3": "photos/variants/granix_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/granix_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/granix_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/granix__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/granix__obsidian__w3.webp",
@@ -6764,7 +6784,12 @@
      "w2": "photos/variants/roadmax_wheel_w2.webp",
      "w3": "photos/variants/roadmax_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/roadmax_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/roadmax_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/roadmax__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/roadmax__obsidian__w3.webp",
@@ -7045,7 +7070,12 @@
      "w2": "photos/variants/elactro4_wheel_w2.webp",
      "w3": "photos/variants/elactro4_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/elactro4_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/elactro4_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/elactro4__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/elactro4__obsidian__w3.webp",
@@ -7328,7 +7358,12 @@
      "w2": "photos/variants/elactro2_wheel_w2.webp",
      "w3": "photos/variants/elactro2_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/elactro2_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/elactro2_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/elactro2__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/elactro2__obsidian__w3.webp",
@@ -7611,7 +7646,12 @@
      "w2": "photos/variants/compote_s_wheel_w2.webp",
      "w3": "photos/variants/compote_s_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/compote_s_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/compote_s_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/compote_s__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/compote_s__obsidian__w3.webp",
@@ -7894,7 +7934,12 @@
      "w2": "photos/variants/axer_wheel_w2.webp",
      "w3": "photos/variants/axer_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/axer_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/axer_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/axer__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/axer__obsidian__w3.webp",
@@ -8180,7 +8225,12 @@
      "w2": "photos/variants/nabaka_wheel_w2.webp",
      "w3": "photos/variants/nabaka_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/nabaka_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/nabaka_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/nabaka__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/nabaka__obsidian__w3.webp",
@@ -8462,7 +8512,12 @@
      "w2": "photos/variants/neverke_wheel_w2.webp",
      "w3": "photos/variants/neverke_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/neverke_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/neverke_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/neverke__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/neverke__obsidian__w3.webp",
@@ -8742,7 +8797,14 @@
      "w2": "photos/variants/speaka_s_wheel_w2.webp",
      "w3": "photos/variants/speaka_s_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "coach_edition": "photos/variants/speaka_s_trim_coach_edition.webp",
+     "signature": "photos/variants/speaka_s_trim_signature.webp"
+    },
+    "trimRears": {
+     "coach_edition": "photos/variants/r/speaka_s_trim_coach_edition_rear.webp",
+     "signature": "photos/variants/r/speaka_s_trim_signature_rear.webp"
+    },
     "combos": {
      "pearl_white__w2": "photos/variants/c/speaka_s__pearl_white__w2.webp",
      "pearl_white__w3": "photos/variants/c/speaka_s__pearl_white__w3.webp",
@@ -9026,7 +9088,12 @@
      "w2": "photos/variants/vento_wheel_w2.webp",
      "w3": "photos/variants/vento_wheel_w3.webp"
     },
-    "trims": {},
+    "trims": {
+     "signature": "photos/variants/vento_trim_signature.webp"
+    },
+    "trimRears": {
+     "signature": "photos/variants/r/vento_trim_signature_rear.webp"
+    },
     "combos": {
      "obsidian__w2": "photos/variants/c/vento__obsidian__w2.webp",
      "obsidian__w3": "photos/variants/c/vento__obsidian__w3.webp",

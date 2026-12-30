@@ -2,7 +2,7 @@
 
 **Live:** https://singmingee.github.io/GMS/
 
-**GMS GLOBAL 32대**의 실사 스튜디오 화보 **1,397장**(공장 64[기존 19대 38 + 신규 13대 26] · 변형 309 · 앞 3/4 컬러×휠 조합 384 · 뒤 3/4 단일 축 256 · 뒤 3/4 컬러×휠 조합 384 — **32대 × 7컬러 × 3휠 앞·뒤 1,344 / 1,344 (100%)**)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
+**GMS GLOBAL 32대**의 실사 스튜디오 화보 **1,425장**(공장 64[기존 19대 38 + 신규 13대 26] · 변형 323 · 앞 3/4 컬러×휠 조합 384 · 뒤 3/4 단일 축 270 · 뒤 3/4 컬러×휠 조합 384 — **32대 × 7컬러 × 3휠 앞·뒤 1,344 / 1,344 (100%)** · v20: 32대 공식 A안 입체 엠블럼 리렌더 54장 + 신규 13대 최상위 트림 전용 화보 28장)과 자동차 공식 홈페이지식 **「내 차 만들기 / Build & Price」 컨피규레이터**입니다.
 제네시스 공식 사이트(홈 · OUR MODELS · Build To Order)의 레이아웃 문법을 참고해 **전면 리디자인(v8)** 했으며, 입체 뷰어와 외부 런타임·모델 파일은 저장소에서 완전히 제거했습니다.
 외부 CDN 의존 0 — 모든 화보·데이터가 저장소 안에서 로컬로 로드됩니다.
 
@@ -30,11 +30,12 @@
 
 ## 🎨 컨피규레이터 데이터 · 실사 화보 변형
 
-- `data/configurator.json` — 32대 트림·컬러·파워트레인·휠·내장·옵션 패키지, 금융 예시(연 4.9%), 취등록세 기준 (v19: 신규 13대 전부 Stage 2 매트릭스(앞·뒤 21/21) 완성 — **32대 전체 1,344 / 1,344 조합 100%**, 폴백 안내 없음)
+- `data/configurator.json` — 32대 트림·컬러·파워트레인·휠·내장·옵션 패키지, 금융 예시(연 4.9%), 취등록세 기준 (v19: 신규 13대 전부 Stage 2 매트릭스(앞·뒤 21/21) 완성 — **32대 전체 1,344 / 1,344 조합 100%**, 폴백 안내 없음 · v20: 공식 A안 엠블럼 리렌더 54장 + 신규 13대 SIGNATURE 26장 · SPEAKA S COACH EDITION 2장 트림 전용 화보)
 - 차량마다 `photoVariants` 맵:
   - `paints`: `photos/variants/{slug}_paint_{paint_id}.webp` — 공장 기본 컬러 제외 6종 (32대 전체 = 192장)
   - `wheels`: `photos/variants/{slug}_wheel_{wheel_id}.webp` — 기본 `w1` 제외 2종 (32대 전체 = 64장)
-  - `trims`: `photos/variants/{slug}_trim_{trim_id}.webp` — 상위 트림
+  - `trims`: `photos/variants/{slug}_trim_{trim_id}.webp` — 상위 트림 앞 3/4 화보 (기존 19대 상위 트림 + v20 신규 13대 SIGNATURE [SPEAKA S는 COACH EDITION 추가])
+  - `trimRears`: `photos/variants/r/{slug}_trim_{trim_id}_rear.webp` — 상위 트림 **뒤 3/4** 화보 (v20 신규 13대 SIGNATURE · SPEAKA S COACH EDITION)
   - `combos`: `photos/variants/c/{slug}__{paint}__{wheel}.webp` — **앞 3/4 컬러 × 휠 조합 384장** (32대 × 12조합 = 384/384 = 32대 7컬러 × 3휠 앞 3/4 672/672 완성)
   - `rearPaints`: `photos/variants/r/{slug}_paint_{paint_id}.webp` — **뒤 3/4** 공장 기본 컬러 제외 6종 (32대 전체 = 192장)
   - `rearWheels`: `photos/variants/r/{slug}_wheel_{wheel_id}.webp` — **뒤 3/4** 기본 `w1` 제외 2종 (32대 전체 = 64장)
@@ -48,7 +49,8 @@
   1. `rearCombos["{paint}__{wheel}"]` — 정확한 컬러 × 휠 뒤 3/4 조합 화보 (32대 384/384 완성)
   2. 단일 축 — 기본 휠(`w1`)이면 `rearPaints[paint]`, 공장 컬러(`factory`)이면 `rearWheels[wheel]`
   3. 방어용 폴백 — 조합 화보가 없는 경우에만 `rearPaints[paint]` + `뒤 3/4 휠 조합 화보 준비 중 · 컬러 적용됨` 안내 (v19: 32대 전부 조합 화보 보유로 미사용)
-  4. 공장 기본 뒤 3/4 화보 (`{slug}_rear.webp`) — 트림만 바뀐 경우에만 `뒤 3/4 화보는 기본 외관 기준입니다` 안내
+  4. 트림 전용 뒤 3/4 화보 `trimRears[trim]` (공장 컬러 · 기본 휠일 때) — v20 신규 13대 SIGNATURE · SPEAKA S COACH EDITION
+  5. 공장 기본 뒤 3/4 화보 (`{slug}_rear.webp`) — `trimRears`가 없는 트림만 바뀐 경우에만 `뒤 3/4 화보는 기본 외관 기준입니다` 안내
 - 모든 가격·견적·월 납입금은 예시입니다.
 
 ---
@@ -56,7 +58,7 @@
 ## 🖼 화보 · 데이터 소스
 
 - `photos/{slug}_front.webp` · `photos/{slug}_rear.webp` — 공장 화보 64장 (1344×756 WebP · 기존 19대 38 + 신규 13대 26)
-- `photos/variants/*.webp` — 변형 화보 309장 · `photos/variants/c/*.webp` — 앞 3/4 컬러 × 휠 조합 384장 · `photos/variants/r/*.webp` — 뒤 3/4 단일 축 256장 · `photos/variants/rc/*.webp` — 뒤 3/4 컬러 × 휠 조합 384장
+- `photos/variants/*.webp` — 변형 화보 323장 · `photos/variants/c/*.webp` — 앞 3/4 컬러 × 휠 조합 384장 · `photos/variants/r/*.webp` — 뒤 3/4 단일 축 270장 · `photos/variants/rc/*.webp` — 뒤 3/4 컬러 × 휠 조합 384장
 - `photos/heritage/{compote_2024|saftiy_2024|smalter_2024}_{front|rear}.webp` — 헤리티지 2024 화보 6장 (1344×756 WebP)
 - `photos/*.jpg` — 저장용 공장 JPEG (1344×756)
 - `thumbs/{slug}.jpg` — 갤러리 썸네일 640×360 (사용 안 함 · 보존)
@@ -83,7 +85,7 @@ GMS/
 ├── app.js                히어로 슬라이더 · 필터 · 컨피규레이터 · 견적 · 헤리티지 · 숨김 관리자/편집
 ├── data/cars.json        차량 32대 + 브랜드 + categories + heritage
 ├── data/configurator.json 컨피규레이터 데이터 (트림·컬러·휠·옵션·photoVariants)
-├── photos/               공장 화보 64 · JPEG 저장본 · variants/ 309 · variants/c/ 384 · variants/r/ 256 · variants/rc/ 384 · heritage/ 6
+├── photos/               공장 화보 64 · JPEG 저장본 · variants/ 323 · variants/c/ 384 · variants/r/ 270 · variants/rc/ 384 · heritage/ 6
 ├── thumbs/               썸네일 32 (보존)
 ├── CREDITS.md            화보·브랜딩·라이선스
 └── README.md
@@ -106,7 +108,7 @@ python3 -m http.server 8000
 
 1. 화보 2장을 `photos/{slug}_front.webp` · `photos/{slug}_rear.webp`로 넣습니다.
 2. `data/cars.json`의 `cars` 배열에 항목 추가 (`slug`, `name`, `badge`, `category`, `year`, `defaultColorHex`, `paintFinish`, `dims`, `description`, `quote`, `thumbPath`, `photoFront`, `photoRear`, `photoFrontJpg`, `photoRearJpg`).
-3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims, combos, rearPaints, rearWheels, rearCombos }`를 추가하면 변형 화보 전환이 자동으로 붙습니다.
+3. `data/configurator.json`의 해당 차량에 `photoVariants: { paints, wheels, trims, trimRears, combos, rearPaints, rearWheels, rearCombos }`를 추가하면 변형 화보 전환이 자동으로 붙습니다.
 4. 전기차는 `configurator.json`의 `fuelType: "ELECTRIC"`을 주면 `전기 ELECTRIC` 탭에 자동 포함됩니다.
 
 ---

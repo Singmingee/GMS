@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 19; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 20; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -622,7 +622,7 @@ function photoVariantsFor(car) {
   const cfg = cfgFor(car.slug);
   const pv = cfg && cfg.photoVariants;
   return {
-    paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {}, combos: (pv && pv.combos) || {},
+    paints: (pv && pv.paints) || {}, wheels: (pv && pv.wheels) || {}, trims: (pv && pv.trims) || {}, trimRears: (pv && pv.trimRears) || {}, combos: (pv && pv.combos) || {},
     rearPaints: (pv && pv.rearPaints) || {}, rearWheels: (pv && pv.rearWheels) || {}, rearCombos: (pv && pv.rearCombos) || {},
   };
 }
@@ -651,6 +651,7 @@ function exteriorChanges(car) {
 //   4) base factory photo
 // Rear 3/4 — synced rear photo priority matrix (deterministic, same selection regardless of click order):
 //   1) exact paint × wheel rear combo (`rearCombos["{paint}__{wheel}"]` — all 32 cars, 384 combos = 384/384 complete)
+//   0) trim-only change (factory paint + default wheel): `trimRears[trim]` — trim-specific rear studio photo when the car has one (new 13 cars: SIGNATURE · SPEAKA S COACH EDITION), else base rear + honest baseline note
 //   2) single-axis rear photo: wheel = default `w1` → `rearPaints[paint]`; paint = `factory` → `rearWheels[wheel]`
 //   3) defensive fallback if a rear combo asset is ever missing: non-default paint + non-default wheel → `rearPaints[paint]` + subtle note
 //   4) base factory rear photo (`{slug}_rear.webp`)
@@ -667,7 +668,11 @@ function resolveRearPhoto(car) {
   const paintChanged = sel.paint !== defaultPaint.id;
   const wheelChanged = sel.wheel !== defaultWheel.id;
   if (!paintChanged && !wheelChanged) {
-    // factory paint + factory wheel → base factory rear photo (trim-only changes keep the honest baseline note)
+    // factory paint + factory wheel → exact trim rear photo when the car has one (trimRears), else base factory rear photo
+    const trim = cfg.trims[clamp(sel.trim, 0, cfg.trims.length - 1)];
+    const trimRear = (trim && pv.trimRears[trim.id]) || '';
+    if (trimRear) return { url: trimRear, exact: true, shown: { type: 'trim', id: trim.id, name: trim.name }, changed, note: false, noteText: '' };
+    // trim-only changes without a trim rear photo keep the honest baseline note
     if (changed.length) return { url: baseUrl, exact: false, shown: null, changed, note: true, noteText: '뒤 3/4 화보는 기본 외관 기준입니다' };
     return { url: baseUrl, exact: true, shown: null, changed, note: false, noteText: '' };
   }
@@ -2437,8 +2442,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=19', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=19', { cache: 'no-store' }),
+      fetch('data/cars.json?v=20', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=20', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
