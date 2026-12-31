@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 22; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 23; // studio photo · thumb · hero cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -18,9 +18,15 @@ function withPhotoV(url) {
 }
 
 // Hero flagship slides + OUR MODELS tab labels (Korean + Genesis-style English caps)
-// v22: home hero campaigns = SAFTE → COMPOTE → SPEAKA → SMALTER (user pick). Cinematic outdoor art lives at photos/heroes/{slug}_hero.webp.
+// v23: all 32 cars carry a dynamic-angle outdoor hero render (front wheel steered) at photos/heroes/{slug}_hero.webp.
+// home hero carousel order stays SAFTE → COMPOTE → SPEAKA → SMALTER (user pick).
 const HERO_SLUGS = ['safte', 'compote', 'speaka', 'smalter'];
-const HERO_ART = new Set(['safte', 'compote', 'speaka', 'smalter', 'tarak', 'no1']); // slugs with a cinematic hero render (tarak·no1 kept for v23)
+const HERO_ART = new Set([
+  'safte', 'compote', 'elactro5', 'evc', 'gx', 'tarak', 'speaka', 'sta', 'elactro7', 'gms11', 'smoote',
+  'elactro1', 'g6', 'smalter', 'g5', 'safteneo', 'compotere', 'smalter88', 'no1', 'compote_ev', 'new10',
+  'g01', 'granix', 'roadmax', 'elactro4', 'elactro2', 'compote_s', 'axer', 'nabaka', 'neverke', 'speaka_s', 'vento',
+]);
+const heroArtUrl = (slug) => (slug && HERO_ART.has(slug) ? `photos/heroes/${slug}_hero.webp` : null);
 const HERO_INTERVAL = 6800;
 const CAT_EN = { '전체': 'ALL', '세단': 'SEDAN', 'SUV': 'SUV', '밴': 'VAN', '전기': 'ELECTRIC', '컴팩트': 'COMPACT', '오프로더': 'OFF-ROAD', '스페셜': 'SPECIAL' };
 const DISCOVER_SLUGS = ['speaka', 'tarak', 'elactro7'];
@@ -76,16 +82,11 @@ const fmtMm = (m) => Math.round(Number(m) * 1000).toLocaleString('en-US');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const num = (n) => Number(n).toLocaleString('en-US');
 
-// Korean price formats (unit: 만 원)
+// v23 Genesis-style full-digit price format — data stays in 만 원 units, display shows every zero + 원 ("189,000,000 원").
 function wonFull(man) {
-  man = Math.round(man);
-  if (man >= 10000) {
-    const eok = Math.floor(man / 10000), rest = man % 10000;
-    return rest ? `${eok}억 ${num(rest)}만 원` : `${eok}억 원`;
-  }
-  return `${num(man)}만 원`;
+  return `${num(Math.round(Number(man) * 10000))} 원`;
 }
-const wonPlus = (man) => (man > 0 ? `+${num(man)}만 원` : '기본');
+const wonPlus = (man) => (man > 0 ? `+${wonFull(man)}` : '기본');
 
 function showToast(msg) {
   lastToast = msg;
@@ -225,7 +226,7 @@ function calcQuote(car, cfg, sel) {
   };
   const total = deltas.trim + deltas.paint + deltas.powertrain + deltas.wheel + deltas.interior + deltas.options;
   const deltaParts = [['트림', deltas.trim], ['컬러', deltas.paint], ['파워트레인', deltas.powertrain], ['휠', deltas.wheel], ['내장', deltas.interior], ['옵션', deltas.options]]
-    .filter(([, v]) => v > 0).map(([k, v]) => `${k} ${num(v)}`);
+    .filter(([, v]) => v > 0).map(([k, v]) => `${k} ${wonFull(v)}`);
   return { ti, trim, paint, pt, wh, it, pkgs, rows, deltas, total, deltaText: deltaParts.join(' + ') };
 }
 
@@ -239,7 +240,7 @@ function taxInfo(car, cfg, vehiclePrice) {
       label: `취득세 ${pct}% − 전기차 감면`,
       tax: gross - relief,
       gross, relief,
-      note: `차량가의 ${pct}%(${num(gross)}만 원)에서 전기차 취득세 감면 최대 ${num(meta.evTaxRelief)}만 원을 적용한 참고 금액입니다. 지자체·차종에 따라 달라질 수 있습니다.`,
+      note: `차량가의 ${pct}%(${wonFull(gross)})에서 전기차 취득세 감면 최대 ${wonFull(meta.evTaxRelief)}을 적용한 참고 금액입니다. 지자체·차종에 따라 달라질 수 있습니다.`,
     };
   }
   return {
@@ -433,7 +434,8 @@ function setFilter(cat) {
 
 function cardHTML(car) {
   const color = car.defaultColorHex || '#888';
-  const photo = withPhotoV(car.photoFront || car.thumbPath || `thumbs/${car.slug}.jpg`);
+  const hero = heroArtUrl(car.slug); // v23: OUR MODELS cards use the dynamic outdoor campaign art
+  const photo = withPhotoV(hero || car.photoFront || car.thumbPath || `thumbs/${car.slug}.jpg`);
   const cfg = cfgFor(car.slug);
   const from = cfg ? cfg.fromPrice : 0;
   const dots = (cfg ? cfg.paints.slice(0, 5) : []).map((p) => `<i style="background:${esc(p.hex)}"></i>`).join('');
@@ -442,7 +444,7 @@ function cardHTML(car) {
   <article class="card" data-slug="${esc(car.slug)}">
     <div class="card-photo">
       <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-        <img src="${esc(photo)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+        <img src="${esc(photo)}" alt="${esc(car.name)} ${hero ? '다이나믹 야외 화보' : '스튜디오 화보'}" width="${hero ? 1600 : 1344}" height="${hero ? 900 : 756}" loading="lazy" decoding="async">
       </button>
       <div class="card-overlay">
         <h3 class="car-name" data-ek="car.${esc(car.slug)}.name">${esc(car.name)}</h3>
@@ -480,11 +482,12 @@ function discoverHTML(car) {
   const cfg = cfgFor(car.slug);
   if (!cfg) return '';
   const pt = cfg.powertrains[0];
+  const hero = heroArtUrl(car.slug);
   const chev = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   return `
   <article class="d-card" data-slug="${esc(car.slug)}">
     <button class="d-photo" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-      <img src="${esc(withPhotoV(car.photoFront || car.thumbPath))}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+      <img src="${esc(withPhotoV(hero || car.photoFront || car.thumbPath))}" alt="${esc(car.name)} ${hero ? '다이나믹 야외 화보' : '스튜디오 화보'}" width="${hero ? 1600 : 1344}" height="${hero ? 900 : 756}" loading="lazy" decoding="async">
     </button>
     <div class="d-body">
       <p class="d-seg">${esc(cfg.segment)}</p>
@@ -539,10 +542,9 @@ function heroCars() {
   return picked.length ? picked : state.cars.slice(0, 4);
 }
 function heroPhoto(c) {
-  // cinematic outdoor hero campaign when one exists, otherwise the studio front photo
-  const slug = c && c.slug;
-  if (slug && HERO_ART.has(slug)) return `photos/heroes/${slug}_hero.webp`;
-  return c.photoFront || c.thumbPath;
+  // v23: every one of the 32 cars has a dynamic outdoor hero render; studio front is the last-resort fallback
+  const hero = heroArtUrl(c && c.slug);
+  return hero || c.photoFront || c.thumbPath;
 }
 function initHero() {
   const media = $('#heroMedia');
@@ -551,7 +553,7 @@ function initHero() {
   if (!media || !lines || !cars.length) return;
   media.innerHTML = cars.map((c, i) => {
     const hero = HERO_ART.has(c.slug);
-    return `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(withPhotoV(heroPhoto(c)))}" alt="${esc(c.name)} ${hero ? '시네마틱 야외 화보' : '스튜디오 화보'}" width="${hero ? 1600 : 1344}" height="${hero ? 900 : 756}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`;
+    return `<img class="hero-img${i === 0 ? ' on' : ''}" data-slug="${esc(c.slug)}" src="${esc(withPhotoV(heroPhoto(c)))}" alt="${esc(c.name)} ${hero ? '다이나믹 야외 화보' : '스튜디오 화보'}" width="${hero ? 1600 : 1344}" height="${hero ? 900 : 756}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`;
   }).join('');
   // safety net: if a hero campaign file ever fails, fall back to that car's studio front photo
   $$('#heroMedia .hero-img').forEach((im, k) => {
@@ -1036,7 +1038,7 @@ function renderPackages(car, cfg, sel) {
     return `<button class="opt-item${on ? ' on' : ''}" type="button" data-pkg="${esc(pkg.id)}" role="checkbox" aria-checked="${on}">
       <span class="opt-radio"></span>
       <span class="opt-main"><span class="pkg-head"><span class="opt-name">${esc(pkg.name)}</span></span><span class="opt-desc">${esc(pkg.desc)}</span></span>
-      <span class="opt-right"><span class="opt-price">+${num(pkg.price)}만 원</span></span>
+      <span class="opt-right"><span class="opt-price">${esc(wonPlus(pkg.price))}</span></span>
     </button>`;
   }).join('');
 }
@@ -1163,13 +1165,13 @@ function quoteTextFor(p) {
   lines.push('');
   for (const r of q.rows) {
     if (r.free) lines.push(`· ${r.group}: ${r.name} (${r.note})`);
-    else if (r.group === '트림') lines.push(`· 트림: ${r.name} ${num(r.price)}만 원`);
-    else lines.push(`· ${r.group}: ${r.name} +${num(r.price)}만 원`);
+    else if (r.group === '트림') lines.push(`· 트림: ${r.name} ${wonFull(r.price)}`);
+    else lines.push(`· ${r.group}: ${r.name} +${wonFull(r.price)}`);
   }
   lines.push('');
   lines.push(`차량가 합계: ${wonFull(q.total)}`);
-  lines.push(`${tax.label}: ${wonFull(tax.tax)}${tax.relief ? ` (감면 -${num(tax.relief)}만 원)` : ''}`);
-  lines.push(`예상 월 납입금: ${fin.monthly.toFixed(1)}만 원 (선수금 ${down}% · ${months}개월 · 연 ${rate}% 기준)`);
+  lines.push(`${tax.label}: ${wonFull(tax.tax)}${tax.relief ? ` (감면 -${wonFull(tax.relief)})` : ''}`);
+  lines.push(`예상 월 납입금: ${wonFull(fin.monthly)} (선수금 ${down}% · ${months}개월 · 연 ${rate}% 기준)`);
   lines.push('');
   lines.push('※ 모든 금액은 예시이며 실제 판매 견적이 아닙니다.');
   return lines.join('\n');
@@ -1186,14 +1188,14 @@ function renderQuoteModal() {
       <span class="p${r.free || r.price === 0 ? ' free' : ''}">${r.free ? esc(r.note || '포함') : (r.group === '트림' ? esc(wonFull(r.price)) : esc(wonPlus(r.price)))}</span></div>`).join('');
   $('#qmTotal').textContent = wonFull(q.total);
   $('#qmTaxLabel').textContent = tax.label;
-  $('#qmTax').textContent = wonFull(tax.tax) + (tax.relief ? ` (−${num(tax.relief)})` : '');
+  $('#qmTax').textContent = wonFull(tax.tax) + (tax.relief ? ` (−${wonFull(tax.relief)})` : '');
   $('#qmTaxNote').textContent = tax.note;
   // chips
   const meta = state.cfg.meta.finance;
   $('#qmDown').innerHTML = meta.downOptions.map((d) => `<button type="button" data-down="${d}" class="${p.down === d ? 'on' : ''}" aria-pressed="${p.down === d}">${d}%</button>`).join('');
   $('#qmMonths').innerHTML = meta.months.map((m) => `<button type="button" data-months="${m}" class="${p.months === m ? 'on' : ''}" aria-pressed="${p.months === m}">${m}개월</button>`).join('');
-  $('#qmMonthly').textContent = `${fin.monthly.toFixed(1)}만 원`;
-  $('#qmMonthlyNote').textContent = `선수금 ${num(Math.round(fin.principal && q.total * p.down / 100))}만 원 · 잔액 ${num(Math.round(q.total - q.total * p.down / 100))}만 원 · 연 ${p.rate}% 기준 (취득세·보험료 별도)`;
+  $('#qmMonthly').textContent = wonFull(fin.monthly);
+  $('#qmMonthlyNote').textContent = `선수금 ${wonFull(Math.round(fin.principal && q.total * p.down / 100))} · 잔액 ${wonFull(Math.round(q.total - q.total * p.down / 100))} · 연 ${p.rate}% 기준 (취득세·보험료 별도)`;
   $('#qmText').textContent = quoteTextFor(p);
 }
 function updateQuoteModalLive() { if (state.quoteOpen) renderQuoteModal(); }
@@ -1394,17 +1396,17 @@ function buildQuoteImagePlan(p) {
 
   const rows = [];
   rows.push({ label: '트림', value: q.trim.name, price: wonFull(q.trim.price), tone: 'trim' });
-  rows.push({ label: '외장 컬러', value: q.paint.name, swatch: q.paint.hex || '#888888', price: q.paint.price ? `+${num(q.paint.price)}만 원` : '기본', tone: q.paint.price ? 'paid' : 'zero' });
-  rows.push({ label: '파워트레인', value: q.pt.name, price: q.pt.price ? `+${num(q.pt.price)}만 원` : '기본', tone: q.pt.price ? 'paid' : 'zero' });
-  rows.push({ label: '휠', value: q.wh.name, price: q.wh.price ? `+${num(q.wh.price)}만 원` : '기본', tone: q.wh.price ? 'paid' : 'zero' });
-  rows.push({ label: '내장', value: q.it.name, price: q.it.price ? `+${num(q.it.price)}만 원` : '기본', tone: q.it.price ? 'paid' : 'zero' });
+  rows.push({ label: '외장 컬러', value: q.paint.name, swatch: q.paint.hex || '#888888', price: q.paint.price ? wonPlus(q.paint.price) : '기본', tone: q.paint.price ? 'paid' : 'zero' });
+  rows.push({ label: '파워트레인', value: q.pt.name, price: q.pt.price ? wonPlus(q.pt.price) : '기본', tone: q.pt.price ? 'paid' : 'zero' });
+  rows.push({ label: '휠', value: q.wh.name, price: q.wh.price ? wonPlus(q.wh.price) : '기본', tone: q.wh.price ? 'paid' : 'zero' });
+  rows.push({ label: '내장', value: q.it.name, price: q.it.price ? wonPlus(q.it.price) : '기본', tone: q.it.price ? 'paid' : 'zero' });
   let pkgFirst = true;
   for (const r of q.rows) {
     if (r.group !== '옵션') continue;
     rows.push({
       label: pkgFirst ? '옵션 패키지' : '',
       value: r.name,
-      price: r.free ? (r.note || '기본 포함') : `+${num(r.price)}만 원`,
+      price: r.free ? (r.note || '기본 포함') : wonPlus(r.price),
       tone: r.free ? 'free' : 'paid',
     });
     pkgFirst = false;
@@ -1452,7 +1454,7 @@ function buildQuoteImagePlan(p) {
   const taxValue = wonFull(tax.tax);
   let taxValueSize = 34;
   while (taxValueSize > 20) { mc.font = qiFont(taxValueSize, 500); if (mc.measureText(taxValue).width <= rightW) break; taxValueSize -= 1; }
-  const reliefText = tax.relief ? `전기차 감면 −${num(tax.relief)}만 원 적용` : '';
+  const reliefText = tax.relief ? `전기차 감면 −${wonFull(tax.relief)} 적용` : '';
 
   const noteText = '※ 모든 금액은 예시이며 실제 판매 견적이 아닙니다. 취득세는 지자체·차종·감면 여부에 따라 달라질 수 있습니다.';
   mc.font = qiFont(14.5, 400);
@@ -2237,7 +2239,12 @@ function bindEvents() {
     const open = e.target.closest('[data-open]');
     if (!open) return;
     e.preventDefault();
-    openShowcase(open.dataset.open);
+    let openSlug = open.dataset.open;
+    if (openSlug === 'active-hero') {
+      const hc = heroCars()[state.heroIdx];
+      openSlug = hc ? hc.slug : HERO_SLUGS[0];
+    }
+    openShowcase(openSlug);
   });
 
   // heritage 2024 showcase modal
@@ -2482,8 +2489,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=22', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=22', { cache: 'no-store' }),
+      fetch('data/cars.json?v=23', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=23', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
