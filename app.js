@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 20; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 21; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -435,31 +435,32 @@ function cardHTML(car) {
   const cfg = cfgFor(car.slug);
   const from = cfg ? cfg.fromPrice : 0;
   const dots = (cfg ? cfg.paints.slice(0, 5) : []).map((p) => `<i style="background:${esc(p.hex)}"></i>`).join('');
+  const chev = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   return `
   <article class="card" data-slug="${esc(car.slug)}">
-    <div class="card-head">
-      <div class="card-title-row">
+    <div class="card-photo">
+      <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
+        <img src="${esc(photo)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
+      </button>
+      <div class="card-overlay">
         <h3 class="car-name" data-ek="car.${esc(car.slug)}.name">${esc(car.name)}</h3>
-        <span class="year" data-ek="car.${esc(car.slug)}.year">${esc(car.year)}</span>
-      </div>
-      <div class="card-sub">
-        <span class="cat" data-ek="car.${esc(car.slug)}.category">${esc(car.category)}</span>
-        <span class="sep">·</span>
-        <span class="badge" data-ek="car.${esc(car.slug)}.badge">${esc(car.badge)}</span>
+        <p class="car-quote" data-ek="car.${esc(car.slug)}.quote">${esc(car.quote)}</p>
       </div>
     </div>
-    <button class="thumb-btn" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
-      <img src="${esc(photo)}" alt="${esc(car.name)} 스튜디오 화보" width="1344" height="756" loading="lazy" decoding="async">
-    </button>
     <div class="card-body">
-      <p class="car-quote" data-ek="car.${esc(car.slug)}.quote">${esc(car.quote)}</p>
+      <div class="card-meta">
+        <span class="cat" data-ek="car.${esc(car.slug)}.category">${esc(car.category)}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="badge" data-ek="car.${esc(car.slug)}.badge">${esc(car.badge)}</span>
+        <span class="year" data-ek="car.${esc(car.slug)}.year">${esc(car.year)}</span>
+      </div>
       <div class="price-row">
         <div class="price-from"><small>시작 가격 · ${esc(cfg ? cfg.segment : '')}</small><b>${esc(wonFull(from))}~</b></div>
         <div class="swatch-dots" aria-hidden="true" data-color="${esc(color)}">${dots}</div>
       </div>
       <div class="card-cta">
-        <button class="link-btn" type="button" data-lightbox="${esc(car.slug)}"><span data-ek="brand.ctaMore">${esc(brandText('ctaMore', '자세히 보기'))}</span></button>
-        <button class="link-btn primary" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaBuild">${esc(brandText('ctaBuild', '내 차 만들기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="link-btn" type="button" data-lightbox="${esc(car.slug)}"><span data-ek="brand.ctaMore">${esc(brandText('ctaMore', '자세히 보기'))}</span>${chev}</button>
+        <button class="link-btn primary" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaBuild">${esc(brandText('ctaBuild', '내 차 만들기'))}</span>${chev}</button>
       </div>
     </div>
   </article>`;
@@ -477,6 +478,7 @@ function discoverHTML(car) {
   const cfg = cfgFor(car.slug);
   if (!cfg) return '';
   const pt = cfg.powertrains[0];
+  const chev = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   return `
   <article class="d-card" data-slug="${esc(car.slug)}">
     <button class="d-photo" type="button" data-open="${esc(car.slug)}" aria-label="${esc(car.name)} 내 차 만들기 열기">
@@ -492,7 +494,7 @@ function discoverHTML(car) {
         <div><dt>최고 출력</dt><dd>${esc(String(pt.power))} ps</dd></div>
         <div><dt>구동 방식</dt><dd>${esc(pt.drive)}</dd></div>
       </dl>
-      <button class="d-cta" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaQuote">${esc(brandText('ctaQuote', '견적 내기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="d-cta" type="button" data-open="${esc(car.slug)}"><span data-ek="brand.ctaMore">${esc(brandText('ctaMore', '자세히 보기'))}</span>${chev}</button>
     </div>
   </article>`;
 }
@@ -507,6 +509,7 @@ function renderDiscover() {
 /* ------------------------------------------------------------------ HERITAGE · 2024 ARCHIVE (photos only) */
 function heritageCars() { return state.heritage; }
 function heritageHTML(car) {
+  const chev = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   return `
   <article class="h-card" data-her="${esc(car.slug)}">
     <button class="h-photo" type="button" data-her-open="${esc(car.slug)}" aria-label="${esc(car.name)} 헤리티지 화보 보기">
@@ -517,7 +520,7 @@ function heritageHTML(car) {
       <h3 class="h-name" data-ek="her.${esc(car.slug)}.name">${esc(car.name)}</h3>
       <p class="h-tag" data-ek="her.${esc(car.slug)}.tag">${esc(car.tag)}</p>
       <p class="h-desc" data-ek="her.${esc(car.slug)}.desc">${esc(car.desc)}</p>
-      <button class="h-cta" type="button" data-her-open="${esc(car.slug)}"><span data-ek="brand.ctaHeritage">${esc(brandText('ctaHeritage', '자세히 보기'))}</span> <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="h-cta" type="button" data-her-open="${esc(car.slug)}"><span data-ek="brand.ctaHeritage">${esc(brandText('ctaHeritage', '자세히 보기'))}</span>${chev}</button>
     </div>
   </article>`;
 }
@@ -559,7 +562,7 @@ function showHero(i, opts = {}) {
   });
   const cfg = cfgFor(car.slug);
   const eyebrow = $('#heroEyebrow'), name = $('#heroName'), sub = $('#heroSub'), price = $('#heroPrice'), cat = $('#heroCat'), cta = $('#heroCta');
-  if (eyebrow) eyebrow.textContent = isElectric(car) ? 'GMS GLOBAL · ELECTRIC' : `GMS GLOBAL · ${CAT_EN[car.category] || car.category}`;
+  if (eyebrow) eyebrow.textContent = 'GMS GLOBAL';
   if (name) { name.dataset.ek = `car.${car.slug}.name`; name.textContent = car.name; }
   if (sub) { sub.dataset.ek = `car.${car.slug}.quote`; sub.textContent = car.quote; }
   if (price) price.textContent = cfg ? `${wonFull(cfg.fromPrice)}부터` : '';
@@ -879,6 +882,8 @@ function updateInfoUI(car) {
   const i = state.idx;
   const cfg = cfgFor(car.slug);
   $('#scIndex').textContent = `${pad2(i + 1)} / ${pad2(state.cars.length)}`;
+  const topModel = $('#scTopModel');
+  if (topModel) topModel.textContent = car.name;
   const setEk = (el, field, val) => { if (!el) return; el.dataset.ek = `car.${car.slug}.${field}`; el.textContent = val; };
   setEk($('#vName'), 'name', car.name);
   setEk($('#vBadge'), 'badge', car.badge);
@@ -1678,6 +1683,7 @@ function openShowcase(slug) {
   flashSwipeHint();
   fitCanvas();
   setActiveStep('secTrim');
+  sc.scrollTop = 0;
   const ss = $('#sideScroll'); if (ss) ss.scrollTop = 0;
 }
 function closeShowcase() {
@@ -1687,6 +1693,7 @@ function closeShowcase() {
   sc.hidden = true;
   sc.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  const hdr = $('#siteHeader'); if (hdr) hdr.classList.remove('hide');
   // reflect any edits made inside the showcase back into the page
   renderBrand(); renderFilters(); renderGrid(); renderDiscover();
   showHero(state.heroIdx, { keepAuto: true });
@@ -1699,6 +1706,7 @@ function stepCar(delta) {
   updateShowcaseUI();
   flashSwipeHint();
   const ss = $('#sideScroll'); if (ss) ss.scrollTop = 0;
+  sc.scrollTop = 0;
   setActiveStep('secTrim');
 }
 function flashSwipeHint() {
@@ -2095,10 +2103,16 @@ function attachHeroGestures() {
   hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { state.heroHover = false; restartHeroAuto(); } });
 }
 
+let lastHeaderY = 0;
 function updateHeaderOnScroll() {
   const h = $('#siteHeader');
   if (!h) return;
-  h.classList.toggle('solid', window.scrollY > 24);
+  const y = window.scrollY;
+  h.classList.toggle('solid', y > 24);
+  if (y > 480 && y > lastHeaderY + 4) h.classList.add('hide');
+  else if (y < lastHeaderY - 4 || y < 120) h.classList.remove('hide');
+  else if (y <= 24) h.classList.remove('hide');
+  lastHeaderY = y;
 }
 
 /* ------------------------------------------------------------------ phone menu drawer */
@@ -2168,6 +2182,13 @@ function bindEvents() {
     if (b) showHero(Number(b.dataset.hero));
   });
   $('#heroPause').addEventListener('click', () => setHeroPaused(!state.heroPaused));
+  const heroMore = $('#heroMore');
+  if (heroMore) heroMore.addEventListener('click', () => {
+    const c = heroCars()[state.heroIdx];
+    if (c) openLightboxFor(c.slug);
+  });
+  const toTop = $('#toTop');
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   attachHeroGestures();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) restartHeroAuto(); });
 
@@ -2216,7 +2237,8 @@ function bindEvents() {
     state.herView = 'front';
     showHeritage();
   });
-  $('#herZoom').addEventListener('click', () => openHeritageLightbox());
+  const herZoomBtn = $('#herZoom');
+  if (herZoomBtn) herZoomBtn.addEventListener('click', () => openHeritageLightbox());
   $('#herSave').addEventListener('click', () => saveHeritagePhoto());
   attachHeritageGestures();
 
@@ -2442,8 +2464,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=20', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=20', { cache: 'no-store' }),
+      fetch('data/cars.json?v=21', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=21', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
