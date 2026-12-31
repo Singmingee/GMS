@@ -152,8 +152,9 @@ button{font-family:inherit}
 .hero-shade{
   position:absolute; inset:0; z-index:2; pointer-events:none;
   background:
+    linear-gradient(90deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.36) 18%, rgba(0,0,0,.14) 36%, rgba(0,0,0,0) 54%),
     linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.08) 20%, rgba(0,0,0,0) 44%),
-    linear-gradient(0deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.22) 22%, rgba(0,0,0,0) 52%);
+    linear-gradient(0deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.30) 22%, rgba(0,0,0,0) 54%);
 }
 .hero-copy{
   position:absolute; left:clamp(20px, 3.125vw, 60px); bottom:clamp(92px, 16vh, 148px); z-index:3;
@@ -815,7 +816,7 @@ body.modal-open .toast{bottom:calc(96px + var(--safe-b))}
 
   .hero{height:88vh; min-height:540px; max-height:820px}
   .hero-img{object-position:50% 60%}
-  .hero-shade{background:linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.05) 20%, rgba(0,0,0,0) 40%), linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.26) 26%, rgba(0,0,0,0) 56%)}
+  .hero-shade{background:linear-gradient(90deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.18) 42%, rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.05) 20%, rgba(0,0,0,0) 40%), linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.32) 26%, rgba(0,0,0,0) 58%)}
   .hero-copy{left:20px; bottom:84px; max-width:calc(100% - 40px)}
   .hero-eyebrow{font-size:11px}
   .hero-name{margin-top:6px; font-size:32px; line-height:44px}

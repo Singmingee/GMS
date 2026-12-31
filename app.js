@@ -6,7 +6,7 @@ const CFG_STORE_KEY = 'gms-cfg-selection-v1';
 const ADMIN_CODE_SHA256 = '76008510a93031ca62b97d3dc9d02c6165a0b2a1ed479680d24049833d1fb7b0';
 const ADMIN_SESSION_KEY = 'gms-admin-unlocked-v1';
 const PHOTO_W = 1344, PHOTO_H = 756;
-const PHOTO_V = 21; // studio photo · thumb cache-bust — bump together with index.html ?v=
+const PHOTO_V = 22; // studio photo · thumb cache-bust — bump together with index.html ?v=
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 // Every photos/ · thumbs/ asset URL carries ?v=PHOTO_V so replaced studio photos load fresh.
@@ -18,7 +18,9 @@ function withPhotoV(url) {
 }
 
 // Hero flagship slides + OUR MODELS tab labels (Korean + Genesis-style English caps)
-const HERO_SLUGS = ['safte', 'tarak', 'no1', 'speaka'];
+// v22: home hero campaigns = SAFTE → COMPOTE → SPEAKA → SMALTER (user pick). Cinematic outdoor art lives at photos/heroes/{slug}_hero.webp.
+const HERO_SLUGS = ['safte', 'compote', 'speaka', 'smalter'];
+const HERO_ART = new Set(['safte', 'compote', 'speaka', 'smalter', 'tarak', 'no1']); // slugs with a cinematic hero render (tarak·no1 kept for v23)
 const HERO_INTERVAL = 6800;
 const CAT_EN = { '전체': 'ALL', '세단': 'SEDAN', 'SUV': 'SUV', '밴': 'VAN', '전기': 'ELECTRIC', '컴팩트': 'COMPACT', '오프로더': 'OFF-ROAD', '스페셜': 'SPECIAL' };
 const DISCOVER_SLUGS = ['speaka', 'tarak', 'elactro7'];
@@ -536,14 +538,30 @@ function heroCars() {
   const picked = HERO_SLUGS.map(effectiveCar).filter(Boolean);
   return picked.length ? picked : state.cars.slice(0, 4);
 }
+function heroPhoto(c) {
+  // cinematic outdoor hero campaign when one exists, otherwise the studio front photo
+  const slug = c && c.slug;
+  if (slug && HERO_ART.has(slug)) return `photos/heroes/${slug}_hero.webp`;
+  return c.photoFront || c.thumbPath;
+}
 function initHero() {
   const media = $('#heroMedia');
   const lines = $('#heroLines');
   const cars = heroCars();
   if (!media || !lines || !cars.length) return;
-  media.innerHTML = cars.map((c, i) =>
-    `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(withPhotoV(c.photoFront || c.thumbPath))}" alt="${esc(c.name)} 스튜디오 화보" width="1344" height="756" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`
-  ).join('');
+  media.innerHTML = cars.map((c, i) => {
+    const hero = HERO_ART.has(c.slug);
+    return `<img class="hero-img${i === 0 ? ' on' : ''}" src="${esc(withPhotoV(heroPhoto(c)))}" alt="${esc(c.name)} ${hero ? '시네마틱 야외 화보' : '스튜디오 화보'}" width="${hero ? 1600 : 1344}" height="${hero ? 900 : 756}" ${i === 0 ? 'fetchpriority="high"' : ''} decoding="async" draggable="false">`;
+  }).join('');
+  // safety net: if a hero campaign file ever fails, fall back to that car's studio front photo
+  $$('#heroMedia .hero-img').forEach((im, k) => {
+    im.addEventListener('error', () => {
+      const c = cars[k];
+      if (!c) return;
+      const fb = withPhotoV(c.photoFront || c.thumbPath);
+      if (im.getAttribute('src') !== fb) im.src = fb;
+    }, { once: true });
+  });
   lines.innerHTML = cars.map((c, i) =>
     `<button type="button" class="hero-line${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${esc(c.name)} 슬라이드" data-hero="${i}"></button>`
   ).join('');
@@ -2464,8 +2482,8 @@ async function boot() {
   bindEvents();
   try {
     const [res, resCfg] = await Promise.all([
-      fetch('data/cars.json?v=21', { cache: 'no-store' }),
-      fetch('data/configurator.json?v=21', { cache: 'no-store' }),
+      fetch('data/cars.json?v=22', { cache: 'no-store' }),
+      fetch('data/configurator.json?v=22', { cache: 'no-store' }),
     ]);
     if (!res.ok) throw new Error('cars.json HTTP ' + res.status);
     if (!resCfg.ok) throw new Error('configurator.json HTTP ' + resCfg.status);
